@@ -38,8 +38,10 @@
 .ra-article li{margin:5px 0}
 .ra-article blockquote{border-left:3px solid #dfb7cb;margin:20px 0;padding:1px 18px;color:#8f6c82;background:#fff4f9}
 .ra-article img{display:block;max-width:100%;height:auto;border-radius:10px}
-.ra-article table{display:block;overflow:auto;width:100%;min-width:0;font-size:13px;border:1px solid #ecdbe4;border-radius:12px;margin:20px 0;border-collapse:collapse}
-.ra-article th,.ra-article td{padding:12px 14px;border:1px solid #f0dfe5;min-width:90px;vertical-align:top}
+.ra-table-scroll{overflow:auto;max-width:100%;border:1px solid #ecdbe4;border-radius:12px;margin:20px 0;overscroll-behavior-x:contain}
+.ra-article table{display:table;width:100%;min-width:0;font-size:13px;border:0;margin:0;border-collapse:collapse}
+.ra-article th,.ra-article td{padding:12px 14px;border:1px solid #f0dfe5;min-width:90px;vertical-align:top;overflow-wrap:normal;word-break:normal}
+.ra-article td code{white-space:nowrap}
 .ra-article th{background:#f8e7ef;color:#94617b}
 .ra-article tr:nth-child(even){background:#fff6fa}
 .ra-article hr{border:0;border-top:1px dashed var(--line);margin:30px 0}

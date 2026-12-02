@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -283,7 +283,7 @@ npc: &lt;map name&gt;,&lt;x&gt;,&lt;y&gt;,&lt;facing&gt;%TAB%duplicate(&lt;label
 <p>变量用于保存数据，是编程语言的基本组成部分。</p>
 <p>rAthena 脚本中的变量名不区分大小写。</p>
 <p>变量由以下三部分共同标识：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>部分</th>
@@ -304,9 +304,9 @@ npc: &lt;map name&gt;,&lt;x&gt;,&lt;y&gt;,&lt;facing&gt;%TAB%duplicate(&lt;label
 <td>决定变量类型：整数或字符串</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>作用域包括：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类型</th>
@@ -339,14 +339,14 @@ npc: &lt;map name&gt;,&lt;x&gt;,&lt;y&gt;,&lt;facing&gt;%TAB%duplicate(&lt;label
 <td>当前执行实例的作用域</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>变量的存续时间分为：</p>
 <ul>
 <li>持久（permanent）：服务器重新启动后仍然保留。</li>
 <li>临时（temporary）：服务器重新启动后消失。</li>
 </ul>
 <p>变量前缀决定作用域和存续时间：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>前缀</th>
@@ -391,14 +391,14 @@ npc: &lt;map name&gt;,&lt;x&gt;,&lt;y&gt;,&lt;facing&gt;%TAB%duplicate(&lt;label
 <td>全局账号持久变量；由登录服务器保存到 <code>global_acc_reg_num</code>、<code>global_acc_reg_str</code>。多个角色服务器连接同一登录服务器时，<code>#</code> 在各角色服务器间独立，<code>##</code> 则共享。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>变量后缀决定类型：</p>
 <ul>
 <li>无后缀：整数变量，可以保存正整数、负整数和零，不能直接保存小数。</li>
 <li><code>$</code>：字符串变量，用于保存文本。</li>
 </ul>
 <p>示例：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>变量</th>
@@ -479,10 +479,10 @@ npc: &lt;map name&gt;,&lt;x&gt;,&lt;y&gt;,&lt;facing&gt;%TAB%duplicate(&lt;label
 <td>全局账号持久字符串变量</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>未赋值的整数变量视为 <code>0</code>，未赋值的字符串变量视为空字符串 <code>&quot;&quot;</code>。把变量设回该默认值，相当于删除变量；即使它原本随角色或账号数据持久保存，也不会继续保留记录。</p>
 <p>脚本引擎预先定义了一些特殊变量和常量，完整列表见 <code>src/map/script_constants.hpp</code>。这些名称能替代许多命令中的数字参数，使脚本更易读。最常用的角色相关特殊变量如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>变量</th>
@@ -563,7 +563,7 @@ npc: &lt;map name&gt;,&lt;x&gt;,&lt;y&gt;,&lt;facing&gt;%TAB%duplicate(&lt;label
 <td>当前 / 最大 AP（活动点数）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>虽然这些字段表现为变量，但不保证都能直接赋值。如果有专门的设置命令或函数，通常应优先使用它们。<code>Zeny</code> 是常见例外，可以直接赋值；赋予的值就是角色拥有的 Zeny 数量。若把 <code>Zeny</code> 设为负数，脚本会报错并终止。</p>
 <p>一些源端常量也可以在脚本中访问。该列表位于<br />
 <code>src/map/script_constants.hpp</code>，其中包含服务器定义和状态选项等常量：</p>
@@ -910,7 +910,7 @@ OnPCJobLvUpEvent:
 <pre><code class="language-text">	&lt;NAVI&gt;Display Name&lt;INFO&gt;mapname,x,y,0,000,flag&lt;/INFO&gt;&lt;/NAVI&gt;
 </code></pre>
 <p>“标志”参数可以是：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -927,7 +927,7 @@ OnPCJobLvUpEvent:
 <td>打开导航窗口。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>下面的示例将使 [Tool Shop] 文本可单击，并在单击时开始导航至艾伯塔省 (98,154)。</p>
 <pre><code class="language-text">	mes &quot;Have you checked out the &lt;NAVI&gt;[Tool Shop]&lt;INFO&gt;alberta,98,154,0,000,0&lt;/INFO&gt;&lt;/NAVI&gt;?&quot;;
 </code></pre>
@@ -1476,14 +1476,18 @@ callsub(&lt;label&gt;{,&lt;argument&gt;,...&lt;argument&gt;})
 请注意，该名称只能包含字母数字角色和下划线。</p>
 <pre><code class="language-text">Usage:
 </code></pre>
-<p>1。声明该函数。</p>
+<ol>
+<li>声明该函数。</li>
+</ol>
 <pre><code class="language-text">	function &lt;function name&gt;;
 </code></pre>
-<p>2。在脚本中的任意位置调用该函数。<br />
+<ol start="2">
+<li>在脚本中的任意位置调用该函数。<br />
 当与括号一起使用时，它还可以返回一个值。<br />
-<code>&lt;function name&gt;</code>;<br />
-3。在脚本中定义函数。<br />
-<code>&lt;function name&gt;</code> {<code>&lt;code&gt;</code>}</p>
+<code>&lt;function name&gt;</code>;</li>
+<li>在脚本中定义函数。<br />
+<code>&lt;function name&gt;</code> {<code>&lt;code&gt;</code>}</li>
+</ol>
 <p>示例：</p>
 <pre><code class="language-text">prontera,154,189,4	script	Item Seller	767,{
 </code></pre>
@@ -1952,7 +1956,7 @@ callsub(&lt;label&gt;{,&lt;argument&gt;,...&lt;argument&gt;})
 <pre><code class="language-text">strcharinfo(&lt;type&gt;{,&lt;char_id&gt;})
 </code></pre>
 <p>此函数将返回调用脚本的角色的名称、队伍名称或公会名称。它返回的内容是由类型决定的。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -1977,7 +1981,7 @@ callsub(&lt;label&gt;{,&lt;argument&gt;,...&lt;argument&gt;})
 <td>角色所在地图的名称。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果字符不是任何队伍或公会的成员，则在请求该信息时将返回空字符串。</p>
 <p><a id="cmd-convertpcinfo"></a></p>
 <h3><code>convertpcinfo</code></h3>
@@ -1986,7 +1990,7 @@ convertpcinfo(&lt;account_id&gt;,&lt;type&gt;)
 convertpcinfo(&lt;player_name&gt;,&lt;type&gt;)
 </code></pre>
 <p>此函数将返回指定角色的信息 <code>&lt;type&gt;</code>。它返回的内容是由类型决定的。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2003,7 +2007,7 @@ convertpcinfo(&lt;player_name&gt;,&lt;type&gt;)
 <td>角色 <code>ID</code>。 <code>CPC_ACCOUNT</code> - 账号 <code>ID</code>。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果在请求该信息时未找到字符（或未在线），<br />
 对于 <code>CPC_NAME</code>，将返回空字符串，对于其他 <code>&lt;type&gt;</code>，将返回 0。</p>
 <p><a id="cmd-strnpcinfo"></a></p>
@@ -2012,7 +2016,7 @@ convertpcinfo(&lt;player_name&gt;,&lt;type&gt;)
 </code></pre>
 <p>此函数将返回调用 <code>NPC</code> 的名称的各个部分，或者，如果指定了 <code>NPC</code> id，则返回该 NPC 的名称的各个部分。<br />
 它返回的内容是由类型决定的。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2045,7 +2049,7 @@ convertpcinfo(&lt;player_name&gt;,&lt;type&gt;)
 <td><code>NPC</code> 文件的路径</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getarraysize"></a></p>
 <h3><code>getarraysize</code></h3>
 <pre><code class="language-text">getarraysize(&lt;array name&gt;)
@@ -2103,7 +2107,7 @@ readparam(&lt;parameter number&gt;{,&lt;char_id&gt;})
 </code></pre>
 <p>此函数将返回调用脚本的角色的唯一 <code>ID</code> 编号，或者，如果指定了角色名称，则返回玩家的唯一编号。</p>
 <p>类型是所需的关联 <code>ID</code> 编号的类型：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2136,7 +2140,7 @@ readparam(&lt;parameter number&gt;{,&lt;char_id&gt;})
 <td>宗族 <code>ID</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>对于除打印之外的大多数用途，数字比名称更好<br />
 （人们对他们的角色名字做了可怕的事情）。</p>
 <p>如果角色不在队伍或公会中，该函数将返回 0<br />
@@ -2192,7 +2196,7 @@ getfatherid({&lt;char_id&gt;})
 <p>此函数将返回有关调用脚本的角色的保存点的信息。<br />
 你可以使用它让角色在多个记录的保存点之间交换。<br />
 可用的信息类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2213,7 +2217,7 @@ getfatherid({&lt;char_id&gt;})
 <td>Y 坐标</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getcharip"></a></p>
 <h3><code>getcharip</code></h3>
 <pre><code class="language-text">getcharip({&quot;&lt;character name&gt;&quot;|&lt;account id&gt;|&lt;char id&gt;})
@@ -2262,7 +2266,7 @@ getfatherid({&lt;char_id&gt;})
 <p>禁用角色上调用脚本的 <code>SECURE_NPCTIMEOUT</code> 函数，<br />
 或通过给定的角色 <code>ID/character</code> 名称。</p>
 <p>有效标志：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2279,7 +2283,7 @@ getfatherid({&lt;char_id&gt;})
 <td>禁用 <code>SECURE_NPCTIMEOUT</code>。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>注意：<code>SECURE_NPCTIMEOUT</code> 必须是启用才能正常工作。</p>
 <pre><code class="language-text">\\
 </code></pre>
@@ -2480,7 +2484,7 @@ getitemname(&lt;aegis item name&gt;)
 </code></pre>
 <p>此函数根据传递的参数 <code>&lt;type&gt;</code> 和 <code>&lt;information&gt;</code> 返回 <code>&lt;equipment slot&gt;</code> 中装备的精炼成本。</p>
 <p>有效的成本类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2501,10 +2505,10 @@ getitemname(&lt;aegis item name&gt;)
 <td>适用于含有富集矿石的精炼</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>此函数将根据 <code>&lt;information&gt;</code> 参数返回精炼所需的成本。</p>
 <p>有效的信息类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -2521,7 +2525,7 @@ getitemname(&lt;aegis item name&gt;)
 <td>材料道具 <code>ID</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果失败，此函数将返回 -1。如果成本类型无效或装备槽中没有道具，则该函数将失败。</p>
 <p><a id="cmd-getareadropitem"></a></p>
 <h3><code>getareadropitem</code></h3>
@@ -2540,7 +2544,7 @@ getitemname(&lt;aegis item name&gt;)
 <pre><code class="language-text">getinventorylist {&lt;char_id&gt;};
 </code></pre>
 <p>本命令会填充一组数组，完整列出调用角色背包中的道具及其数据。这些数据足以在道具被删除后重新创建相同的道具。得到的数组如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -2677,7 +2681,7 @@ getitemname(&lt;aegis item name&gt;)
 <td>是否标记为收藏道具。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>这对于 <code>save/restore</code> 角色的背包来说可能很方便，因为没有其他命令返回如此完整的数据集，并且也可能是正确处理 <code>NPC</code> 交易者的唯一方法，该交易者可以转售卡片和名为道具的交易者</p>
 <ul>
 <li>由于 <code>NPC</code> 对象不能拥有道具，因此它们必须将道具数据存储在变量中并重新创建道具。</li>
@@ -2724,7 +2728,7 @@ getiteminfo(&lt;aegis item name&gt;,&lt;type&gt;)
 <p>此函数将在数据库中查找具有指定 <code>ID</code> 编号的道具并返回 <code>TYPE</code> 参数设置的信息。<br />
 如果没有这样的道具，它将返回 -1 ；如果请求支持道具名称，它将返回“”。</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -2749,10 +2753,10 @@ getiteminfo(&lt;aegis item name&gt;,&lt;type&gt;)
 <td>最高掉落概率，<code>1</code> 表示 <code>0.01%</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>数值为 <code>0</code> 时，魔物完全不掉落该道具（可能是稀有道具或任务道具）；数值为 <code>10000</code> 时，表示该道具仅由 NPC 商店出售。</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -2829,7 +2833,7 @@ getiteminfo(&lt;aegis item name&gt;,&lt;type&gt;)
 <td>子类型</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>请参阅 <code>doc/sample/getiteminfo.txt</code> 中的示例。</p>
 <p>返回值及其常量（常量=值），<br />
 可以使用该值或常量进行检查：</p>
@@ -2935,9 +2939,11 @@ getiteminfo(&lt;aegis item name&gt;,&lt;type&gt;)
 <pre><code class="language-text">mergeitem({,&lt;char_id&gt;});
 </code></pre>
 <p>打开合并道具窗口来合并可用的道具即可合并。</p>
-<p>示例<br />
-1。请参阅 <code>NPC</code> <code>npc/re/other/merge_item.txt</code>。<br />
-2。简单用法：</p>
+<p>示例</p>
+<ol>
+<li>请参阅 <code>NPC</code> <code>npc/re/other/merge_item.txt</code>。</li>
+<li>简单用法：</li>
+</ol>
 <pre><code class="language-text">    mes &quot;Let's check if any item can be merged.&quot;;
     close2;
     mergeitem;
@@ -2989,7 +2995,7 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 </code></pre>
 <p>该函数将定位角色对象、<code>NPC</code> 对象或宠物的坐标，并将它们的坐标放入调用它时指定的变量中。如果搜索成功，它将返回 0；如果给定的参数不是变量或搜索不成功，它将返回 -1。</p>
 <p>Type 是要搜索的对象的类型：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3018,7 +3024,7 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 <td>佣兵对象 <code>BL_ELEM</code> - 元素精灵对象</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>搜索值是可选的。如果未指定，则对于 <code>BL_PC</code> 和 <code>BL_PET</code> 类型，将始终返回调用脚本的角色的位置，<br />
 <code>NPC</code> 运行此函数（类型为 <code>BL_NPC</code>）的位置。</p>
 <p>如果指定了搜索值，则对于类型 <code>BL_PC</code> 和 <code>BL_NPC</code>，将找到具有指定名称的角色或 <code>NPC</code> 或 <code>GID</code>。</p>
@@ -3070,7 +3076,7 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 <pre><code class="language-text">gettimetick(&lt;tick type&gt;)
 </code></pre>
 <p>按 <code>&lt;tick type&gt;</code> 返回不同的时间值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -3091,13 +3097,13 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 <td>Unix 时间戳，即从 <code>1970-01-01</code> 起经过的秒数，可用于测量时间间隔。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-gettime"></a></p>
 <h3><code>gettime</code></h3>
 <pre><code class="language-text">gettime(&lt;type&gt;)
 </code></pre>
 <p>该函数将返回有关当前系统时间的指定信息。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3130,7 +3136,7 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 <td>年 <code>DT_DAYOFYEAR</code> - 一年中的日期 <code>DT_YYYYMMDD</code> - 当前日期，格式为 <code>YYYYMMDD</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>它只会返回数字。如果提供其他类型，将返回 -1。</p>
 <pre><code class="language-text">	if (gettime(DT_DAYOFWEEK) == SATURDAY) mes &quot;It's a Saturday. I don't work on Saturdays.&quot;;
 </code></pre>
@@ -3157,7 +3163,7 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 </code></pre>
 <p>此函数将返回地图或整个服务器上的用户数量。它返回的内容由 Type 指定。</p>
 <p>类型可以是以下值之一，它控制返回的内容：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3178,7 +3184,7 @@ mergeitem2({&quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;}});
 <td>运行脚本的 <code>NPC</code> 地图上所有角色的计数。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getmapusers"></a></p>
 <h3><code>getmapusers</code></h3>
 <pre><code class="language-text">getmapusers(&quot;&lt;map name&gt;&quot;)
@@ -3204,7 +3210,7 @@ getareaunits(&lt;type&gt;,&lt;&quot;map name&quot;&gt;,&lt;x1&gt;,&lt;y1&gt;,&lt
 <p><code>getmapunits</code> 返回指定 <code>&lt;&quot;map name&quot;&gt;</code> 地图中，类型为 <code>&lt;type&gt;</code> 的活动对象数量。</p>
 <p><code>getareaunits</code> 命令将返回当前位于指定区域内的 <code>&lt;type&gt;</code> 对象的数量，其中 <code>&lt;x1&gt;</code>、<code>&lt;y1&gt;</code>、<code>&lt;x2&gt;</code>、<code>&lt;y2&gt;</code> 构成该区域。</p>
 <p>Type 是要搜索的对象的类型：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3237,7 +3243,7 @@ getareaunits(&lt;type&gt;,&lt;&quot;map name&quot;&gt;,&lt;x1&gt;,&lt;y1&gt;,&lt
 <td><code>NPC</code> 对象 <code>BL_ELEM</code> - 元素精灵对象</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果提供了 <code>&lt;array_variable&gt;</code>：</p>
 <ul>
 <li>INT 变量将返回 <code>GID</code> 的列表。</li>
@@ -3346,7 +3352,7 @@ getareaunits(&lt;type&gt;,&lt;&quot;map name&quot;&gt;,&lt;x1&gt;,&lt;y1&gt;,&lt
 </code></pre>
 <p>该函数将查找并返回公会信息的请求类型。</p>
 <p>类型：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3395,7 +3401,7 @@ getareaunits(&lt;type&gt;,&lt;&quot;map name&quot;&gt;,&lt;x1&gt;,&lt;y1&gt;,&lt
 <td>公会主名称</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>注意：确保使用 requestguildinfo 脚本命令从角色服务器加载公会数据。<br />
 示例（新形成的公会）：</p>
 <pre><code class="language-text">.@gid = 1234;
@@ -3424,7 +3430,7 @@ setcastledata &quot;&lt;map name&gt;&quot;,&lt;type of data&gt;,&lt;value&gt;;
 </code></pre>
 <p>此函数返回地图名称所引用的城堡的城堡所有权信息。城堡信息存储在 <code>guild_castle</code> <code>SQL</code> 表中。</p>
 <p>数据类型对应于 <code>guild_castle</code> 表列：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3469,7 +3475,7 @@ setcastledata &quot;&lt;map name&gt;&quot;,&lt;type of data&gt;,&lt;value&gt;;
 <td>如果这座城堡雇用了卡夫拉，则为 1，否则为 0。 <code>CD_ENABLED_GUARDIAN0</code> - 如果有第一个监护人（士兵监护人），则为 1 <code>CD_ENABLED_GUARDIAN1</code> - 如果有第二个监护人（士兵监护人），则为 1 <code>CD_ENABLED_GUARDIAN2</code> - 如果有第三个监护人（士兵监护人），则为 1 <code>CD_ENABLED_GUARDIAN3</code> - 是1，如果第 4 个监护人存在（弓箭手监护人） <code>CD_ENABLED_GUARDIAN4</code> - 如果第 5 个监护人存在（弓箭手监护人），则为 1 <code>CD_ENABLED_GUARDIAN5</code> - 如果第 6 个监护人存在（骑士监护人），则为 1 <code>CD_ENABLED_GUARDIAN6</code> - 如果第 7 个监护人存在，则为 1 （骑士守护者）<code>CD_ENABLED_GUARDIAN7</code> - 如果第 8 个守护者存在，则为 1（骑士守护者）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>所有类型的数据都有其含义由帝国之战脚本决定，<br />
 但以下情况除外：</p>
 <ul>
@@ -3536,7 +3542,7 @@ getskilllv(&quot;&lt;skill name&gt;&quot;)
 <pre><code class="language-text">getskilllist({&lt;char_id&gt;});
 </code></pre>
 <p>本命令设置一堆数组以及调用脚本的角色拥有的技能的完整列表。这是你得到的：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3561,7 +3567,7 @@ getskilllv(&quot;&lt;skill name&gt;&quot;)
 <td>上述数组中的技能数量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>虽然“getskillv”在大多数情况下可能更有用，但这是存储所有技能并使角色暂时成为其他东西的最简单方法。进阶职业一天？这对于查看角色拥有多少技能也很有用。</p>
 <p>本命令不计算设置为标志 4 （永久授予）(<code>ALL_BUYING_STORE/ALL_INCCARRY</code>) 的技能</p>
 <p><a id="cmd-getrandmobid"></a></p>
@@ -3580,7 +3586,7 @@ getskilllv(&quot;&lt;skill name&gt;&quot;)
 	MOBG_TAEKWON_MISSION
 </code></pre>
 <p>有效的 <code>&lt;flag&gt;</code> 值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -3617,7 +3623,7 @@ getskilllv(&quot;&lt;skill name&gt;&quot;)
 <td>应用全部标志。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getmonsterinfo"></a></p>
 <h3><code>getmonsterinfo</code></h3>
 <pre><code class="language-text">getmonsterinfo(&lt;mob ID&gt;,&lt;type&gt;)
@@ -3627,7 +3633,7 @@ getmonsterinfo(&lt;mob name&gt;,&lt;type&gt;)
 如果没有这样的魔物（或者类型值无效），它将返回-1，<br />
 或 <code>null</code>（如果你请求魔物的名称）。</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -3748,7 +3754,7 @@ getmonsterinfo(&lt;mob name&gt;,&lt;type&gt;)
 <td>魔物 ID</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>有关更多详细信息，请参阅 <code>doc/sample/getmonsterinfo.txt</code> 中的示例。</p>
 <p><a id="cmd-getmobdrops"></a></p>
 <h3><code>getmobdrops</code></h3>
@@ -3895,7 +3901,7 @@ setoption &lt;option number&gt;{,&lt;flag&gt;{,&lt;char_id&gt;}};
 0x100000 - 座狼出现。<br />
 0x200000 - 角色骑着座狼。</p>
 <p>对本命令的第二个版本 (opt1) 有效的选项号为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -3924,7 +3930,7 @@ setoption &lt;option number&gt;{,&lt;flag&gt;{,&lt;char_id&gt;}};
 <td>石化（仍然可以行走的状态）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>对本命令的第三个版本 (opt2) 有效的选项号为：</p>
 <p>0x1 - 中毒。<br />
 0x2 - 被诅咒了。<br />
@@ -3983,7 +3989,7 @@ checkdragon({&lt;char_id&gt;});
 <p><code>setdragon</code> 函数切换为调用脚本的角色安装龙。<br />
 如果成功，它将返回 1，否则返回 0。</p>
 <p>可用的颜色有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4012,7 +4018,7 @@ checkdragon({&lt;char_id&gt;});
 <td>红龙</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>注意：角色必须是符文骑士并且拥有技能<code>RK_DRAGONTRAINING</code>才能获得坐骑</p>
 <p>如果调用脚本的角色骑着龙，则附带的函数将返回 1 ，如果不是，则返回 0 。</p>
 <p><a id="cmd-setmadogear"></a>
@@ -4128,7 +4134,7 @@ isday()
 </code></pre>
 <p>检查RE 模式功能是否为启用或不在 <code>renewal.hpp</code> 中，如果启用则返回 1，对于禁用则返回 0。</p>
 <p>要检查的RE 模式功能由数字 <code>&lt;type&gt;</code> 确定。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4161,7 +4167,7 @@ isday()
 <td><code>RENEWAL_ASPD</code>（RE 模式 <code>ASPD</code>）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <pre><code class="language-text">\\
 </code></pre>
 <p>3,1.- 道具相关命令</p>
@@ -4217,7 +4223,7 @@ detachrid;
 </code></pre>
 <p>本命令会将其他 RID 附加到当前脚本，而不分离调用 <code>RID</code>。如果成功，则返回 1；如果失败，则返回 0。</p>
 <p><code>&lt;type&gt;</code> 确定附加的 RID：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4258,9 +4264,9 @@ detachrid;
 <td>指定宗族 <code>ID</code> 的宗族成员。 [参数：<code>&lt;clan id&gt;</code>] 账号 <code>ID</code>：如果类型为账号 <code>ID</code>，则附加指定的账号 <code>ID</code>。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>&lt;flag&gt;</code> 可以防止附加某些玩家：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4277,7 +4283,7 @@ detachrid;
 <td>玩家当前正在运行的另一个脚本将不会被附加。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-rid2name"></a></p>
 <h3><code>rid2name</code></h3>
 <pre><code class="language-text">rid2name(&lt;rid&gt;)
@@ -4301,7 +4307,7 @@ detachrid;
 <pre><code class="language-text">showscript &quot;&lt;message&gt;&quot;{,&lt;GID&gt;, &lt;flag&gt;};
 </code></pre>
 <p>使已挂接玩家或 <code>GID</code> 说出类似喊出技能名称的消息，该消息将被周围的每个人看到，但不会在聊天窗口中看到。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4318,7 +4324,7 @@ detachrid;
 <td>消息仅发送至附加的玩家。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-warp"></a></p>
 <h3><code>warp</code></h3>
 <pre><code class="language-text">warp &quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;{,&lt;char id&gt;};
@@ -4358,7 +4364,7 @@ detachrid;
 </code></pre>
 <p>在给定队伍 <code>ID</code> 的情况下，将队伍传送到指定的地图和坐标，你可以使用 <code>getcharid(1)</code> 获得该坐标。你还可以使用 <code>getcharid(1,&lt;player_name&gt;)</code> 请求另一个队伍 id（给定会员名称）。</p>
 <p>你可以使用以下“贴图名称”来实现特殊的变形行为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4387,7 +4393,7 @@ detachrid;
 <td>所有队伍成员都传送到当前地图中的相同随机位置</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果你指定 <code>from_mapname</code>，则 <code>warpparty</code> 将仅影响该地图上的那些。</p>
 <p><code>&lt;range x&gt;</code> 和 <code>&lt;range y&gt;</code> 可选值允许使用玩家的传送点进行随机化。这些值将从给定的 <code>&lt;x&gt;</code> 中随机添加或减去<br />
 和 <code>&lt;y&gt;</code> 坐标。</p>
@@ -4405,7 +4411,7 @@ detachrid;
 </code></pre>
 <p>在给定公会 id 的情况下，将公会传送到指定的地图和坐标，你可以使用 <code>getcharid(2)</code> 获取该 ID。你还可以使用 <code>getcharid(2,&lt;player_name&gt;)</code> 请求另一个公会 ID（给定会员姓名）。</p>
 <p>你可以使用以下“贴图名称”来实现特殊的变形行为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4426,7 +4432,7 @@ detachrid;
 <td>所有公会成员都传送到当前已挂接玩家的保存点（如果没有附加玩家将失败）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">warpguild &quot;prontera&quot;,x,y,Guild_ID;
 </code></pre>
@@ -4500,7 +4506,7 @@ save &quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;{,{&lt;range x&gt;,&lt;rang
 <p>本命令将恢复并完全恢复所选角色的 <code>HP/SP</code>。<br />
 成功使用后返回 1 。</p>
 <p><code>&lt;type&gt;</code> 是目标，并确定 <code>&lt;option&gt;</code> 参数：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4529,11 +4535,11 @@ save &quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;{,{&lt;range x&gt;,&lt;rang
 <td>全部 -&gt; 无（采用 <code>&lt;revive_flag&gt;</code> 作为选项）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果未指定选项，则调用脚本的玩家的角色 <code>ID</code>、队伍 <code>ID</code>、公会 <code>ID</code>、<br />
 或将使用地图。</p>
 <p><code>&lt;revive_flag&gt;</code> 确定操作：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4554,7 +4560,7 @@ save &quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;{,{&lt;range x&gt;,&lt;rang
 <td>仅复活已死亡的玩家</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>&lt;map name&gt;</code> 可以选择用于定义单个映射，以针对类型 1 (队伍) 和 2 (公会) 执行命令。</p>
 <p>示例：</p>
 <pre><code class="language-text">	// 仅在地图“morocc”上调用队伍时恢复角色
@@ -4810,7 +4816,7 @@ getitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 如果指定了可选的账号 <code>ID</code> ，并且目标角色当前在线，则将在其背包中创建道具。如果他们不在线，就不会发生任何事情。它的工作原理与 <code>getitem</code> 基本相同，但更加灵活。</p>
 <p>与 <code>getitem</code> 不同的参数是：</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -4835,7 +4841,7 @@ getitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 <td>各卡槽中的卡片 ID；需要插卡时填写对应槽位的卡片编号。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Card1-card4 值还用于存储名为道具的名称信息，以及武器和盔甲的元素精灵属性。你可以通过这种方式创建一个命名的道具，但是，如果你只需要一个命名的标准装备，<br />
 使用 <code>getnameditem</code> 函数要容易得多。</p>
 <p>如果你想销毁然后完美地重新创建名为道具的文件，则需要保留这些值，请参阅 <code>getinventorylist</code>。</p>
@@ -4890,7 +4896,7 @@ getitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 <p>1 - 冰，2 - 地球 3 - 火 4 - 风。</p>
 <p>显然，你甚至可以用这个命令创建同一个宠物蛋的副本，创建一个宠物，它是相同的，但同时存在于两个蛋中，并且可能从其中一个蛋中孵化出来，尽管我不确定这会真正造成什么样的混乱。</p>
 <p><code>getitem3</code> 是 <code>getitem2</code> 的高级版本，它还使用道具随机词条作为附加值。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4911,9 +4917,9 @@ getitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>getitem4</code> 是 <code>getitem3</code> 的高级版本，也使用等级作为附加值。有效成绩为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4942,7 +4948,7 @@ getitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 <td>A 级</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>获得具有幽灵属性的猩红武器的示例：</p>
 <pre><code class="language-text">	// +9 猩红匕首 [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
@@ -4957,7 +4963,7 @@ getitembound &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;bound type&gt;{,&l
 </code></pre>
 <p>本命令的行为与 <code>getitem</code> 相同，但创建的道具将按照绑定类型指定绑定到目标角色。以这种方式创建的所有道具不能被丢弃、出售、贩卖、拍卖或邮寄，并且在某些情况下不能被交易或存储。</p>
 <p>有效的绑定类型为： <code>Bound_Account</code> : 账号 Bound 道具</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -4978,7 +4984,7 @@ getitembound &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;bound type&gt;{,&l
 <td>角色绑定道具</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getitembound2"></a>
 <a id="cmd-getitembound3"></a>
 <a id="cmd-getitembound4"></a></p>
@@ -4993,7 +4999,7 @@ getitembound4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;
 <p>本命令的行为与 <code>getitem2</code> 相同，但创建的道具将按照绑定类型指定绑定到目标角色。以这种方式创建的所有道具不能被丢弃、出售、贩卖、拍卖或邮寄，并且在某些情况下不能被交易或存储。</p>
 <p>有关绑定类型的列表，请参阅 <code>getitembound</code>。</p>
 <p><code>getitembound3</code> 是 <code>getitembound2</code> 的高级版本，它还使用道具随机词条作为附加值。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5014,9 +5020,9 @@ getitembound4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>getitembound4</code> 是 <code>getitembound3</code> 的高级版本，也使用等级作为附加值。有效成绩为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5045,7 +5051,7 @@ getitembound4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;
 <td>A 级</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>获得具有幽灵属性的猩红武器的示例：</p>
 <pre><code class="language-text">	// +9 猩红匕首 [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
@@ -5099,7 +5105,7 @@ rentitem4 &quot;&lt;item name&gt;&quot;,&lt;time&gt;,&lt;identify&gt;,&lt;refine
 <p>在已挂接角色的背包中创建租赁道具。 道具将在 <code>&lt;time&gt;</code> 秒后过期并被自动删除。请参阅 <code>rentitem</code> 了解更多详细信息。</p>
 <p>有关扩展参数的说明，请参阅 <code>getitem2</code>。</p>
 <p><code>rentitem3</code> 是 <code>rentitem2</code> 的高级版本，它还使用道具随机词条作为附加值。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5120,9 +5126,9 @@ rentitem4 &quot;&lt;item name&gt;&quot;,&lt;time&gt;,&lt;identify&gt;,&lt;refine
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>rentitem4</code> 是 <code>rentitem3</code> 的高级版本，也使用等级作为附加值。有效成绩为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5151,7 +5157,7 @@ rentitem4 &quot;&lt;item name&gt;&quot;,&lt;time&gt;,&lt;identify&gt;,&lt;refine
 <td>A 级</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>获得具有幽灵属性的猩红武器的示例：</p>
 <pre><code class="language-text">	// +9 猩红匕首 [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
@@ -5183,7 +5189,7 @@ makeitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&quot;&lt;map name&gt;&qu
 <p>本命令将在地图的指定单元格上创建道具。请参阅 <code>makeitem</code> 了解更多详细信息。</p>
 <p>有关扩展参数的说明，请参阅 <code>getitem2</code>。</p>
 <p><code>makeitem3</code> 是 <code>makeitem2</code> 的高级版本，它还使用道具随机词条作为附加值。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5204,9 +5210,9 @@ makeitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&quot;&lt;map name&gt;&qu
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>makeitem4</code> 是 <code>makeitem3</code> 的高级版本，也使用等级作为附加值。有效成绩为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5235,7 +5241,7 @@ makeitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&quot;&lt;map name&gt;&qu
 <td>A 级</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>获得具有幽灵属性的猩红武器的示例：</p>
 <pre><code class="language-text">	// 0.5% 概率获得 +0 瓦尔基里护盾 [1]
 	// 中性抵抗 +10% 和 5% 伤害从人形或玩家减少
@@ -5311,7 +5317,7 @@ delitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 <p>本命令将从 <code>invoking/target</code> 角色中删除指定数量的道具。<br />
 有关扩展参数的说明，请参阅 <code>getitem2</code>。</p>
 <p><code>delitem3</code> 是 <code>delitem2</code> 的高级版本，也使用道具随机词条作为标准。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5332,7 +5338,7 @@ delitem4 &quot;&lt;item name&gt;&quot;,&lt;amount&gt;,&lt;identify&gt;,&lt;refin
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>delitem4</code> 是 <code>delitem3</code> 的高级版本，也使用等级作为标准。</p>
 <p><a id="cmd-delitemidx"></a></p>
 <h3><code>delitemidx</code></h3>
@@ -5409,7 +5415,7 @@ countitem4(&quot;&lt;item name&gt;&quot;,&lt;identify&gt;,&lt;refine&gt;,&lt;att
 <p>此函数将返回指定道具 <code>ID</code> 的道具编号以及调用脚本的角色在背包中具有的其他参数。<br />
 有关扩展参数的说明，请参阅 <code>getitem2</code>。</p>
 <p><code>countitem3</code> 是 <code>countitem2</code> 的高级版本，也使用道具随机词条作为标准。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5430,7 +5436,7 @@ countitem4(&quot;&lt;item name&gt;&quot;,&lt;identify&gt;,&lt;refine&gt;,&lt;att
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>countitem4</code> 是 <code>countitem3</code> 的高级版本，也使用等级作为标准。</p>
 <p><a id="cmd-cartcountitem2"></a>
 <a id="cmd-storagecountitem2"></a>
@@ -5467,7 +5473,7 @@ rentalcountitem4(&quot;&lt;item name&gt;&quot;,&lt;identify&gt;,&lt;refine&gt;,&
 <p>此函数将返回指定道具 <code>ID</code> 的租赁道具数量以及调用脚本的角色在背包中具有的其他参数。<br />
 有关扩展参数的说明，请参阅 <code>getitem2</code>。</p>
 <p><code>rentalcountitem3</code> 是 <code>rentalcountitem2</code> 的高级版本，也使用道具随机词条作为标准。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5488,7 +5494,7 @@ rentalcountitem4(&quot;&lt;item name&gt;&quot;,&lt;identify&gt;,&lt;refine&gt;,&
 <td>数组元素随机词条参数的变量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>rentalcountitem4</code> 是 <code>rentalcountitem3</code> 的高级版本，也使用等级作为标准。</p>
 <p><a id="cmd-countbound"></a></p>
 <h3><code>countbound</code></h3>
@@ -5589,7 +5595,7 @@ consumeitem &quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;};
 <p>你可以在 <code>db/produce_db.txt</code> 中看到此类道具等级的完整列表，它决定了实际可以生成的内容。仅当调用脚本的角色实际上可以生产该类型的道具并且在其背包中具有适当的原材料时，该窗口才不会为空。</p>
 <p>生成道具的成功率与与道具等级相关的技能的成功率相同。如果没有技能ID，成功率为50%。</p>
 <p>有效的道具等级是：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5622,7 +5628,7 @@ consumeitem &quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;};
 <td>元素精灵转换器</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-cooking"></a></p>
 <h3><code>cooking</code></h3>
 <pre><code class="language-text">cooking &lt;dish level&gt;;
@@ -5631,7 +5637,7 @@ consumeitem &quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;};
 <code>db/produce_db.txt</code>。</p>
 <p>如果调用脚本的角色没有足够的烹饪菜肴所需的成分，该窗口将显示为空。</p>
 <p>有效菜肴等级是：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5680,7 +5686,7 @@ consumeitem &quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;};
 <td>等级 10 菜</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>虽然要求设置菜品等级，但是设置为1也没关系<br />
 并且你想要烹饪等级 10 菜肴，只要你获得了烹饪菜肴所需的配料，本命令就可以工作。</p>
 <p><a id="cmd-makerune"></a></p>
@@ -5702,7 +5708,7 @@ consumeitem &quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;};
 <pre><code class="language-text">failedremovecards &lt;equipment slot&gt;,&lt;type&gt;;
 </code></pre>
 <p>本命令将从调用脚本的角色的指定装备插槽中找到的道具中删除所有卡。 “type”决定了道具和卡片会发生什么：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5723,7 +5729,7 @@ consumeitem &quot;&lt;item name&gt;&quot;{,&lt;char_id&gt;};
 <td>将保留卡片，但销毁道具。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>无论是什么类型，都会在屏幕上显示失败效果。</p>
 <p><a id="cmd-repair"></a></p>
 <h3><code>repair</code></h3>
@@ -5811,7 +5817,7 @@ autoequip &lt;item id&gt;,&lt;option&gt;;
 <p>调用商店搜索窗口，允许搜索自动售货店和购买商店。</p>
 <p>参数 <code>&lt;uses&gt;</code> 指示在必须重新打开窗口之前可以启动多少次搜索。</p>
 <p>参数 <code>&lt;effect&gt;</code> 影响双击结果道具时发生的情况，可以是以下之一：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5828,7 +5834,7 @@ autoequip &lt;item id&gt;,&lt;option&gt;;
 <td>直接开店，不分距离。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>可选参数<code>&lt;map name&gt;</code>表示要搜索商店的地图名称。<br />
 如果未设置，搜索将在调用脚本的角色当前所在的地图上进行。<br />
 <code>&lt;map name&gt;</code> 的特殊值是：</p>
@@ -5871,7 +5877,7 @@ disable_command;
 </code></pre>
 <p>与 <code>openstorage</code> 命令类似，不同之处在于本命令可以通过指定的 <code>&lt;storage_id&gt;</code> 打开附加存储。对于 <code>&lt;storage_id&gt;</code>，请阅读存储组的 <code>conf/inter_server.yml</code>。</p>
 <p><code>&lt;mode&gt;</code> 的值为： <code>STOR_MODE_NONE</code> : 玩家只能读取存储条目。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -5892,7 +5898,7 @@ disable_command;
 <td>玩家可以获取道具并将其放入存储中。 （默认）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">	if (vip_status(VIP_STATUS_ACTIVE)) {
 		mes &quot;I will open your Premium storage.&quot;;
@@ -5998,7 +6004,7 @@ disable_command;
 </code></pre>
 <p>此函数的工作方式与 <code>openstorage</code> 相同，但会打开一个公会存储窗口，而不是调用脚本的角色所属的公会的公会存储。</p>
 <p>返回值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -6031,7 +6037,7 @@ disable_command;
 <td>玩家无权使用公会存储。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-guildopenstorage_log"></a></p>
 <h3><code>guildopenstorage_log</code></h3>
 <pre><code class="language-text">guildopenstorage_log({&lt;char id&gt;})
@@ -6087,7 +6093,7 @@ guildskill &quot;&lt;skill name&gt;&quot;,&lt;level&gt;
 <pre><code class="language-text">resetlvl &lt;action type&gt;{,&lt;char_id&gt;};
 </code></pre>
 <p>这是一个角色重置命令，主要用于支持高级职业的重生脚本，它将根据给定的操作类型重置调用脚本的角色的统计信息和等级。有效的操作类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类型</th>
@@ -6112,7 +6118,7 @@ guildskill &quot;&lt;skill name&gt;&quot;,&lt;level&gt;
 <td>职业等级设为 <code>1</code>，职业经验设为 <code>0</code>；其他不变。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>在所有情况下，角色所拥有的一切都将被取消装备。</p>
 <p>尽管它不返回值，但它在官方重生脚本中被用作函数。询问 <code>AppleGirl</code> 为什么。</p>
 <p><a id="cmd-resetstatus"></a></p>
@@ -6160,7 +6166,7 @@ sc_end_class {&lt;char_id&gt;{,&lt;job_id&gt;}};
 <p>某些状态更改需要一个附加参数 <code>&lt;value 1&gt;</code>，它通常会按给定的数字或百分比修改玩家统计信息。每个状态的值都不同，有时为零。</p>
 <p>可选参数 <code>&lt;rate&gt;</code> 指定状态触发概率，<code>100</code> 表示 <code>1%</code>。它主要用于道具脚本；在 NPC 脚本中使用时，必须设置相应标志，概率参数才会生效。</p>
 <p>可选参数 <code>&lt;flag&gt;</code> 为位掩码，决定如何施加状态：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -6189,7 +6195,7 @@ sc_end_class {&lt;char_id&gt;{,&lt;job_id&gt;}};
 <td>不向客户端发送状态图标。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果给出了 <code>&lt;GID&gt;</code> ，则将在指定的角色而不是挂接到脚本的状态上调用状态更改。这只能在设置速率和标志后定义。</p>
 <p><code>sc_start2</code> 和 <code>sc_start4</code> 允许传递额外参数，并且仅用于需要它们的效果。额外值的含义因效果类型而异。有关更多信息，请阅读 <code>status_change</code>.txt，其中包含所有状态更改及其源中 val1、val2、val3 和 val4 用法的列表。</p>
 <p><code>sc_end</code> 将删除指定的状态效果。如果给出 <code>SC_ALL</code> (-1)，它将完全删除所有状态（尽管永久状态将重新应用）。</p>
@@ -6362,7 +6368,7 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 <p>技能 <code>ID/skill</code> 命名将用作启动加成的触发器的技能。 （自动奖励3）</p>
 <p>可选参数“flag”用于对脚本可以触发的攻击类型进行分类（它与 <code>bAutoSpell</code> 加成脚本共享相同的标志）：</p>
 <p>触发条件分为三个类别，可按位组合：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类别</th>
@@ -6391,7 +6397,7 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 <td>攻击类型仅为 <code>BF_WEAPON</code> 时，默认 <code>BF_NORMAL</code>；否则默认 <code>BF_SKILL + BF_NORMAL</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>可选参数“其他脚本”和“加成脚本”之间的区别在于，<br />
 前一个仅在攻击（或被攻击）时触发，后一个也运行状态计算，这确保在持续时间内恢复状态计算中丢失的 <code>bonus</code> 。因此，“加成 script”在技术上应该接受<br />
 仅限 <code>bonus</code> 命令。而我们通常使用“其他脚本”来展示视觉效果。</p>
@@ -6407,7 +6413,7 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 </code></pre>
 <p>向玩家附加一段脚本加成，持续时间以秒为单位。时间到期后自动失效，相同加成默认不能叠加。玩家退出登录时，默认会保存到数据库的 <code>bonus_script</code> 表中。</p>
 <p>标志为位掩码，可组合使用：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -6464,10 +6470,10 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 <td>强制添加重复脚本；不能与 <code>1024</code> 叠加。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>同时设置两者时，优先采用 <code>1024</code>，忽略 <code>2048</code>。</p>
 <p><code>&lt;type&gt;</code> 用于 <code>debuff_on_logout</code> 判断脚本属于增益还是减益：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -6488,7 +6494,7 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 <td>减益效果。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>Status_icon</code>：请参阅 <code>src/map/script_constants.hpp</code> 中的“状态图标”部分。默认值为 <code>SI_BLANK</code> (-1)。</p>
 <p>示例：</p>
 <pre><code class="language-yaml">  - Id: 512
@@ -6524,7 +6530,7 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 </code></pre>
 <p>移除玩家通过抄袭或 Reproduce 取得的技能。成功返回 <code>1</code>，否则返回 <code>0</code>。</p>
 <p>标志值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -6541,7 +6547,7 @@ autobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill na
 <td>操作 <code>Reproduce</code> 技能。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-skill"></a>
 <a id="cmd-addtoskill"></a></p>
 <h3><code>skill</code> / <code>addtoskill</code></h3>
@@ -6556,7 +6562,7 @@ addtoskill &quot;&lt;skill name&gt;&quot;,&lt;level&gt;{,&lt;flag&gt;};
 <p><code>&lt;flag&gt;</code> 为 <code>2</code> 时，<code>&lt;level&gt;</code> 表示可叠加的额外技能等级。角色原本没有该技能时，以 <code>0 + &lt;level&gt;</code> 作为当前技能等级。</p>
 <p>标志 3 与标志 1 相同，因为它保存到数据库。  但是，当采取任何调整技能树的操作（<code>reset/job</code> 更改）时，这些技能将被忽略。</p>
 <p>标志常量：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -6581,7 +6587,7 @@ addtoskill &quot;&lt;skill name&gt;&quot;,&lt;level&gt;{,&lt;flag&gt;};
 <td><code>SKILL_PERM_GRANT</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <pre><code class="language-text">// 这将永久给出角色 Stone Throw (`TF_THROWSTONE`,152)，位于
 // 等级 1。
     skill 152,1,0;
@@ -6658,7 +6664,7 @@ adopt(&lt;parent_id&gt;,&lt;baby_id&gt;);
 </code></pre>
 <p>该函数将向指定的宝宝角色发送客户端收养请求。父值可以是任一父值。父母和婴儿都需要在线才能进行收养工作。</p>
 <p>返回值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -6703,7 +6709,7 @@ adopt(&lt;parent_id&gt;,&lt;baby_id&gt;);
 <td>你不能收养已婚人士。 （客户留言）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <pre><code class="language-text">//
 </code></pre>
 <p>4,3.- 婚姻相关命令结束</p>
@@ -6762,7 +6768,7 @@ getpcblock {&lt;account ID&gt;};
 <p>当 <code>&lt;state&gt;</code> 为 true 时，该操作被阻止，而 false 则再次允许该操作。</p>
 <p><code>getpcblock</code> 命令返回当前启用块标志的位掩码值。</p>
 <p>可用的 <code>&lt;type&gt;</code> 值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>标志</th>
@@ -6823,7 +6829,7 @@ getpcblock {&lt;account ID&gt;};
 <td>所有标志的按位或组合。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">// 使已挂接玩家不受魔物的影响（与 `@monsterignore` 相同）
 	setpcblock PCBLOCK_IMMUNE, true;
@@ -7321,7 +7327,7 @@ detachnpctimer {&quot;&lt;NPC name&gt;&quot;};
 <code>NPC</code> 的事件标签将被触发，因此你可以进行适当的清理（触发此事件时，玩家仍然附加）。</p>
 <p><code>setnpctimer</code> 命令将显式地将计时器设置为给定的计时值。<br />
 <code>getnpctimer</code> 提供计时器信息。它的参数定义了什么类型：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -7342,7 +7348,7 @@ detachnpctimer {&quot;&lt;NPC name&gt;&quot;};
 <td>将返回计时器已触发的次数，并将在指定的 <code>NPC</code> 中触发 <code>OnTimer&lt;tick&gt;:</code> 标签。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例 1：</p>
 <pre><code class="language-text">	&lt;NPC Header&gt; {
 </code></pre>
@@ -7528,7 +7534,7 @@ Awake 用于取消睡眠。当在 <code>NPC</code> 上调用 awake 时，它​�
 （只要从 <code>NPC</code> 执行 npcshop* 命令，请参阅下面的注释）。这些标签如果使用，将取代商店处理道具买卖的方式，<br />
 允许创建充满活力的商店。</p>
 <p>标签 <code>OnBuyItem</code> 设置以下数组：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -7545,9 +7551,9 @@ Awake 用于取消睡眠。当在 <code>NPC</code> 上调用 awake 时，它​�
 <td>购买金额</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>标签 <code>OnSellItem</code> 设置以下数组：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -7656,7 +7662,7 @@ Awake 用于取消睡眠。当在 <code>NPC</code> 上调用 awake 时，它​�
 <td>随机词条参数 5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>注意：只有执行 npcshop* 命令时才会触发这些标签，因为这些命令在商店 <code>NPC</code> 上设置了特殊数据，在源中名为 <code>master_nd</code> 。上述标签在商店给出的<code>master_nd</code>的<code>NPC</code>中触发。</p>
 <p>动态商店的完整示例可以在 <code>doc/sample/npc_dynamic_shop.txt.</code> 中找到</p>
 <p><a id="cmd-npcshopitem"></a></p>
@@ -7784,7 +7790,7 @@ disablearena;
 <p>此函数将返回有关附加候诊室或附加到指定 <code>NPC</code>（如果有）的候诊室的候诊室状态的信息。</p>
 <p>有效的信息类型有：</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -7829,7 +7835,7 @@ disablearena;
 <td>聊天室人数是否超过触发人数。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-warpwaitingpc"></a></p>
 <h3><code>warpwaitingpc</code></h3>
 <pre><code class="language-text">warpwaitingpc &quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;{,&lt;number of people&gt;};
@@ -7902,7 +7908,7 @@ disablearena;
 0 表示 <code>OFF</code>，1 表示 <code>ON</code>。请参阅 <code>setmapflag</code> 以获取地图标志列表。</p>
 <p>对于 <code>MF_RESTRICTED</code>，返回地图的区域值。</p>
 <p>可选参数“type”用于 <code>skill_damage</code> 地图标志：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -7919,7 +7925,7 @@ disablearena;
 <td>伤害反对玩家 <code>SKILLDMG_MOB</code>: 伤害反对魔物 <code>SKILLDMG_BOSS</code>: 伤害反对老板 <code>SKILLDMG_OTHER</code>: 伤害反对其他 <code>SKILLDMG_CASTER</code>: 施法者类型</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-setbattleflag"></a>
 <a id="cmd-getbattleflag"></a></p>
 <h3><code>setbattleflag</code> / <code>getbattleflag</code></h3>
@@ -7958,7 +7964,7 @@ getbattleflag(&quot;&lt;battle flag&gt;&quot;)
 </code></pre>
 <p>本命令将收集位于 From 地图上的所有角色并将它们批量传送到 To 地图上的同一点，或者如果坐标为零，则将它们随机分布在那里。 <code>Random</code> 被理解为一个特殊的 To 地图名称，意味着在同一张地图上随机洗牌每个人。</p>
 <p>（可选）可以指定类型和 <code>ID</code>。可用类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -7979,7 +7985,7 @@ getbattleflag(&quot;&lt;battle flag&gt;&quot;)
 <td>队伍</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">// 将在地图普隆德拉上将公会的所有成员与 `ID` 63 传送到地图艾伯塔省。
 	mapwarp &quot;prontera&quot;,&quot;alberta&quot;,150,150,1,63;
@@ -7995,7 +8001,7 @@ getbattleflag(&quot;&lt;battle flag&gt;&quot;)
 </code></pre>
 <p>本命令遍历指定的映射，并为每个玩家和魔物发现那里做的事情。</p>
 <p>标志是位掩码 （将数字相加以获得你想要的效果）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -8016,7 +8022,7 @@ getbattleflag(&quot;&lt;battle flag&gt;&quot;)
 <td>删除所有非监护人或 Emperium 的魔物。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>因此，标志 7 将意味着“清除除守护者和帝国之外的所有魔物并将所有角色踢出”，这就是官方脚本在城堡投降时所做的事情。在 <code>WoE</code> 启动后，脚本会执行 2 （将所有入侵者排除在外）。</p>
 <p>例如，检查发行版中的 <code>WoE</code> 脚本。</p>
 <p><a id="cmd-agitstart"></a>
@@ -8084,7 +8090,7 @@ gvgoff3 &quot;&lt;map name&gt;&quot;;
 如果由于某种原因失败。它主要用于城堡管理器<code>NPC</code>。</p>
 <p>地图名称和监护人编号（0 和 7 之间的值）定义目标。
 Type 表示要返回什么信息：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -8105,7 +8111,7 @@ Type 表示要返回什么信息：</p>
 <td>当前 HP</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getguildalliance"></a></p>
 <h3><code>getguildalliance</code></h3>
 <pre><code class="language-text">getguildalliance(&lt;guild id1&gt;, &lt;guild id2&gt;);
@@ -8115,7 +8121,7 @@ Type 表示要返回什么信息：</p>
 <p>返回值：
 -2 - 公会 <code>ID1</code> 不存在
 -1 - 公会 <code>ID2</code> 不存在</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -8136,7 +8142,7 @@ Type 表示要返回什么信息：</p>
 <td>公会都是对手</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <pre><code class="language-text">//
 </code></pre>
 <p>5,2.- 公会相关命令结束</p>
@@ -8157,7 +8163,7 @@ npcstop( {&quot;&lt;npc name&gt;&quot;, {&quot;&lt;flag&gt;&quot;}});
 <p><code>npcstop</code> 将停止运动。</p>
 <p><code>npcstop</code> 中的 <code>&lt;flag&gt;</code> 值影响设备的停止方式。以下标志是按位值（可以使用管道运算符组合）：</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -8186,7 +8192,7 @@ npcstop( {&quot;&lt;npc name&gt;&quot;, {&quot;&lt;flag&gt;&quot;}});
 <td>强制立即停止移动。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>默认值：<code>USW_FIXPOS</code> | <code>USW_MOVE_FULL_CELL</code> | <code>USW_FORCE_STOP</code></p>
 <p>在传输过程中，<code>NPC</code> 将是可单击的，但调用它会导致其停止移动，这将使其坐标与客户端根据速度和运动坐标计算出的坐标不同。</p>
 <p>只有少数 <code>NPC</code> 外观有行走动画，而那些有行走动画的人，由于 <code>NPC</code> 行走代码中的问题，在移动 <code>NPC</code> 时不会调用动画，这看起来有点傻。通过定义职业- 你可能会取得更好的成功<br />
@@ -8397,7 +8403,7 @@ pvpoff &quot;&lt;map name&gt;&quot;;
 注意：at 命令的默认等级是 0，而 char 命令的默认等级是 100。</p>
 <p>以下变量在执行时设置：</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -8418,7 +8424,7 @@ pvpoff &quot;&lt;map name&gt;&quot;;
 <td>传入参数数量。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <p>当用户输入命令<code>@test</code>时，将显示天使效果。</p>
 <pre><code class="language-text">	-	script	atcmd_example	-1,{
@@ -8618,7 +8624,7 @@ unitattack &lt;GID&gt;,&quot;&lt;Target Name&gt;&quot;{,&lt;action type&gt;};
 建议使用<code>unitblockmove</code>强制停止带有<code>OnTouch</code>的设备。</p>
 <p><code>&lt;flag&gt;</code> 值影响设备的停止方式。以下标志是按位值（可以使用管道运算符组合）：</p>
 <p>可用值如下：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -8647,14 +8653,14 @@ unitattack &lt;GID&gt;,&quot;&lt;Target Name&gt;&quot;{,&lt;action type&gt;};
 <td>强制立即停止移动。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>本命令还将删除用于 <code>unitwalk</code> 和 <code>unitwalkto</code> 的状态跟踪。</p>
 <p><a id="cmd-unittalk"></a></p>
 <h3><code>unittalk</code></h3>
 <pre><code class="language-text">unittalk &lt;GID&gt;,&quot;&lt;text&gt;&quot;{,flag};
 </code></pre>
 <p>本命令将使 <code>&lt;GID&gt;</code> 说出一条消息。 <code>&lt;GID&gt;</code> 的显示名称不会附加在消息前面。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -8671,7 +8677,7 @@ unitattack &lt;GID&gt;,&quot;&lt;Target Name&gt;&quot;{,&lt;action type&gt;};
 <td>消息仅发送至附加的玩家。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-unitskilluseid"></a>
 <a id="cmd-unitskillusepos"></a></p>
 <h3><code>unitskilluseid</code> / <code>unitskillusepos</code></h3>
@@ -8700,7 +8706,7 @@ unitskillusepos &lt;GID&gt;,&quot;&lt;skill name&gt;&quot;,&lt;skill lvl&gt;,&lt
 </code></pre>
 <p>返回给定游戏 <code>ID</code> 的对象类型。如果给定的 <code>GID</code> 不存在，则返回 -1。</p>
 <p>返回值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -8733,7 +8739,7 @@ unitskillusepos &lt;GID&gt;,&quot;&lt;skill name&gt;&quot;,&lt;skill lvl&gt;,&lt
 <td><code>NPC</code> 对象 <code>BL_ELEM</code> - 元素精灵对象</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getunitname"></a></p>
 <h3><code>getunitname</code></h3>
 <pre><code class="language-text">getunitname &lt;GID&gt;;
@@ -9329,7 +9335,7 @@ setiteminfo(&lt;aegis item name&gt;,&lt;type&gt;,&lt;value&gt;)
 你可以通过将 itemscript 参数留空来删除道具的 itemscript。
 成功时返回 1 ，失败时返回 0 （未找到 <code>item_id</code> 或新的道具脚本无效）。
 可以选择使用类型来指示要设置的脚本（默认为 0）：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9350,7 +9356,7 @@ setiteminfo(&lt;aegis item name&gt;,&lt;type&gt;,&lt;value&gt;)
 <td><code>UnEquipScript</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">	setitemscript 2637,&quot;{ if (isequipped(2236) == 0)end; if (getskilllv(26)){skill 40,1;}else{skill 26,1+isequipped(2636);} }&quot;;
 	setitemscript 2637,&quot;&quot;;
@@ -9398,7 +9404,7 @@ strtol(&quot;&lt;string&gt;&quot;, base)
 <pre><code class="language-text">strcmp(&quot;&lt;string&gt;&quot;,&quot;&lt;string&gt;&quot;)
 </code></pre>
 <p>本命令比较两个字符串并返回一个值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9415,7 +9421,7 @@ strtol(&quot;&lt;string&gt;&quot;, base)
 <td>字符串相等 -1：字符串 1 &lt; 字符串 2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-getstrlen"></a></p>
 <h3><code>getstrlen</code></h3>
 <pre><code class="language-text">getstrlen(&quot;&lt;string&gt;&quot;)
@@ -9584,7 +9590,7 @@ offset参数表示要开始搜索的字符串的索引。<br />
 <pre><code class="language-text">setfont &lt;font&gt;;
 </code></pre>
 <p>本命令通过使用字体的 <code>ID</code> 将当前 <code>RO</code> 客户端界面字体设置为存储在 data*<code>.eot</code> 中的字体之一。当使用当前使用的字体的<code>ID</code>时，将再次使用默认的界面字体。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9633,13 +9639,13 @@ offset参数表示要开始搜索的字符串的索引。<br />
 <td><code>RixJJangu</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-showdigit"></a></p>
 <h3><code>showdigit</code></h3>
 <pre><code class="language-text">showdigit &lt;value&gt;{,&lt;type&gt;};
 </code></pre>
 <p>在屏幕顶部以大数字时钟字体显示给定的数字“值”。可选参数“type”指定“时钟”的视觉方面，可以是以下值之一：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9664,7 +9670,7 @@ offset参数表示要开始搜索的字符串的索引。<br />
 <td>递减计数器 (2 <code>ticks/second</code>)。仅两位数，止于零。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>除 3 类型外，该值被解释为秒，并格式化为以天、小时、分钟和秒为单位的时间。请注意，官方脚本命令没有可选参数。</p>
 <pre><code class="language-text">	// 显示 23:59:59 持续 5 秒
 	showdigit 86399;
@@ -9785,7 +9791,7 @@ delwall &quot;&lt;name&gt;&quot;;
 本命令生成一个唯一的副本 <code>ID</code>，复制所有列出的地图和 NPC，<br />
 设置存活时间，并触发副本内所有NPC中的<code>OnInstanceInit</code> 标签。</p>
 <p>副本模式选项：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9814,7 +9820,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>附加到宗族。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>本命令在成功时返回副本 <code>ID</code> ，在失败时返回这些值：<br />
 -1：类型无效。<br />
 -2：未找到 <code>Character/Party/Guild/Clan</code>。<br />
@@ -9834,7 +9840,7 @@ delwall &quot;&lt;name&gt;&quot;;
 使用调用脚本的玩家附加到的 <code>IM_PARTY</code> 副本。</p>
 <p>地图和坐标位于 <code>db/(pre-)re/instance_db.yml</code>。</p>
 <p>本命令在成功时返回 <code>IE_OK</code> ，在失败时返回这些值：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9855,7 +9861,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>其他错误（副本名称无效、副本与 <code>character/party/guild/clan</code> 不匹配）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果想要使用默认入口坐标传送玩家，请为 x 和 y 输入 -1 。</p>
 <p><a id="cmd-instance_npcname"></a></p>
 <h3><code>instance_npcname</code></h3>
@@ -9879,7 +9885,7 @@ delwall &quot;&lt;name&gt;&quot;;
 如果失败，该函数将返回 0。</p>
 <p>请注意，本命令始终需要参数 <code>&lt;instance mode&gt;</code> 来获取已挂接玩家的副本 <code>ID</code>！</p>
 <p>副本模式选项：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9904,7 +9910,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>附加到角色的宗族。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">	// 带有已挂接玩家的示例：
 	npctalk &quot;The current instance ID (mode party) from the attached player is : &quot; + instance_id(IM_PARTY);
@@ -9934,7 +9940,7 @@ delwall &quot;&lt;name&gt;&quot;;
 </code></pre>
 <p>此函数检查队伍是否满足某些要求，如果满足所有条件，则返回 1 ，否则返回 0 。它只会在线检查角色。<br />
 本命令返回 0 则表示队伍 <code>ID</code> 不存在。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9955,7 +9961,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>队伍中所有角色的最大等级 （默认为conf 中的最大等级）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">if (instance_check_party(getcharid(1),2,2,149)) {
 	mes &quot;Your party meets the Memorial Dungeon requirements.&quot;,
@@ -9971,7 +9977,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <pre><code class="language-text">instance_check_guild(&lt;guild id&gt;{,&lt;amount&gt;{,&lt;min&gt;{,&lt;max&gt;}}})
 </code></pre>
 <p>此函数检查公会是否满足某些要求，如果满足所有条件，则返回 1 ，否则返回 0 。它只会在线检查角色。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -9992,7 +9998,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>公会中所有角色的最大等级 （默认为conf 中的最大等级）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">if (instance_check_guild(getcharid(2),2,2,149)) {
 	mes &quot;Your guild meets the Memorial Dungeon requirements.&quot;,
@@ -10008,7 +10014,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <pre><code class="language-text">instance_check_clan(&lt;clan id&gt;{,&lt;amount&gt;{,&lt;min&gt;{,&lt;max&gt;}}})
 </code></pre>
 <p>此函数检查宗族是否满足某些要求，如果满足所有条件，则返回 1 ，否则返回 0 。它只会在线检查角色。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10029,7 +10035,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>宗族中所有角色的最大等级 （默认为conf 中的最大等级）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">if (instance_check_clan(getcharid(5),2,2,149)) {
 	mes &quot;Your clan meets the Memorial Dungeon requirements.&quot;,
@@ -10047,7 +10053,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <p>从副本数据库返回给定 <code>&lt;instance name&gt;</code> 的指定 <code>&lt;info type&gt;</code>。<br />
 如果 <code>&lt;instance name&gt;</code> 未知或提供了无效的 <code>&lt;info type&gt;</code>，则将返回 -1。</p>
 <p>有效信息类型：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10088,7 +10094,7 @@ delwall &quot;&lt;name&gt;&quot;;
 <td>来自给定 <code>&lt;instance_db map index&gt;</code> 的副本数据库地图名称作为字符串。 如果索引无效，将返回空字符串。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">.@name$ = &quot;Endless Tower&quot;;
 mes .@name$ + &quot; will be destroyed if no one is in the instance for &quot; + instance_info(.@name$,IIT_IDLETIMEOUT) + &quot; seconds.&quot;;
@@ -10100,7 +10106,7 @@ mes .@name$ + &quot; will be destroyed if no one is in the instance for &quot; +
 </code></pre>
 <p>返回附加到 NPC 的副本的指定 <code>&lt;info type&gt;</code>，或者，如果指定了副本 <code>ID</code>，则返回该副本的副本。</p>
 <p>有效 <code>&lt;info type&gt;</code>：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10125,7 +10131,7 @@ mes .@name$ + &quot; will be destroyed if no one is in the instance for &quot; +
 <td>所有者字符 <code>ID</code> <code>IM_PARTY</code> - 队伍 <code>ID</code> <code>IM_GUILD</code> - 公会 <code>ID</code> <code>IM_CLAN</code> - 宗族 <code>ID</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">	// 返回附加到 NPC 的实例的实例名称。
 	.@instance_name$ = instance_live_info(ILI_NAME);
@@ -10199,7 +10205,7 @@ mes .@name$ + &quot; will be destroyed if no one is in the instance for &quot; +
 跳转 Poring : <code>QTYPE_JUMPING_PORING</code> （仅适用于 packetver &gt;= 20170315）</p>
 <p><code>&lt;Map Mark Color&gt;</code> 使用时，会在用户的小地图中 <code>NPC</code> 的位置上创建一个标记，<br />
 可用的颜色值为：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10216,7 +10222,7 @@ mes .@name$ + &quot; will be destroyed if no one is in the instance for &quot; +
 <td>绿色标记 <code>QMARK_PURPLE</code> - 紫色标记</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>&lt;condition&gt;</code> 可以是与 <code>if</code> 命令中的 <code>&lt;condition&gt;</code> 类似的任何表达式。</p>
 <p>玩家触发 questinfo 条件的操作列表：</p>
 <ul>
@@ -10314,7 +10320,7 @@ izlude,100,100,4	script	Test	844,{
 ？事件图标：<code>QTYPE_EVENT2</code><br />
 <code>Warg</code> : <code>QTYPE_WARG</code> 狼脸 : <code>QTYPE_WARG2</code> （仅适用于 packetver &gt;= 20120410）</p>
 <p>标记颜色：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10331,7 +10337,7 @@ izlude,100,100,4	script	Test	844,{
 <td>绿色标记 <code>QMARK_PURPLE</code> - 紫色标记</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-open_quest_ui"></a></p>
 <h3><code>open_quest_ui</code></h3>
 <pre><code class="language-text">open_quest_ui {&lt;quest ID&gt;,{&lt;char ID&gt;}};
@@ -10487,7 +10493,7 @@ bg_monster(&lt;Battle Group&gt;,&quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;
 <pre><code class="language-text">bg_get_data(&lt;Battle Group&gt;,&lt;type&gt;);
 </code></pre>
 <p>检索与给定战斗组相关的数据。类型可以是以下之一：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10504,7 +10510,7 @@ bg_monster(&lt;Battle Group&gt;,&quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;
 <td>将玩家的 <code>GID</code> 存储在临时全局数组 <code>$@arenamembers</code> 中的 <code>&lt;Battle Group&gt;</code> 中， 存储并返回当前属于 <code>$@arenamemberscount</code> 组的玩家的金额。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-bg_getareausers"></a></p>
 <h3><code>bg_getareausers</code></h3>
 <pre><code class="language-text">bg_getareausers(&lt;Battle Group&gt;,&quot;&lt;map name&gt;&quot;,&lt;x0&gt;,&lt;y0&gt;,&lt;x1&gt;,&lt;y1&gt;);
@@ -10522,7 +10528,7 @@ bg_monster(&lt;Battle Group&gt;,&quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;
 <pre><code class="language-text">bg_info(&quot;&lt;battleground name&gt;&quot;, &lt;type&gt;);
 </code></pre>
 <p>从数据库中检索与给定 <code>&lt;battleground name&gt;</code> 相关的数据。要求 feature.bgqueue 为启用。 <code>&lt;Type&gt;</code> 可以是以下之一：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10559,7 +10565,7 @@ bg_monster(&lt;Battle Group&gt;,&quot;&lt;map name&gt;&quot;,&lt;x&gt;,&lt;y&gt;
 <td>玩家被标记为逃兵的时间（以秒为单位）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-10"></a></p>
 <h2>10. 宠物命令</h2>
 <p><a id="cmd-bpet"></a>
@@ -10581,7 +10587,7 @@ catchpet {&lt;item_id&gt;{,flag}};
 <p>如果未指定道具 <code>ID</code> ，本命令将使用调用道具脚本中的道具 <code>ID</code> 。<br />
 如果提供了道具 <code>ID</code> ，它也可以在道具脚本之外工作。</p>
 <p>以下常量可用作 <code>&lt;flag&gt;</code> 参数：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10602,7 +10608,7 @@ catchpet {&lt;item_id&gt;{,flag}};
 <td>将尝试捕获目标魔物，只要它位于宠物数据库中即可。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>有关魔物模式的更多信息，请参阅 <code>doc/mob_db_mode_list.txt</code>。</p>
 <p>宠物 ID 的完整列表可以在 <code>db/(pre-)re/pet_db.yml</code> 中找到。</p>
 <p><a id="cmd-makepet"></a></p>
@@ -10620,7 +10626,7 @@ catchpet {&lt;item_id&gt;{,flag}};
 <pre><code class="language-text">getpetinfo(&lt;type&gt;{,&lt;char_id&gt;})
 </code></pre>
 <p>此函数将返回调用脚本的角色当前处于活动状态的宠物的宠物信息。有效类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10653,7 +10659,7 @@ catchpet {&lt;item_id&gt;{,flag}};
 <td>宠物等级 <code>PETINFO_BLOCKID</code> - 宠物游戏 <code>ID</code> <code>PETINFO_EGGID</code> - 宠物鸡蛋道具 <code>ID</code> <code>PETINFO_FOODID</code> - 宠物食物道具 <code>ID</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>PETINFO_INTIMATE</code> 可以与以下常量一起使用来检查值：</p>
 <pre><code class="language-text"> PET_INTIMATE_NONE = 0
  PET_INTIMATE_AWKWARD = 1 ~ 99
@@ -10769,7 +10775,7 @@ petautobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill
 <p>此函数检查已挂接玩家的生命体是否处于活动状态，
 并将返回以下值：
 -1：玩家没有生命体。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10790,7 +10796,7 @@ petautobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill
 <td>玩家的生命体处于变形状态。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-gethominfo"></a></p>
 <h3><code>gethominfo</code></h3>
 <pre><code class="language-text">gethominfo(&lt;type&gt;{,&lt;char_id&gt;})
@@ -10798,7 +10804,7 @@ petautobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill
 <p>此函数将返回调用脚本的角色的生命体的生命体信息，无论其汽化状态如何。它返回零或<br />
 <code>null</code> 如果玩家不拥有生命体。</p>
 <p>有效类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10839,7 +10845,7 @@ petautobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill
 <td>生命体游戏 <code>ID</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-homshuffle"></a></p>
 <h3><code>homshuffle</code></h3>
 <pre><code class="language-text">homshuffle;
@@ -10865,7 +10871,7 @@ petautobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill
 </code></pre>
 <p>本命令从玩家中删除佣兵。<br />
 参数“reply”可以是以下值之一：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10890,7 +10896,7 @@ petautobonus3 &lt;bonus script&gt;,&lt;rate&gt;,&lt;duration&gt;,&quot;&lt;skill
 <td>你的佣兵士兵逃跑了。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-mercenary_heal"></a></p>
 <h3><code>mercenary_heal</code></h3>
 <pre><code class="language-text">mercenary_heal &lt;hp&gt;,&lt;sp&gt;;
@@ -10928,7 +10934,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <pre><code class="language-text">getmercinfo(&lt;type&gt;{,&lt;char id&gt;});
 </code></pre>
 <p>检索当前已挂接角色的有关佣兵的信息。如果给出了 char id，则会检索角色的信息。类型指定要检索的信息，可以是以下之一：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -10973,7 +10979,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <td>佣兵游戏 <code>ID</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果角色没有佣兵，则本命令返回“”<br />
 对于名称，0 对于所有其他类型。</p>
 <p><a id="section-13"></a></p>
@@ -11085,7 +11091,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <p>此函数返回有关给定队伍-id 领导者的一些信息。<br />
 当省略 type 时，检索的默认信息是领导者的姓名。<br />
 可能的类型有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -11114,7 +11120,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <td>领导者当前的等级存储在队伍结构中（如果领导者最近升级，则可能不是当前的等级）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果检索失败（未找到前导符或队伍不存在），则此函数返回 <code>null</code> 而不是角色名称，对于其他类型则返回 -1。</p>
 <p><a id="cmd-is_party_leader"></a></p>
 <h3><code>is_party_leader</code></h3>
@@ -11181,7 +11187,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 </code></pre>
 <p>更改队伍选项。</p>
 <p>有效选项有：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -11202,7 +11208,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <td>道具共享类型（标志：0-每次拍摄，1-偶数共享）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>本命令在成功时返回 1 ，在失败时返回这些值：<br />
 0：选项无效。<br />
 -1：未找到队伍。</p>
@@ -11278,7 +11284,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <p>为角色在 <code>&lt;equipment slot&gt;</code> 装备栏位中穿戴的装备，设置第 <code>&lt;index+1&gt;</code> 个随机词条，其参数为 <code>&lt;id&gt;</code>、<code>&lt;value&gt;</code>、<code>&lt;param&gt;</code>。</p>
 <p>有关有效装备插槽的完整列表，请参阅 <code>getequipid</code>。</p>
 <p>索引参数可以是 0 到 <code>MAX_ITEM_RDM_OPT</code>-1 （默认 0-4）。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -11295,7 +11301,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <td>随机词条参数的值 - 随机词条的参数</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="cmd-randomoptgroup"></a></p>
 <h3><code>randomoptgroup</code></h3>
 <pre><code class="language-text">randomoptgroup &lt;random option group ID&gt;;
@@ -11303,7 +11309,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <p>本命令用随机词条组的结果填充以下数组。<br />
 随机词条组 ID 在 <code>db/(pre-)re/item_randomopt_group.yml</code> 中指定。</p>
 <p>数组 - 从索引 0 到 <code>MAX_ITEM_RDM_OPT</code>-1 ：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -11320,7 +11326,7 @@ mercenary_set_faith &lt;guild&gt;,&lt;value&gt;;
 <td>数组的值。 参数的 <code>.@opt_param[]</code> - 数组。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">	// 使用随机词条组 `ID` 5 （用于猩红武器的组）填充数组。
 	randomoptgroup(5);
@@ -11398,7 +11404,7 @@ mesitemicon(&lt;&quot;item_name&quot;&gt;{,&lt;display_name&gt;});
 （如果客户支持）。</p>
 <p>本命令仅适用于 mes 对话内部。客户端必须支持 <code>&lt;URL&gt;</code> 和 <code>&lt;INFO&gt;</code> 标签才能使链接正常运行。</p>
 <p>参数：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 数值</th>
@@ -11415,7 +11421,7 @@ mesitemicon(&lt;&quot;item_name&quot;&gt;{,&lt;display_name&gt;});
 <td>单击链接时将打开的网址。 不需要协议（http:// 或 https://）。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>示例：</p>
 <pre><code class="language-text">	mes meshyperlink(&quot;Visit our website&quot;,&quot;example.com&quot;);
 	// 显示可点击的链接文字 `Visit our website`。
@@ -11453,7 +11459,7 @@ mesitemicon(&lt;&quot;item_name&quot;&gt;{,&lt;display_name&gt;});
 频道名称必须以 <code>#</code> 开头，并且不能与地图或盟友频道名称相同。</p>
 <p><code>&lt;alias&gt;</code> 将用于在显示频道消息时更改频道名称。</p>
 <p><code>&lt;option&gt;</code> 可使用以下选项：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>选项</th>
@@ -11498,7 +11504,7 @@ mesitemicon(&lt;&quot;item_name&quot;&gt;{,&lt;display_name&gt;});
 <td>玩家登录时自动加入频道</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>&lt;delay&gt;</code> 是在玩家可以在同一频道中再次聊天之前，单个玩家在毫秒中的最小聊天延迟。</p>
 <p>使用 <code>&lt;color&gt;</code> 十六进制代码设置该通道的颜色，如果未定义，将使用默认通道颜色。</p>
 <p>如果定义了 <code>&lt;char_id&gt;</code>，则该频道将是私有频道，并且玩家将是频道所有者。</p>

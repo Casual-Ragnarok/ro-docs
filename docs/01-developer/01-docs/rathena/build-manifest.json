@@ -6,8 +6,9 @@
       "group": "文档总览",
       "output": "index.html",
       "sourceSha256": "19379b2614a8a88e020b86f2d03f4f385ae29c154273f1a696af8079bcc7ae30",
-      "htmlSha256": "fe321b1a7c92e974cd320f634a8c300101e3700dcc7860e40bceb60bc6672e20",
-      "headings": 4
+      "htmlSha256": "9420f3249ca5d224ca871459bf41ea4e04ee87c612df03c6243cfb2e7179b1e4",
+      "headings": 4,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "sample/README.md",
@@ -15,8 +16,9 @@
       "group": "脚本与游戏配置",
       "output": "sample/index.html",
       "sourceSha256": "186f39624cfa358ad7d0ddc5a5d19e1de2a7cb4dee046f55a725d8e18005e00e",
-      "htmlSha256": "65565459e65af9eb0dad63d4eeb1642fbba73fc9e2965b8e0293afcee590b6a2",
-      "headings": 5
+      "htmlSha256": "af18d0176b6fb1f93cef8d2818de3b4d4f4034541c73d5c24e37221f2c4c457f",
+      "headings": 5,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "script_commands_ch.md",
@@ -24,8 +26,9 @@
       "group": "脚本与游戏配置",
       "output": "script_commands.html",
       "sourceSha256": "5df1df4739f77392eb668a1df65c160d181dbbf4887ee946d5d1ab23ae976604",
-      "htmlSha256": "a15d31cf25937112507c82bfb427621cdf6dd3086be5f6afcaac65baa25f58d7",
-      "headings": 628
+      "htmlSha256": "70b6857b9e5b689d4167f98199f106c3cca6c4ca1e068e504125406ab0c2f681",
+      "headings": 628,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "atcommands_ch.md",
@@ -33,8 +36,9 @@
       "group": "脚本与游戏配置",
       "output": "atcommands.html",
       "sourceSha256": "ae82c353b257ded42ada86684129dc55ba77632f7db72c8f804d21e2a89d4141",
-      "htmlSha256": "b9f29295cee659e92679aee4aec92bf47262cec788e6f1438acd12ecebb67caa",
-      "headings": 229
+      "htmlSha256": "81e569063ce68fed06d1ea419e715c11e7ce0726d0365ca2140357d5f5b7e3e6",
+      "headings": 240,
+      "restoredSectionHeadings": 11
     },
     {
       "source": "mapflags_ch.md",
@@ -42,8 +46,9 @@
       "group": "脚本与游戏配置",
       "output": "mapflags.html",
       "sourceSha256": "6595f5a9fe81c09730a134df91bbb3417a7b1e8d8045f7fefb731c5f698bc811",
-      "htmlSha256": "137df3b1997f32bfa679a96146dbf693db5054d7eb0059692d84c5a9a68e07c2",
-      "headings": 53
+      "htmlSha256": "63e1796704d8bfce1712392681a224179de23c66000c60a6be206af93eb4324e",
+      "headings": 57,
+      "restoredSectionHeadings": 4
     },
     {
       "source": "permissions_ch.md",
@@ -51,8 +56,9 @@
       "group": "脚本与游戏配置",
       "output": "permissions.html",
       "sourceSha256": "9e69a727d4139dc1269ce2735c06a8f3e049dab503f84e6eebff8c99dcf3edfe",
-      "htmlSha256": "c22c22ddbc07985ebbb616f957a13fb71379eacbf257f0101ea875de4bd05aae",
-      "headings": 33
+      "htmlSha256": "ee1c8027642cbac2ce2a24f10801cc2e1bbeb0173535ea89de81a651c9b15c3d",
+      "headings": 36,
+      "restoredSectionHeadings": 3
     },
     {
       "source": "item_bonus_ch.md",
@@ -60,8 +66,9 @@
       "group": "脚本与游戏配置",
       "output": "item_bonus.html",
       "sourceSha256": "cfabd158f9a784e915d529fd57ad0ef9f7bfc76f77bc44a72a2b3c6ab16f7504",
-      "htmlSha256": "ffdc5f95cba2e2b73597bd530c666dd0d8dde4c94c7c52f151556bf2a97f40d1",
-      "headings": 24
+      "htmlSha256": "afe0a4888c4f17b3b8a9e6c73a6bbbaf73937647589ee35a6b83b5aca3acb704",
+      "headings": 30,
+      "restoredSectionHeadings": 6
     },
     {
       "source": "status_change_ch.md",
@@ -69,8 +76,9 @@
       "group": "脚本与游戏配置",
       "output": "status_change.html",
       "sourceSha256": "06e14296f8c833f01e78109b10f7405e53899cbfe7c24ca42baf590b09cee624",
-      "htmlSha256": "256e4897fd9e767e3e8f2b3fbd35eed727f3f8fb2df1ea0b311f4452d8d5be5d",
-      "headings": 670
+      "htmlSha256": "bf3acaafde9f92840304f98efa77e78e9e13a550cbcbb785e8ac24c8102575a6",
+      "headings": 670,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "effect_list_ch.md",
@@ -78,8 +86,9 @@
       "group": "脚本与游戏配置",
       "output": "effect_list.html",
       "sourceSha256": "8965f32884ab321fbd3885ddaedab54f5850811a159b88c7632829f879b3afbc",
-      "htmlSha256": "c2396fba58b15afa1112b1c6bee2aff1f95baa8bedaea62e43425900f7887a5f",
-      "headings": 0
+      "htmlSha256": "4fc4b09f02b4712c9a85f9b5de1b55671b036c99a26c8587e4c69f35d8e860f1",
+      "headings": 0,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "ea_job_system_ch.md",
@@ -87,8 +96,9 @@
       "group": "脚本与游戏配置",
       "output": "ea_job_system.html",
       "sourceSha256": "69c576c3ac7e1b91982255a6cd4d49bcb634838496ca2308975f4cdd8740ba8d",
-      "htmlSha256": "515942fb49a4bb9794f6288c703c9484ee0034d628428bed4592f13ba803bfe0",
-      "headings": 6
+      "htmlSha256": "c1e9fbd2c31569d1a0c4b0c74f8fbcadfa9df476d803df07b1a2ef73ee51e4a4",
+      "headings": 6,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "quest_variables_ch.md",
@@ -96,8 +106,9 @@
       "group": "脚本与游戏配置",
       "output": "quest_variables.html",
       "sourceSha256": "5c32bf954f7871b4bb3b97b230e163d03c26bfd683d48228e8306a428cbeeeb9",
-      "htmlSha256": "d97f4cb36c03778e4c347afc440d1ee1f999e69b2d59dd7165a3912ccef6c1a6",
-      "headings": 21
+      "htmlSha256": "0064261183c619df2dc6b4fedb259ebc2957060a2675f355675a16854862940f",
+      "headings": 21,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "whisper_sys_ch.md",
@@ -105,8 +116,9 @@
       "group": "脚本与游戏配置",
       "output": "whisper_sys.html",
       "sourceSha256": "efa4c0384d5302727715872af8d11170dc9f661b2dbe703323231e60ddb423e8",
-      "htmlSha256": "6632dc6d01f907c459c73c5c14889eedd2a3242b9d68b9ab90736d756e3a6f19",
-      "headings": 2
+      "htmlSha256": "6af86f18a42e613364be42d98986f439870c95f90bc17eaeb2a09f6899f45a3d",
+      "headings": 2,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "woe_time_explanation_ch.md",
@@ -114,8 +126,9 @@
       "group": "脚本与游戏配置",
       "output": "woe_time_explanation.html",
       "sourceSha256": "5fdf85a7772b3e817501a9e8825a15baabc5ba11dee6b320ef315f584c399446",
-      "htmlSha256": "6c2ca97ebe9493dae12426fdff556afb9b90e03985236480b3bf49ade5920467",
-      "headings": 0
+      "htmlSha256": "5d4c142ccd258f4f5a14c0dfa0b60ec218bc5e2b5fa061b6c29b4ce132a547ed",
+      "headings": 0,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "achievements_ch.md",
@@ -123,8 +136,9 @@
       "group": "数据库结构",
       "output": "achievements.html",
       "sourceSha256": "1a665ab32443f0c93c42d64d3fb6cdf92579ea47aef8333d9ea50e2840c56f03",
-      "htmlSha256": "4d5e3f0750755ee9ce5b7baafa0548ebeb751c9618cb8ba9747312418e087642",
-      "headings": 12
+      "htmlSha256": "bd8380e0b7e4f4efced295460b4f0de8ef7fa3a47128f8d1f1e379a9525314ab",
+      "headings": 12,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "captcha_db_ch.md",
@@ -132,8 +146,9 @@
       "group": "数据库结构",
       "output": "captcha_db.html",
       "sourceSha256": "aff72960f25a93f8eb846f54dffafff30920029dedc64c5b18749809db7f4e03",
-      "htmlSha256": "e80a43f17a0f05153dc3770f55e4750f4963799b3531c52ea8a274a8f1b38dec",
-      "headings": 10
+      "htmlSha256": "d446f6d4deb0bf86ae256641112e6e9656e6a31de78268b47577523830e411cc",
+      "headings": 10,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "item_db_ch.md",
@@ -141,8 +156,9 @@
       "group": "数据库结构",
       "output": "item_db.html",
       "sourceSha256": "ee2e8de4f341dcea24922b1f43a78c67cfa920af5d60e25cea7494c45ce7bc71",
-      "htmlSha256": "9d729101b44526b0ce3e380d7403763fc2080dae48d15efbf36d19b4229bf830",
-      "headings": 33
+      "htmlSha256": "8423727507eba3471d910ecd0c2a728ebaf359c513be63ce12224cc6e04524db",
+      "headings": 33,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "item_group_ch.md",
@@ -150,8 +166,9 @@
       "group": "数据库结构",
       "output": "item_group.html",
       "sourceSha256": "e8b718515f0f35038779e2484acc4428c40a246c74f5a085104fbeabc7bd6b5c",
-      "htmlSha256": "5aba2a67eb374b7efa023c90d4d59b8244e5849e5cb2b87c9c9086c919befcbe",
-      "headings": 25
+      "htmlSha256": "c0114162c23321a5025934fc7804d568f2c3d82cabd9d535b5c5ac0e9690dbde",
+      "headings": 25,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "mob_db_ch.md",
@@ -159,8 +176,9 @@
       "group": "数据库结构",
       "output": "mob_db.html",
       "sourceSha256": "10ef70622cf5b57d68381d8965c5bdad459ccbc2d416ba01bb652bba8f2ab552",
-      "htmlSha256": "00c76b0613663136d010f2e47662774a9b15d88fc75f93e35b9c618212eeb069",
-      "headings": 45
+      "htmlSha256": "782df86df414102e6c3a9851174d707d9b6f6c28f6f6253aabf6921fd1877f6d",
+      "headings": 45,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "mob_avail_ch.md",
@@ -168,8 +186,9 @@
       "group": "数据库结构",
       "output": "mob_avail.html",
       "sourceSha256": "19a9194d06d8499f50f0e527649f4c1635ae3c5e4fd4b15c664a87085c7586c0",
-      "htmlSha256": "a1f2f20bdc35a6db8458a643c4dfc2cb2e209c5a1ff96cb9a00111e8c6c2b3f7",
-      "headings": 15
+      "htmlSha256": "de5943c154b9144dc2f28669cb10b0d92ddca696ad793e703b4eac59396eeb52",
+      "headings": 15,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "mob_db_mode_list_ch.md",
@@ -177,8 +196,9 @@
       "group": "数据库结构",
       "output": "mob_db_mode_list.html",
       "sourceSha256": "aaa10c8985f339718974675ddaf5e595360813870db985123534a4c142022512",
-      "htmlSha256": "c004e165e284c11b0fc12220863e0a53f466154a5531d419950986fc2a674f79",
-      "headings": 6
+      "htmlSha256": "741e8c403b1e6b62374841062c71cb28e41e537f6e169b756caf22a4902ca99c",
+      "headings": 6,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "mob_item_ratio_ch.md",
@@ -186,8 +206,9 @@
       "group": "数据库结构",
       "output": "mob_item_ratio.html",
       "sourceSha256": "6018d0e6803cefbf7b1b8539d035e16c438feb87e9ed7c7e3656d97166c8db15",
-      "htmlSha256": "f8a4cb06bc2c986cb9e3cd18d27aaef3d7faa1e38b7c546bb4b770ca3ea81d02",
-      "headings": 3
+      "htmlSha256": "49e651d7d787931fd70754346c55d89948bb90bdfb252cc847a0643984a9fc0c",
+      "headings": 3,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "mob_skill_db_powerskill_ch.md",
@@ -195,8 +216,9 @@
       "group": "数据库结构",
       "output": "mob_skill_db_powerskill.html",
       "sourceSha256": "9c0a03b958172c43cb6924887054d01ad5e19d7967f8f9159a953a5830959850",
-      "htmlSha256": "2bc72ce1d84c17bb6696c76f85a9a95ddf6c0db525b192ba6eea4aeca16d3269",
-      "headings": 2
+      "htmlSha256": "d5d701baab6af9b660462eae61448570751de61a26bd442f14c75642024fb900",
+      "headings": 2,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "quest_db_ch.md",
@@ -204,8 +226,9 @@
       "group": "数据库结构",
       "output": "quest_db.html",
       "sourceSha256": "49aeae1627fee4544bda46a7a79c536d7e22da390f001d6e5cce01086c4272a0",
-      "htmlSha256": "5bb8673f26857fc8b2513317394fdf08bf04e1e1e312f69913075e5bfd8ae13d",
-      "headings": 13
+      "htmlSha256": "e254e8b13246712f30f088cd36ed93c500c7c74f4a9a94212e93464b47b27901",
+      "headings": 13,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "skill_db_ch.md",
@@ -213,8 +236,9 @@
       "group": "数据库结构",
       "output": "skill_db.html",
       "sourceSha256": "73e00f4103b280fd3c5f0e11021b2508a57293ff9af16c4152aedbd477e6a596",
-      "htmlSha256": "b1f3769a27c714db1078ef4486b1fbeafeb6cd04234a856238904478054cefa9",
-      "headings": 57
+      "htmlSha256": "1e037980731fdb919b668ef075dc7bc1ca010ec1ed06b276d5e0a3ca2dcfc070",
+      "headings": 57,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "status_ch.md",
@@ -222,8 +246,9 @@
       "group": "数据库结构",
       "output": "status.html",
       "sourceSha256": "24ae74240587d08039c4332baf87ba56e4935c061b469a6322a83511962df41c",
-      "htmlSha256": "da45820477a84b755ea3fbe924e6e98c72b72d577e06a50728f0ca68b7b2231f",
-      "headings": 19
+      "htmlSha256": "b7af28bbaaf516418a551e6a7ccc2b746356413a607e8b8b674bd0e51749e8aa",
+      "headings": 19,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "model/README.md",
@@ -231,8 +256,9 @@
       "group": "模型与转换模板",
       "output": "model/index.html",
       "sourceSha256": "dd2fb5c5245e643422f0cd85aa229475faa0d1d0bc728dce47474f458468ae13",
-      "htmlSha256": "6fd6fdaf07108f0b70df0febee03225f72a587d6096b0da115daf4375f3de633",
-      "headings": 4
+      "htmlSha256": "fc437052f7abf5d5cef881ff243fc5f48003c208122141912c4379356038933e",
+      "headings": 4,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "yaml/README.md",
@@ -240,8 +266,9 @@
       "group": "模型与转换模板",
       "output": "yaml/index.html",
       "sourceSha256": "ac9f6d68c62977e775182689fc3bcd723ca3a5fac333514921d635414b331780",
-      "htmlSha256": "14f9f94b1c689d1ab16201c41d0a21ef0daa7bbb88bd3f0326581b38344e792e",
-      "headings": 4
+      "htmlSha256": "341b3b3579f49fe8f788fd83f38a1627f8d2ca088d6c30c321f31f4fe4665b35",
+      "headings": 4,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "map_cache_ch.md",
@@ -249,8 +276,9 @@
       "group": "工具、源码与协议",
       "output": "map_cache.html",
       "sourceSha256": "8337135093864cc269bfc0b455822be9b0b43ca46282923cf034811509433974",
-      "htmlSha256": "1f23a6cdd8cc3b8f1bd58d07364a2f17f3d84181f98bb9ae869db28ec5649479",
-      "headings": 4
+      "htmlSha256": "e4d6b4d44f8eca175f53ad5d591f62d49656c0523277dcad752e514be0964ac3",
+      "headings": 4,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "map_server_generator_ch.md",
@@ -258,8 +286,9 @@
       "group": "工具、源码与协议",
       "output": "map_server_generator.html",
       "sourceSha256": "ed23b7a979280bcde8386bf3b611b45016b59055aba23b45eae1aa79d0b283b3",
-      "htmlSha256": "b9efb83fd8a76824de32d395bbf5e27c92c42ba664416dcc7686616643e5a0db",
-      "headings": 5
+      "htmlSha256": "178dabd88a9abac7a9937749d48b31a995ca9402fa2014d4540bae62dcf29a47",
+      "headings": 5,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "md5_hashcheck_ch.md",
@@ -267,17 +296,19 @@
       "group": "工具、源码与协议",
       "output": "md5_hashcheck.html",
       "sourceSha256": "a4249ad8de23d4425534c8f23010e9321641402b7dc43d6d7ef714b63fbd3fb5",
-      "htmlSha256": "95c246e97cd9645119a05e429f6399e96958d770d4ce635b1c420d6026607c3e",
-      "headings": 0
+      "htmlSha256": "61059bb407488d502768ee4d974358de7ca433c0a08ce3606d3676b5ab35c015",
+      "headings": 0,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "source_doc_ch.md",
       "title": "源码结构与通信说明",
       "group": "工具、源码与协议",
       "output": "source_doc.html",
-      "sourceSha256": "3bf7157f5bb2a409f5143f459c2932b4b946f67854645e84395be636d08afc00",
-      "htmlSha256": "6932624990d7e64a6c0e6281cf2c08027b3b98646e7057c768f16b11c36a54d1",
-      "headings": 3
+      "sourceSha256": "b1b6e3557177f8c531d7647280bd3ed0a6ae8f5988f6100a08ead71c59deb733",
+      "htmlSha256": "be506d2949e455a06ab045f306df07fddd08ff03816966a75ebc7ad78befcab1",
+      "headings": 20,
+      "restoredSectionHeadings": 17
     },
     {
       "source": "packet_struct_notation_ch.md",
@@ -285,8 +316,9 @@
       "group": "工具、源码与协议",
       "output": "packet_struct_notation.html",
       "sourceSha256": "51a19476c19a8ee4b6750d5d838ac0b1d20d7928a51083122fcf62967f4c4a75",
-      "htmlSha256": "5924b3f62458042ea14638c8592293247eeb0d67c6c6c9b1a424f79524fe02d9",
-      "headings": 7
+      "htmlSha256": "fc0eff5f7d84afd19a45ecf8f7fd4715a46089cbf05b1ea5c965e35fd51e0d28",
+      "headings": 7,
+      "restoredSectionHeadings": 0
     },
     {
       "source": "packet_interserv_ch.md",
@@ -294,8 +326,9 @@
       "group": "工具、源码与协议",
       "output": "packet_interserv.html",
       "sourceSha256": "40f173b89d0ef3d42b95430ae1b09c3c55990824e1db12fd38dd38ac0f1a10d1",
-      "htmlSha256": "d7d09b95f87faeac487521a5b865a9c16b3e399ed26f47c970e6cc32d468bc88",
-      "headings": 497
+      "htmlSha256": "9306e639af41b3ef997882311a64a968965eb4944432fbdd0af0fa532981afab",
+      "headings": 501,
+      "restoredSectionHeadings": 4
     },
     {
       "source": "packet_client_ch.md",
@@ -303,8 +336,9 @@
       "group": "工具、源码与协议",
       "output": "packet_client.html",
       "sourceSha256": "fdacd09b2e54afe17a2463c82718df23a733ce6c62ee179ad667762617ba82d4",
-      "htmlSha256": "60de8b58a6e60cd42a37ff89592687a8def0ffc17abadf4cd88996b7d7fc5fb2",
-      "headings": 0
+      "htmlSha256": "c098f6b15804edf1b8003991e097ebe6214313649908c3be6b2214c7d0e8942a",
+      "headings": 0,
+      "restoredSectionHeadings": 0
     }
   ],
   "assets": [

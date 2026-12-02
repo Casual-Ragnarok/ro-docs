@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -91,19 +91,14 @@
 各种情况下的地图。有关设置地图标志的说明，请参阅
 <code>/doc/script_commands.txt</code> 中的文档。</p>
 <p>要搜索地图标志，请在其名称前写入“*”。
-该文件的格式如下：
-1。限制
-2。战斗相关
-3。地图效果
-4。杂项</p>
-<table>
-<thead>
-<tr>
-<th>1。限制</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-noreturn"></a></p>
+该文件的格式如下：</p>
+<ol>
+<li>限制</li>
+<li>战斗相关</li>
+<li>地图效果</li>
+<li>杂项</li>
+</ol>
+<h2 id="1-限制">1. 限制</h2><p><a id="cmd-noreturn"></a></p>
 <h3><code>noreturn</code></h3>
 <pre><code class="language-text">*noreturn
 </code></pre>
@@ -350,14 +345,7 @@
 <pre><code class="language-text">*norodex
 </code></pre>
 <p>在地图上禁用 RODex。</p>
-<table>
-<thead>
-<tr>
-<th>2。战斗相关</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-pvp"></a></p>
+<h2 id="2-战斗相关">2. 战斗相关</h2><p><a id="cmd-pvp"></a></p>
 <h3><code>pvp</code> / <code>pvp_noparty</code> / <code>pvp_noguild</code> / <code>pvp_nocalcrank</code></h3>
 <pre><code class="language-text">*pvp
 *pvp_noparty
@@ -447,14 +435,7 @@ prtg_cas01	mapflag	skill_duration	HT_ANKLESNARE,400
 <p>设置玩家加载到地图上时的持续时间（在毫秒中）以及它们无敌的时间。
 如果玩家以任何方式行走或互动，持续时间将被取消。</p>
 <p>如果未指定值，则持续时间默认为 <code>/conf/battle/player.conf</code> 中的 <code>player_invincible_time</code>。</p>
-<table>
-<thead>
-<tr>
-<th>3。地图效果</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-clouds"></a></p>
+<h2 id="3-地图效果">3. 地图效果</h2><p><a id="cmd-clouds"></a></p>
 <h3><code>clouds</code> / <code>clouds2</code> / <code>fireworks</code> / <code>fog</code> / <code>leaves</code> / <code>sakura</code> / <code>snow</code></h3>
 <pre><code class="language-text">*clouds
 *clouds2
@@ -470,14 +451,7 @@ prtg_cas01	mapflag	skill_duration	HT_ANKLESNARE,400
 <pre><code class="language-text">*nightenabled
 </code></pre>
 <p>在地图上显示夜间模式效果。这在大多数户外地图上都使用。</p>
-<table>
-<thead>
-<tr>
-<th>4。杂项</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-town"></a></p>
+<h2 id="4-杂项">4. 杂项</h2><p><a id="cmd-town"></a></p>
 <h3><code>town</code></h3>
 <pre><code class="language-text">*town
 </code></pre>
@@ -529,7 +503,7 @@ prtg_cas01	mapflag	skill_duration	HT_ANKLESNARE,400
 <a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
 <aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
 <label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
-<p class="ra-toc-count" role="status" aria-live="polite">53 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#cmd-noreturn">noreturn</a></li><li class="ra-toc-level-3"><a href="#cmd-noteleport">noteleport</a></li><li class="ra-toc-level-3"><a href="#cmd-nowarp">nowarp</a></li><li class="ra-toc-level-3"><a href="#cmd-nowarpto">nowarpto</a></li><li class="ra-toc-level-3"><a href="#cmd-nogo">nogo</a></li><li class="ra-toc-level-3"><a href="#cmd-nosave">nosave	</a></li><li class="ra-toc-level-3"><a href="#cmd-nomemo">nomemo</a></li><li class="ra-toc-level-3"><a href="#cmd-noitemconsumption">noitemconsumption</a></li><li class="ra-toc-level-3"><a href="#cmd-notrade">notrade</a></li><li class="ra-toc-level-3"><a href="#cmd-nodrop">nodrop</a></li><li class="ra-toc-level-3"><a href="#cmd-noloot">noloot / nomobloot / nomvploot</a></li><li class="ra-toc-level-3"><a href="#cmd-noexp">noexp / nobaseexp / nojobexp</a></li><li class="ra-toc-level-3"><a href="#cmd-nopenalty">nopenalty / noexppenalty / nozenypenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-nochat">nochat</a></li><li class="ra-toc-level-3"><a href="#cmd-novending">novending</a></li><li class="ra-toc-level-3"><a href="#cmd-nobuyingstore">nobuyingstore</a></li><li class="ra-toc-level-3"><a href="#cmd-nousecart">nousecart</a></li><li class="ra-toc-level-3"><a href="#cmd-noskill">noskill</a></li><li class="ra-toc-level-3"><a href="#cmd-restricted">restricted	</a></li><li class="ra-toc-level-3"><a href="#cmd-monster_noteleport">monster_noteleport</a></li><li class="ra-toc-level-3"><a href="#cmd-nobranch">nobranch</a></li><li class="ra-toc-level-3"><a href="#cmd-noicewall">noicewall</a></li><li class="ra-toc-level-3"><a href="#cmd-nosunmoonstarmiracle">nosunmoonstarmiracle</a></li><li class="ra-toc-level-3"><a href="#cmd-forcemineffect">forcemineffect</a></li><li class="ra-toc-level-3"><a href="#cmd-nolockon">nolockon</a></li><li class="ra-toc-level-3"><a href="#cmd-nocommand">nocommand	</a></li><li class="ra-toc-level-3"><a href="#cmd-nomapchannelautojoin">nomapchannelautojoin</a></li><li class="ra-toc-level-3"><a href="#cmd-notomb">notomb</a></li><li class="ra-toc-level-3"><a href="#cmd-nocostume">nocostume</a></li><li class="ra-toc-level-3"><a href="#cmd-norenewaldroppenalty">norenewaldroppenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-norenewalexppenalty">norenewalexppenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-nopetcapture">nopetcapture</a></li><li class="ra-toc-level-3"><a href="#cmd-nobank">nobank</a></li><li class="ra-toc-level-3"><a href="#cmd-norodex">norodex</a></li><li class="ra-toc-level-3"><a href="#cmd-pvp">pvp / pvp_noparty / pvp_noguild / pvp_nocalcrank</a></li><li class="ra-toc-level-3"><a href="#cmd-pvp_nightmaredrop">pvp_nightmaredrop	</a></li><li class="ra-toc-level-3"><a href="#cmd-gvg">gvg / gvg_noparty / gvg_castle / gvg_dungeon / gvg_te / gvg_te_castle</a></li><li class="ra-toc-level-3"><a href="#cmd-battleground">battleground	</a></li><li class="ra-toc-level-3"><a href="#cmd-partylock">partylock / guildlock</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_damage">skill_damage	</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_duration-skill_name">skill_duration	skill_name</a></li><li class="ra-toc-level-3"><a href="#cmd-invincible_time">invincible_time	</a></li><li class="ra-toc-level-3"><a href="#cmd-clouds">clouds / clouds2 / fireworks / fog / leaves / sakura / snow</a></li><li class="ra-toc-level-3"><a href="#cmd-nightenabled">nightenabled</a></li><li class="ra-toc-level-3"><a href="#cmd-town">town</a></li><li class="ra-toc-level-3"><a href="#cmd-reset">reset</a></li><li class="ra-toc-level-3"><a href="#cmd-bexp">bexp	 / jexp	</a></li><li class="ra-toc-level-3"><a href="#cmd-loadevent">loadevent</a></li><li class="ra-toc-level-3"><a href="#cmd-allowks">allowks</a></li><li class="ra-toc-level-3"><a href="#cmd-autotrade">autotrade</a></li><li class="ra-toc-level-3"><a href="#cmd-hidemobhpbar">hidemobhpbar</a></li><li class="ra-toc-level-3"><a href="#cmd-specialpopup">specialpopup	</a></li></ul>
+<p class="ra-toc-count" role="status" aria-live="polite">57 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#1-限制">1. 限制</a></li><li class="ra-toc-level-3"><a href="#cmd-noreturn">noreturn</a></li><li class="ra-toc-level-3"><a href="#cmd-noteleport">noteleport</a></li><li class="ra-toc-level-3"><a href="#cmd-nowarp">nowarp</a></li><li class="ra-toc-level-3"><a href="#cmd-nowarpto">nowarpto</a></li><li class="ra-toc-level-3"><a href="#cmd-nogo">nogo</a></li><li class="ra-toc-level-3"><a href="#cmd-nosave">nosave	</a></li><li class="ra-toc-level-3"><a href="#cmd-nomemo">nomemo</a></li><li class="ra-toc-level-3"><a href="#cmd-noitemconsumption">noitemconsumption</a></li><li class="ra-toc-level-3"><a href="#cmd-notrade">notrade</a></li><li class="ra-toc-level-3"><a href="#cmd-nodrop">nodrop</a></li><li class="ra-toc-level-3"><a href="#cmd-noloot">noloot / nomobloot / nomvploot</a></li><li class="ra-toc-level-3"><a href="#cmd-noexp">noexp / nobaseexp / nojobexp</a></li><li class="ra-toc-level-3"><a href="#cmd-nopenalty">nopenalty / noexppenalty / nozenypenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-nochat">nochat</a></li><li class="ra-toc-level-3"><a href="#cmd-novending">novending</a></li><li class="ra-toc-level-3"><a href="#cmd-nobuyingstore">nobuyingstore</a></li><li class="ra-toc-level-3"><a href="#cmd-nousecart">nousecart</a></li><li class="ra-toc-level-3"><a href="#cmd-noskill">noskill</a></li><li class="ra-toc-level-3"><a href="#cmd-restricted">restricted	</a></li><li class="ra-toc-level-3"><a href="#cmd-monster_noteleport">monster_noteleport</a></li><li class="ra-toc-level-3"><a href="#cmd-nobranch">nobranch</a></li><li class="ra-toc-level-3"><a href="#cmd-noicewall">noicewall</a></li><li class="ra-toc-level-3"><a href="#cmd-nosunmoonstarmiracle">nosunmoonstarmiracle</a></li><li class="ra-toc-level-3"><a href="#cmd-forcemineffect">forcemineffect</a></li><li class="ra-toc-level-3"><a href="#cmd-nolockon">nolockon</a></li><li class="ra-toc-level-3"><a href="#cmd-nocommand">nocommand	</a></li><li class="ra-toc-level-3"><a href="#cmd-nomapchannelautojoin">nomapchannelautojoin</a></li><li class="ra-toc-level-3"><a href="#cmd-notomb">notomb</a></li><li class="ra-toc-level-3"><a href="#cmd-nocostume">nocostume</a></li><li class="ra-toc-level-3"><a href="#cmd-norenewaldroppenalty">norenewaldroppenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-norenewalexppenalty">norenewalexppenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-nopetcapture">nopetcapture</a></li><li class="ra-toc-level-3"><a href="#cmd-nobank">nobank</a></li><li class="ra-toc-level-3"><a href="#cmd-norodex">norodex</a></li><li class="ra-toc-level-2"><a href="#2-战斗相关">2. 战斗相关</a></li><li class="ra-toc-level-3"><a href="#cmd-pvp">pvp / pvp_noparty / pvp_noguild / pvp_nocalcrank</a></li><li class="ra-toc-level-3"><a href="#cmd-pvp_nightmaredrop">pvp_nightmaredrop	</a></li><li class="ra-toc-level-3"><a href="#cmd-gvg">gvg / gvg_noparty / gvg_castle / gvg_dungeon / gvg_te / gvg_te_castle</a></li><li class="ra-toc-level-3"><a href="#cmd-battleground">battleground	</a></li><li class="ra-toc-level-3"><a href="#cmd-partylock">partylock / guildlock</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_damage">skill_damage	</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_duration-skill_name">skill_duration	skill_name</a></li><li class="ra-toc-level-3"><a href="#cmd-invincible_time">invincible_time	</a></li><li class="ra-toc-level-2"><a href="#3-地图效果">3. 地图效果</a></li><li class="ra-toc-level-3"><a href="#cmd-clouds">clouds / clouds2 / fireworks / fog / leaves / sakura / snow</a></li><li class="ra-toc-level-3"><a href="#cmd-nightenabled">nightenabled</a></li><li class="ra-toc-level-2"><a href="#4-杂项">4. 杂项</a></li><li class="ra-toc-level-3"><a href="#cmd-town">town</a></li><li class="ra-toc-level-3"><a href="#cmd-reset">reset</a></li><li class="ra-toc-level-3"><a href="#cmd-bexp">bexp	 / jexp	</a></li><li class="ra-toc-level-3"><a href="#cmd-loadevent">loadevent</a></li><li class="ra-toc-level-3"><a href="#cmd-allowks">allowks</a></li><li class="ra-toc-level-3"><a href="#cmd-autotrade">autotrade</a></li><li class="ra-toc-level-3"><a href="#cmd-hidemobhpbar">hidemobhpbar</a></li><li class="ra-toc-level-3"><a href="#cmd-specialpopup">specialpopup	</a></li></ul>
 </div></details></aside>
 </main><footer id="footer"></footer>
 </body></html>

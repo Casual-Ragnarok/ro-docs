@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -62,7 +62,7 @@
 <p>可以通过 <code>groupranditem</code> 检索道具组内的道具，
 <code>getrandgroupitem</code> 和 <code>getgroupitem</code> 脚本命令。
 下表解释了每个字段中访问的字段。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>Field</th>
@@ -133,7 +133,7 @@
 <td>YES</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="groupid"></a></p>
 <h2><code>GroupID</code></h2>
 <p>请参阅 <code>src/map/itemdb.hpp</code> 中的“道具 Group <code>ID</code>”部分和 <code>src/map/script_constants.hpp</code> 中的“道具 groups”部分。</p>
@@ -174,7 +174,7 @@
 <p><a id="algorithm"></a></p>
 <h2><code>Algorithm</code></h2>
 <p>与 <code>SubGroup</code> 关联的算法类型。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -187,9 +187,9 @@
 <td>使用概率的比率从子组中随机选取道具来选取道具。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>概率每次都保持不变。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -202,11 +202,11 @@
 <td>应选择该子组中的所有道具。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>如果你使用的命令应该仅返回一个具有此类子组的道具，则将返回一个随机道具，每个
 道具具有相同的概率可供选择。
 使用此算法时，速率必须保持未指定状态 (0)。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -219,7 +219,7 @@
 <td>比率是子组中该道具 <code>ID</code> 的道具的数量。从组中的所有道具中随机选取一个道具，然后将其删除</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>来自子组。这意味着每次从子组返回道具时，它将再次返回较低的概率，并且如果
 该道具 <code>ID</code> 中不再有道具保留在子组中，它根本无法再返回。这也意味着如果服务器请求
 来自该子组的道具与该子组中总共有道具一样频繁，它将准确地获得“费率”下指定的金额。

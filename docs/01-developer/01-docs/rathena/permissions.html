@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -77,18 +77,13 @@
 <pre><code class="language-text">*permission_name (PC_PERM_CONSTANT_NAME)
 </code></pre>
 <p>要搜索权限，请在其名称前写上“*”。
-该文件的格式如下：
-1。基本权限
-2。扩展权限
-3。命令相关</p>
-<table>
-<thead>
-<tr>
-<th>1。基本权限</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-can_trade"></a></p>
+该文件的格式如下：</p>
+<ol>
+<li>基本权限</li>
+<li>扩展权限</li>
+<li>命令相关</li>
+</ol>
+<h2 id="1-基本权限">1. 基本权限</h2><p><a id="cmd-can_trade"></a></p>
 <h3><code>can_trade</code></h3>
 <pre><code class="language-text">*can_trade (PC_PERM_TRADE)
 </code></pre>
@@ -104,14 +99,7 @@
 <pre><code class="language-text">*attendance (PC_PERM_ATTENDANCE)
 </code></pre>
 <p>允许玩家使用每日考勤系统。</p>
-<table>
-<thead>
-<tr>
-<th>2。扩展权限</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-all_skill"></a></p>
+<h2 id="2-扩展权限">2. 扩展权限</h2><p><a id="cmd-all_skill"></a></p>
 <h3><code>all_skill</code></h3>
 <pre><code class="language-text">*all_skill (PC_PERM_ALL_SKILL)
 </code></pre>
@@ -183,14 +171,7 @@
 <pre><code class="language-text">*trade_unconditional (PC_PERM_TRADE_UNCONDITIONAL)
 </code></pre>
 <p>允许玩家忽略道具的交易条件（掉落、交易、出售、购物车、<code>storage/gstorage</code>、邮寄和拍卖）。</p>
-<table>
-<thead>
-<tr>
-<th>3。命令相关</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-all_commands"></a></p>
+<h2 id="3-命令相关">3. 命令相关</h2><p><a id="cmd-all_commands"></a></p>
 <h3><code>all_commands</code></h3>
 <pre><code class="language-text">*all_commands (PC_PERM_USE_ALL_COMMANDS)
 </code></pre>
@@ -275,7 +256,7 @@
 <a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
 <aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
 <label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
-<p class="ra-toc-count" role="status" aria-live="polite">33 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#cmd-permission_name">permission_name</a></li><li class="ra-toc-level-3"><a href="#cmd-can_trade">can_trade</a></li><li class="ra-toc-level-3"><a href="#cmd-can_party">can_party</a></li><li class="ra-toc-level-3"><a href="#cmd-attendance">attendance</a></li><li class="ra-toc-level-3"><a href="#cmd-all_skill">all_skill</a></li><li class="ra-toc-level-3"><a href="#cmd-all_equipment">all_equipment</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_unconditional">skill_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-join_chat">join_chat</a></li><li class="ra-toc-level-3"><a href="#cmd-kick_chat">kick_chat</a></li><li class="ra-toc-level-3"><a href="#cmd-view_hpmeter">view_hpmeter</a></li><li class="ra-toc-level-3"><a href="#cmd-view_equipment">view_equipment</a></li><li class="ra-toc-level-3"><a href="#cmd-hack_info">hack_info</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_pvm">disable_pvm</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_pvp">disable_pvp</a></li><li class="ra-toc-level-3"><a href="#cmd-can_trade_bounded">can_trade_bounded</a></li><li class="ra-toc-level-3"><a href="#cmd-item_unconditional">item_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-trade_unconditional">trade_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-all_commands">all_commands</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_commands_when_dead">disable_commands_when_dead</a></li><li class="ra-toc-level-3"><a href="#cmd-hide_session">hide_session</a></li><li class="ra-toc-level-3"><a href="#cmd-who_display_aid">who_display_aid</a></li><li class="ra-toc-level-3"><a href="#cmd-any_warp">any_warp</a></li><li class="ra-toc-level-3"><a href="#cmd-mapmove">mapmove / receive_requests</a></li><li class="ra-toc-level-3"><a href="#cmd-show_bossmobs">show_bossmobs</a></li><li class="ra-toc-level-3"><a href="#cmd-channel_admin">channel_admin</a></li><li class="ra-toc-level-3"><a href="#cmd-use_check">use_check</a></li><li class="ra-toc-level-3"><a href="#cmd-use_changemaptype">use_changemaptype</a></li><li class="ra-toc-level-3"><a href="#cmd-command_enable">command_enable</a></li><li class="ra-toc-level-3"><a href="#cmd-bypass_stat_onclone">bypass_stat_onclone</a></li><li class="ra-toc-level-3"><a href="#cmd-bypass_max_stat">bypass_max_stat</a></li><li class="ra-toc-level-3"><a href="#cmd-macro_detect">macro_detect</a></li><li class="ra-toc-level-3"><a href="#cmd-macro_register">macro_register</a></li></ul>
+<p class="ra-toc-count" role="status" aria-live="polite">36 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#cmd-permission_name">permission_name</a></li><li class="ra-toc-level-2"><a href="#1-基本权限">1. 基本权限</a></li><li class="ra-toc-level-3"><a href="#cmd-can_trade">can_trade</a></li><li class="ra-toc-level-3"><a href="#cmd-can_party">can_party</a></li><li class="ra-toc-level-3"><a href="#cmd-attendance">attendance</a></li><li class="ra-toc-level-2"><a href="#2-扩展权限">2. 扩展权限</a></li><li class="ra-toc-level-3"><a href="#cmd-all_skill">all_skill</a></li><li class="ra-toc-level-3"><a href="#cmd-all_equipment">all_equipment</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_unconditional">skill_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-join_chat">join_chat</a></li><li class="ra-toc-level-3"><a href="#cmd-kick_chat">kick_chat</a></li><li class="ra-toc-level-3"><a href="#cmd-view_hpmeter">view_hpmeter</a></li><li class="ra-toc-level-3"><a href="#cmd-view_equipment">view_equipment</a></li><li class="ra-toc-level-3"><a href="#cmd-hack_info">hack_info</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_pvm">disable_pvm</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_pvp">disable_pvp</a></li><li class="ra-toc-level-3"><a href="#cmd-can_trade_bounded">can_trade_bounded</a></li><li class="ra-toc-level-3"><a href="#cmd-item_unconditional">item_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-trade_unconditional">trade_unconditional</a></li><li class="ra-toc-level-2"><a href="#3-命令相关">3. 命令相关</a></li><li class="ra-toc-level-3"><a href="#cmd-all_commands">all_commands</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_commands_when_dead">disable_commands_when_dead</a></li><li class="ra-toc-level-3"><a href="#cmd-hide_session">hide_session</a></li><li class="ra-toc-level-3"><a href="#cmd-who_display_aid">who_display_aid</a></li><li class="ra-toc-level-3"><a href="#cmd-any_warp">any_warp</a></li><li class="ra-toc-level-3"><a href="#cmd-mapmove">mapmove / receive_requests</a></li><li class="ra-toc-level-3"><a href="#cmd-show_bossmobs">show_bossmobs</a></li><li class="ra-toc-level-3"><a href="#cmd-channel_admin">channel_admin</a></li><li class="ra-toc-level-3"><a href="#cmd-use_check">use_check</a></li><li class="ra-toc-level-3"><a href="#cmd-use_changemaptype">use_changemaptype</a></li><li class="ra-toc-level-3"><a href="#cmd-command_enable">command_enable</a></li><li class="ra-toc-level-3"><a href="#cmd-bypass_stat_onclone">bypass_stat_onclone</a></li><li class="ra-toc-level-3"><a href="#cmd-bypass_max_stat">bypass_max_stat</a></li><li class="ra-toc-level-3"><a href="#cmd-macro_detect">macro_detect</a></li><li class="ra-toc-level-3"><a href="#cmd-macro_register">macro_register</a></li></ul>
 </div></details></aside>
 </main><footer id="footer"></footer>
 </body></html>

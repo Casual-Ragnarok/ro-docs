@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -35,7 +35,7 @@
 <p>WoE 时间主要由两部分决定：定时标签 <code>OnClock&lt;time&gt;:</code>，以及读取时间的 <code>gettime(&lt;type&gt;)</code>。</p>
 <p><code>OnClock&lt;time&gt;:</code> 在服务器时间达到指定时刻时触发。时间使用 <code>HHMM</code> 格式，H 为小时、M 为分钟，例如 <code>OnClock2350:</code> 表示服务器时间 <code>23:50</code>。</p>
 <p><code>gettime(&lt;type&gt;)</code> 返回相应的时间分量：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类型</th>
@@ -76,7 +76,7 @@
 <td>当年第几日</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>因此可以组合检查分钟、小时、星期、月份等条件。</p>
 <p>先定义定时标签：</p>
 <pre><code class="language-text">OnClock2100: // 周二、周四开始

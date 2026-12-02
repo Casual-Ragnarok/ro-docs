@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -103,7 +103,7 @@
 <ul>
 <li>触发条件(bf)</li>
 </ul>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -120,9 +120,9 @@
 <td>触发远程攻击</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>（默认值：<code>BF_SHORT</code>+<code>BF_LONG</code>）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -143,9 +143,9 @@
 <td>触发杂项技能</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>（默认值：<code>BF_WEAPON</code>）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -162,13 +162,13 @@
 <td>技能触发</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>（默认值：如果类型为 <code>BF_MISC</code> 或 <code>BF_MAGIC</code>，则为 <code>BF_SKILL</code>；如果类型为 <code>BF_WEAPON</code>，则为 <code>BF_NORMAL</code>）</p>
 <ul>
 <li>触发条件（atf）</li>
 </ul>
 <p>效果目标：（默认：被攻击目标）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -185,9 +185,9 @@
 <td>对目标触发效果</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>攻击范围标准：（默认：所有攻击）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -204,9 +204,9 @@
 <td>触发远程攻击</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>Skill/attack</code> 类型标准：（默认值：<code>Physical/weapon</code>）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -231,7 +231,7 @@
 <td>触发杂项技能</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>其他值：</li>
 </ul>
@@ -243,22 +243,29 @@
 <p><a id="section-2"></a></p>
 <h2>加成</h2>
 <p>该文件中列出的加成的格式如下：</p>
-<p>1。基本加成</p>
-<p>2。扩展加成</p>
-<p>3。特定于组的加成</p>
-<p>4。状态相关加成</p>
-<p>5。 <code>AutoSpell</code> 加成</p>
-<p>6。其他加成</p>
-<table>
-<thead>
-<tr>
-<th>1。基本加成</th>
-</tr>
-</thead>
-</table>
-<p><a id="section-3"></a></p>
-<h2>基本素质</h2>
-<table>
+<ol>
+<li>
+<p>基本加成</p>
+</li>
+<li>
+<p>扩展加成</p>
+</li>
+<li>
+<p>特定于组的加成</p>
+</li>
+<li>
+<p>状态相关加成</p>
+</li>
+<li>
+<p><code>AutoSpell</code> 加成</p>
+</li>
+<li>
+<p>其他加成</p>
+</li>
+</ol>
+<h2 id="1-基本加成">1. 基本加成</h2><p><a id="section-3"></a></p>
+<h3>基本素质</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -303,10 +310,10 @@
 <td><code>STR</code> + n、<code>AGI</code> + n、<code>DEX</code> + n</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-4"></a></p>
-<h2>特性素质</h2>
-<table>
+<h3>特性素质</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -343,10 +350,10 @@
 <td><code>POW</code> + n、<code>STA</code> + n、<code>WIS</code> + n、<code>SPL</code> + n、<code>CON</code> + n、<code>CRT</code> + n</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="hp-sp-ap"></a></p>
-<h2><code>HP/SP/AP</code></h2>
-<table>
+<h3><code>HP/SP/AP</code></h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -379,10 +386,10 @@
 <td><code>MaxAP</code> + n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="atk-def"></a></p>
-<h2><code>Atk/Def</code></h2>
-<table>
+<h3><code>Atk/Def</code></h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -459,10 +466,10 @@
 <td><code>INT</code> 基于 <code>MDEF</code> + n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-5"></a></p>
-<h2>战斗属性</h2>
-<table>
+<h3>战斗属性</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -591,17 +598,10 @@
 <td>CR率+n%</td>
 </tr>
 </tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>2。扩展加成</th>
-</tr>
-</thead>
-</table>
-<p><a id="hp-sp"></a></p>
-<h2><code>HP/SP</code></h2>
-<table>
+</table></div>
+<h2 id="2-扩展加成">2. 扩展加成</h2><p><a id="hp-sp"></a></p>
+<h3><code>HP/SP</code></h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -658,10 +658,10 @@
 <td><code>SP</code> 技能 sk 消耗减少 n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="atk-def-2"></a></p>
-<h2><code>Atk/Def</code></h2>
-<table>
+<h3><code>Atk/Def</code></h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -738,10 +738,10 @@
 <td>为收到的杂项伤害添加 n% 减少</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-6"></a></p>
-<h2>治疗与恢复</h2>
-<table>
+<h3>治疗与恢复</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -790,10 +790,10 @@
 <td>使道具组 ig 的道具恢复的 <code>SP</code> 增加 n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-7"></a></p>
-<h2>咏唱时间与技能延迟</h2>
-<table>
+<h3>咏唱时间与技能延迟</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -862,17 +862,10 @@
 <td>将技能 sk 的冷却时间增加 t 毫秒</td>
 </tr>
 </tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>3。特定于组的加成</th>
-</tr>
-</thead>
-</table>
-<p><a id="section-8"></a></p>
-<h2>伤害修正</h2>
-<table>
+</table></div>
+<h2 id="3-特定于组的加成">3. 特定于组的加成</h2><p><a id="section-8"></a></p>
+<h3>伤害修正</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -969,10 +962,10 @@
 <td>+x% 魔法伤害对抗魔物中</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>NOTE</code>：相对于玩家，mid 是玩家的职业 id。</p>
 <p><code>LIMIT</code>：只能设置加成中的 10。那些超过 10 的将被忽略。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -989,9 +982,9 @@
 <td>+x% 魔法伤害相对于魔物中减少</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>NOTE</code>：相对于玩家，mid 是玩家的职业 id。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1024,10 +1017,10 @@
 <td>如果收到的伤害大于 Max <code>HP</code> 的 n%，则收到的伤害会减少到 <code>MaxHP</code> 的 n% （栈不会，将使用最高值）（官方行为）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="atk-def-3"></a></p>
-<h2><code>Atk/Def</code></h2>
-<table>
+<h3><code>Atk/Def</code></h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1068,10 +1061,10 @@
 <td>将 <code>MDEF</code> 设置为种族 r 的敌人的 y，在 t 毫秒的 n% 处进行普通攻击</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="def"></a></p>
-<h2>忽略 DEF</h2>
-<table>
+<h3>忽略 DEF</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1120,10 +1113,10 @@
 <td>如果目标属于 c 类，则忽略目标的 <code>MDEF</code> 的 n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="res"></a></p>
-<h2>忽略 RES</h2>
-<table>
+<h3>忽略 RES</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1140,10 +1133,10 @@
 <td>如果目标属于种族 r，则忽略目标的 MRES 的 n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-9"></a></p>
-<h2>经验</h2>
-<table>
+<h3>经验</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1160,15 +1153,8 @@
 <td>对 c 级敌人获得的经验值增加 x%</td>
 </tr>
 </tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>4。状态相关加成</th>
-</tr>
-</thead>
-</table>
-<table>
+</table></div>
+<h2 id="4-状态相关加成">4. 状态相关加成</h2><div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1209,10 +1195,10 @@
 <td>受到物理伤害时，以 n/100% 的概率对目标施加状态 eff，持续 t 毫秒。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>atf 是触发条件：</p>
 <p>效果目标：（默认：被攻击目标）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1225,10 +1211,10 @@
 <td>对自我的触发效应</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>ATF_TARGET</code> = 对目标触发效果</p>
 <p>攻击范围标准：（默认：所有攻击）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1245,9 +1231,9 @@
 <td>触发远程攻击</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>Skill/attack</code> 类型标准：（默认值：<code>Physical/weapon</code>）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1260,9 +1246,9 @@
 <td>触发 <code>magic/misc</code> 技能</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>ATF_WEAPON</code> = 武器技能/物理攻击触发</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1291,9 +1277,9 @@
 <td>添加 <code>n/100</code>% 概率以在使用技能 sk 时对目标上的 t 毫秒造成状态 eff</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>atf 是触发条件：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1306,9 +1292,9 @@
 <td>对自我的触发效应</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>ATF_TARGET</code> = 对目标触发效果</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1337,15 +1323,8 @@
 <td>添加<code>n/100</code>% 概率，在普通攻击攻击种族 r目标时造成昏迷</td>
 </tr>
 </tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>5。 <code>AutoSpell</code> 加成</th>
-</tr>
-</thead>
-</table>
-<p><code>NOTES</code>：</p>
+</table></div>
+<h2 id="5-autospell-加成">5. <code>AutoSpell</code> 加成</h2><p><code>NOTES</code>：</p>
 <ul>
 <li>对于所有 <code>AutoSpell</code> 加成，目标不必在法术范围内即可触发。</li>
 </ul>
@@ -1353,7 +1332,7 @@
 <ul>
 <li>默认情况下，<code>AutoSpell</code> 技能会施放于目标，除非它是自我技能或辅助技能 (inf = <code>4/16</code>)。</li>
 </ul>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1386,13 +1365,13 @@
 <td>受到符合 bf 触发条件的直接攻击时，以 n/10% 的概率自动施放 y 级技能 sk。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>我提供了附加选项（位字段）：</p>
 <p>&amp;0 = 施放自身</p>
 <p>&amp;1 = 施放对敌人</p>
 <p>&amp;2 = 在 [1.<code>.y</code>] 中使用随机技能等级</p>
 <p>&amp;3 = 1+2 （敌人随机等级）</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1409,20 +1388,13 @@
 <td>使用技能 sk 时，在等级 y 处的自动拼写技能 x 中添加 <code>n/10</code>% 概率</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>我提供了附加选项（位字段）：</p>
 <p>&amp;1 = 强制技能施放于自身，而不是技能 sk 的目标</p>
 <p>&amp;2 = 选择 [1.<code>.y</code>] 中的随机技能等级</p>
-<table>
-<thead>
-<tr>
-<th>6。其他加成</th>
-</tr>
-</thead>
-</table>
-<p><a id="hp-sp-2"></a></p>
-<h2>HP／SP 吸收</h2>
-<table>
+<h2 id="6-其他加成">6. 其他加成</h2><p><a id="hp-sp-2"></a></p>
+<h3>HP／SP 吸收</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1463,10 +1435,10 @@
 <td>添加 <code>x/10</code>% 概率以在攻击时从造成的伤害中排出 n% <code>SP</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="hp-sp-3"></a></p>
-<h2>HP／SP 削减</h2>
-<table>
+<h3>HP／SP 削减</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1503,10 +1475,10 @@
 <td>在 t 毫秒的 <code>x/100</code>% 处将种族 r 的敌人设置为不可恢复状态，并进行普通攻击。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="hp-sp-4"></a></p>
-<h2>HP／SP 恢复</h2>
-<table>
+<h3>HP／SP 恢复</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1543,10 +1515,10 @@
 <td>用魔法攻击杀死敌人时治疗 +n <code>SP</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-10"></a></p>
-<h2>伤害反射</h2>
-<table>
+<h3>伤害反射</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1571,10 +1543,10 @@
 <td>将反射的伤害 (<code>melee/ranged/magic</code>) 减少 n%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-11"></a></p>
-<h2>卸除与损坏装备</h2>
-<table>
+<h3>卸除与损坏装备</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1639,10 +1611,10 @@
 <td>添加 <code>n/100</code>% 概率在攻击时打破敌人的护甲（与其他打破机会叠加）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-12"></a></p>
-<h2>魔物掉落</h2>
-<table>
+<h3>魔物掉落</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1687,7 +1659,7 @@
 <td>在杀死 c 类的魔物时，添加 <code>n/100</code>% 概率以获得组类型 ig 的道具</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>NOTE</code>：如果“x”是负值，那么它是公式的一部分：</p>
 <p>概率 = -n*(<code>killed_mob_level/10</code>)+1</p>
 <p><code>NOTE</code>：正式地，组的下降加成始终激活为 100% 因此，对于所有组，n 应该是 10000</p>
@@ -1695,7 +1667,7 @@
 </code></pre>
 <p>请注意，每次仅检查组中一个随机道具的掉落倍率。</p>
 <p>这意味着概率除以组中道具的数量。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1712,11 +1684,11 @@
 <td>杀死魔物时，增加 n% 概率获得 1~x Zeny</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>NOTE</code>：如果 n &lt; 0，则获得的最大 Zeny 为 -x*魔物等级。</p>
 <p><a id="section-13"></a></p>
-<h2>其他效果</h2>
-<table>
+<h3>其他效果</h3>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1741,9 +1713,9 @@
 <td>飞溅攻击半径 + n</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>NOTE</code>：n=1 形成 3<em>3 单元格区域，n=2 形成 5</em>5 区域，依此类推。</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1764,9 +1736,9 @@
 <td>需要宝石的技能不需要宝石</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>NOTE</code>：Hocus Pocus 仍需要 1 黄色宝石，Ganbantein 要求未减少</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数 / 用法</th>
@@ -1803,13 +1775,13 @@
 <td>给予无限的忍耐。</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </article>
 <nav class="ra-adjacent" aria-label="相邻文档"><a href="permissions.html"><small>上一篇</small>玩家组权限参考</a><a href="status_change.html"><small>下一篇</small>状态效果与 val1～val4 参数参考</a></nav>
 <a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
 <aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
 <label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
-<p class="ra-toc-count" role="status" aria-live="polite">24 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#section">常量</a></li><li class="ra-toc-level-2"><a href="#section-2">加成</a></li><li class="ra-toc-level-2"><a href="#section-3">基本素质</a></li><li class="ra-toc-level-2"><a href="#section-4">特性素质</a></li><li class="ra-toc-level-2"><a href="#hp-sp-ap">HP/SP/AP</a></li><li class="ra-toc-level-2"><a href="#atk-def">Atk/Def</a></li><li class="ra-toc-level-2"><a href="#section-5">战斗属性</a></li><li class="ra-toc-level-2"><a href="#hp-sp">HP/SP</a></li><li class="ra-toc-level-2"><a href="#atk-def-2">Atk/Def</a></li><li class="ra-toc-level-2"><a href="#section-6">治疗与恢复</a></li><li class="ra-toc-level-2"><a href="#section-7">咏唱时间与技能延迟</a></li><li class="ra-toc-level-2"><a href="#section-8">伤害修正</a></li><li class="ra-toc-level-2"><a href="#atk-def-3">Atk/Def</a></li><li class="ra-toc-level-2"><a href="#def">忽略 DEF</a></li><li class="ra-toc-level-2"><a href="#res">忽略 RES</a></li><li class="ra-toc-level-2"><a href="#section-9">经验</a></li><li class="ra-toc-level-2"><a href="#hp-sp-2">HP／SP 吸收</a></li><li class="ra-toc-level-2"><a href="#hp-sp-3">HP／SP 削减</a></li><li class="ra-toc-level-2"><a href="#hp-sp-4">HP／SP 恢复</a></li><li class="ra-toc-level-2"><a href="#section-10">伤害反射</a></li><li class="ra-toc-level-2"><a href="#section-11">卸除与损坏装备</a></li><li class="ra-toc-level-2"><a href="#section-12">魔物掉落</a></li><li class="ra-toc-level-2"><a href="#section-13">其他效果</a></li></ul>
+<p class="ra-toc-count" role="status" aria-live="polite">30 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#section">常量</a></li><li class="ra-toc-level-2"><a href="#section-2">加成</a></li><li class="ra-toc-level-2"><a href="#1-基本加成">1. 基本加成</a></li><li class="ra-toc-level-3"><a href="#section-3">基本素质</a></li><li class="ra-toc-level-3"><a href="#section-4">特性素质</a></li><li class="ra-toc-level-3"><a href="#hp-sp-ap">HP/SP/AP</a></li><li class="ra-toc-level-3"><a href="#atk-def">Atk/Def</a></li><li class="ra-toc-level-3"><a href="#section-5">战斗属性</a></li><li class="ra-toc-level-2"><a href="#2-扩展加成">2. 扩展加成</a></li><li class="ra-toc-level-3"><a href="#hp-sp">HP/SP</a></li><li class="ra-toc-level-3"><a href="#atk-def-2">Atk/Def</a></li><li class="ra-toc-level-3"><a href="#section-6">治疗与恢复</a></li><li class="ra-toc-level-3"><a href="#section-7">咏唱时间与技能延迟</a></li><li class="ra-toc-level-2"><a href="#3-特定于组的加成">3. 特定于组的加成</a></li><li class="ra-toc-level-3"><a href="#section-8">伤害修正</a></li><li class="ra-toc-level-3"><a href="#atk-def-3">Atk/Def</a></li><li class="ra-toc-level-3"><a href="#def">忽略 DEF</a></li><li class="ra-toc-level-3"><a href="#res">忽略 RES</a></li><li class="ra-toc-level-3"><a href="#section-9">经验</a></li><li class="ra-toc-level-2"><a href="#4-状态相关加成">4. 状态相关加成</a></li><li class="ra-toc-level-2"><a href="#5-autospell-加成">5. AutoSpell 加成</a></li><li class="ra-toc-level-2"><a href="#6-其他加成">6. 其他加成</a></li><li class="ra-toc-level-3"><a href="#hp-sp-2">HP／SP 吸收</a></li><li class="ra-toc-level-3"><a href="#hp-sp-3">HP／SP 削减</a></li><li class="ra-toc-level-3"><a href="#hp-sp-4">HP／SP 恢复</a></li><li class="ra-toc-level-3"><a href="#section-10">伤害反射</a></li><li class="ra-toc-level-3"><a href="#section-11">卸除与损坏装备</a></li><li class="ra-toc-level-3"><a href="#section-12">魔物掉落</a></li><li class="ra-toc-level-3"><a href="#section-13">其他效果</a></li></ul>
 </div></details></aside>
 </main><footer id="footer"></footer>
 </body></html>

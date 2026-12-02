@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -50,7 +50,7 @@
 <p>地图清单每行一个地图名，名称后的内容会被忽略；同样支持 <code>//</code> 注释。若一行以 <code>map:</code> 开头，则读取第二个词作为地图名，因此也可以把 <code>maps_athena.conf</code> 作为输入，为各地图服务器生成最小缓存。默认采用地图索引文件，以包含所有受支持地图。</p>
 <p>输出文件可以已经存在：工具只追加尚未缓存的地图。因此无需重新提供官方地图，也能向原缓存加入自定义地图。需要完全重建时，可指定尚不存在的输出文件，或使用强制重建模式。</p>
 <p>命令行参数：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -75,12 +75,12 @@
 <td>强制重建；即使文件已存在也会覆盖</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><a id="section-3"></a></p>
 <h2>地图缓存格式参考：</h2>
 <p>为兼容不同架构，文件始终按小端字节序写入，即使生成工具运行在大端架构上也会执行必要转换。</p>
 <p>文件首先包含 <code>6</code> 字节的主文件头：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类型</th>
@@ -97,9 +97,9 @@
 <td>地图数量</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>随后连续存放各地图记录：</p>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类型</th>
@@ -128,7 +128,7 @@
 <td>压缩后的格子数据</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </article>
 <nav class="ra-adjacent" aria-label="相邻文档"><a href="yaml/index.html"><small>上一篇</small>YAML 字段说明与 SQL 转换模板</a><a href="map_server_generator.html"><small>下一篇</small>地图服务器数据生成工具</a></nav>
 <a class="ra-back-top" href="#content">↑ 返回顶部</a></div>

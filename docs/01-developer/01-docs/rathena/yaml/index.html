@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -30,7 +30,7 @@
 <p><a href="../index.html">返回文档索引</a></p>
 <p>这里对应上游 rAthena 的 <code>doc/yaml/</code>，保存数据库转换工具读取的模板。它们用于生成文件的说明头、SQL 表结构或数据段开头，不是 PDM 建模工程。</p>
 <h2 id="目录内容">目录内容</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>目录</th>
@@ -50,7 +50,7 @@
 <td>YAML 转 SQL 时使用的表结构模板与数据段占位头</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>db/*.yml</code> 虽然使用 YAML 扩展名，但没有 <code>Header</code>、<code>Body</code> 数据记录，也不是可执行的数据库内容或正式的结构校验规则。文件中的字段名、缩进、默认值和注释用于说明输出格式。</p>
 <h2 id="工具如何使用这些文件">工具如何使用这些文件</h2>
 <p>在对应 rAthena 源码目录中：</p>
@@ -62,7 +62,7 @@
 <p>本仓库把资料放在 <code>docs/03_rathena/yaml/</code>。源码中使用的 <code>doc/yaml/</code> 是 rAthena 工程路径；是否被开发环境使用，取决于运行工具时的工作目录和文件部署位置。</p>
 <p>转换工具根据文件名查找模板，因此应保留现有文件名。这里的模板与真正的运行数据分开维护：游戏数据通常在 rAthena 的 <code>db/re/</code>、<code>db/pre-re/</code>、<code>db/import/</code> 等目录中。</p>
 <h2 id="yaml-注释头分类">YAML 注释头分类</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类别</th>
@@ -103,10 +103,10 @@
 <td><a href="db/license.yml">license.yml</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>job_basepoints.yml</code>、<code>job_exp.yml</code>、<code>job_stats.yml</code> 当前使用相同的职业字段说明内容；它们仍是按不同文件名保存的独立模板。</p>
 <h2 id="sql-模板分类">SQL 模板分类</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>类别</th>
@@ -131,7 +131,7 @@
 <td><a href="sql/item_db_re_equip.sql">item_db_re_equip.sql</a>、<a href="sql/item_db_re_etc.sql">item_db_re_etc.sql</a>、<a href="sql/item_db_re_usable.sql">item_db_re_usable.sql</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>六份数据段模板只有 <code>Table data for table ...</code> 注释，未携带道具记录；实际记录由转换过程生成。八份表结构模板包含 <code>DROP TABLE IF EXISTS</code> 和 <code>CREATE TABLE</code>，其作用是生成或重建相应表，而不是补充已有表中的少量字段。</p>
 <p>修改游戏内容时，编辑实际数据库文件；研究转换后的字段布局时，查看这里的 SQL 模板。字段含义可结合中文版的<a href="../item_db.html">道具数据库</a>、<a href="../mob_db.html">魔物数据库</a>、<a href="../skill_db.html">技能数据库</a>和<a href="../achievements.html">成就数据库</a>说明阅读。当前模板是否完全匹配所用核心，应结合对应版本的解析代码确认。</p>
 </article>

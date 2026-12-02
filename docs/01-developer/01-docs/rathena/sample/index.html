@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -31,7 +31,7 @@
 <p>这里保存 32 份上游 NPC 教学脚本，对应 rAthena 的 <code>doc/sample/</code>。文件包含真实的 NPC 定义、事件、函数或商店声明，可以在补齐依赖后显式加载，用来研究脚本命令的调用方式。</p>
 <p>本目录保留原始示例及作者署名；本次只补目录说明，没有改动脚本、部署文件或加入 NPC 加载清单。示例的对话、售价、奖励和数据库条目采用其原始版本。</p>
 <h2 id="基础查询与信息显示">基础查询与信息显示</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>文件</th>
@@ -91,9 +91,9 @@
 <td>需要客户端支持导航；具体路线由客户端计算</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="数组-函数-字符串与事件">数组、函数、字符串与事件</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>文件</th>
@@ -153,9 +153,9 @@
 <td>依赖 <code>Global_Functions.txt</code> 的 <code>F_Hi</code>、<code>F_Bye</code>、<code>F_SexMes</code>、<code>F_Rand</code>；<code>@gotstuff</code> 为临时角色变量，重新登录后可再次领取</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="道具-商店与角色数据操作">道具、商店与角色数据操作</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>文件</th>
@@ -215,9 +215,9 @@
 <td>注册卡片、装备等测试商店，可进行真实交易</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="任务与副本">任务与副本</h2>
-<table>
+<div class="ra-table-scroll" tabindex="0" aria-label="表格，可横向滚动"><table>
 <thead>
 <tr>
 <th>文件</th>
@@ -237,7 +237,7 @@
 <td>脚本使用副本名 <code>Abyss Lake Instance</code> 与地图 <code>abyss_03</code>，需要匹配的副本数据库定义</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>这两个文件的头部仍给出旧式 <code>quest_db.txt</code>、<code>instance_db.txt</code> 配置示例。当前使用 YAML 数据库时，应按<a href="../quest_db.html">任务数据库说明</a>和<a href="../script_commands.html#section-7">副本命令说明</a>转换相应配置，保留脚本使用的任务 ID、副本查找名和地图名；不能把旧 CSV 行直接粘贴进 YAML。</p>
 <h2 id="如何加载研究">如何加载研究</h2>
 <p>先选择一份示例并准备其依赖。实际服务端必须能读取该脚本；本仓库资料路径是 <code>docs/03_rathena/sample/</code>，上游源码树中的对应路径是 <code>doc/sample/</code>。</p>

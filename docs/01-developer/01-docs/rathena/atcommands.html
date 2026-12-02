@@ -8,7 +8,7 @@
 <link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202-format1">
 <script defer src="../../../casualro/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -274,26 +274,21 @@
 有关受限命令，请参阅 <code>atcommand.cpp</code>::<code>atcommand_basecommands</code>。如果有请告诉我们
 其他导致地图服务器崩溃的 atcommand 由控制台或脚本命令执行。</p>
 <p>要搜索命令，请在命令名称前写入 <code>@</code>（例如 <code>@commands</code>）。
-该文件的格式如下：
-1。系统命令
-2。数据库命令
-3。 玩家信息命令
-4。动作命令
-5。行政命令
-6。 队伍命令
-7。 公会命令
-8。 宠物命令
-9。 生命体命令
-10。通道命令
-11。 宗族命令</p>
-<table>
-<thead>
-<tr>
-<th>1。系统命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-version"></a></p>
+该文件的格式如下：</p>
+<ol>
+<li>系统命令</li>
+<li>数据库命令</li>
+<li>玩家信息命令</li>
+<li>动作命令</li>
+<li>行政命令</li>
+<li>队伍命令</li>
+<li>公会命令</li>
+<li>宠物命令</li>
+<li>生命体命令</li>
+<li>通道命令</li>
+<li>宗族命令</li>
+</ol>
+<h2 id="1-系统命令">1. 系统命令</h2><p><a id="cmd-version"></a></p>
 <h3><code>version</code></h3>
 <pre><code class="language-text">@version
 </code></pre>
@@ -547,14 +542,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 </code></pre>
 <p>当 <code>VIP</code> 为启用时，每次玩家加载地图时都会显示费率信息。
 使用本命令禁用或启用该速率信息。</p>
-<table>
-<thead>
-<tr>
-<th>2。数据库命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-mobinfo"></a></p>
+<h2 id="2-数据库命令">2. 数据库命令</h2><p><a id="cmd-mobinfo"></a></p>
 <h3><code>mobinfo</code></h3>
 <pre><code class="language-text">@mobinfo &lt;mob name/ID&gt;
 </code></pre>
@@ -671,14 +659,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 <pre><code class="language-text">@useskill 28 5 Char2
 </code></pre>
 <p>-&gt; 对玩家 Char2 施放等级 5 Heal</p>
-<table>
-<thead>
-<tr>
-<th>3。 玩家信息命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-commands"></a></p>
+<h2 id="3-玩家信息命令">3. 玩家信息命令</h2><p><a id="cmd-commands"></a></p>
 <h3><code>commands</code></h3>
 <pre><code class="language-text">@commands
 </code></pre>
@@ -792,14 +773,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 -- 角色详细信息 --
 [<code>Slot/CID:</code> <code>0/150001</code>] 测试 1 |高剑士 | 等级：<code>99/50</code> |关闭
 [<code>Slot/CID:</code> <code>1/150002</code>] 测试 2 |符文骑士| 等级：<code>150/50</code> |开</p>
-<table>
-<thead>
-<tr>
-<th>4。动作命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-me"></a></p>
+<h2 id="4-动作命令">4. 动作命令</h2><p><a id="cmd-me"></a></p>
 <h3><code>me</code></h3>
 <pre><code class="language-text">@me &lt;message&gt;
 </code></pre>
@@ -1400,14 +1374,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 </code></pre>
 <p>/重置冷却时间</p>
 <p>重置玩家的所有技能的冷却时间，如果处于活动状态，还会重置生命体或佣兵的技能。</p>
-<table>
-<thead>
-<tr>
-<th>5。行政命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-langtype"></a></p>
+<h2 id="5-行政命令">5. 行政命令</h2><p><a id="cmd-langtype"></a></p>
 <h3><code>langtype</code></h3>
 <pre><code class="language-text">@langtype &lt;language&gt;
 </code></pre>
@@ -1720,14 +1687,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 <h3><code>reloadnpcfile</code></h3>
 <pre><code class="language-text">@reloadnpcfile npc/custom/jobmaster.txt
 </code></pre>
-<table>
-<thead>
-<tr>
-<th>6。 队伍命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-party"></a></p>
+<h2 id="6-队伍命令">6. 队伍命令</h2><p><a id="cmd-party"></a></p>
 <h3><code>party</code></h3>
 <pre><code class="language-text">@party &lt;party_name&gt;
 </code></pre>
@@ -1761,14 +1721,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 </code></pre>
 <p>临时调整队伍共享等级范围（持续到角色服务器重新启动）。
 永久值由 <code>/conf/inter_athena.conf</code> 中的 <code>party_share_level</code> 定义。</p>
-<table>
-<thead>
-<tr>
-<th>7。 公会命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-guild"></a></p>
+<h2 id="7-公会命令">7. 公会命令</h2><p><a id="cmd-guild"></a></p>
 <h3><code>guild</code></h3>
 <pre><code class="language-text">@guild &lt;guild name&gt;
 </code></pre>
@@ -1818,14 +1771,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 <p>允许你监视任何公会的公会聊天。
 该公会中至少有一名成员必须在线。
 <code>NOTE</code>：需要配置地图服务器才能启用间谍活动以使用本命令（<code>enable_spy</code>：是）</p>
-<table>
-<thead>
-<tr>
-<th>8。 宠物命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-makeegg"></a></p>
+<h2 id="8-宠物命令">8. 宠物命令</h2><p><a id="cmd-makeegg"></a></p>
 <h3><code>makeegg</code></h3>
 <pre><code class="language-text">@makeegg &lt;egg ID&gt;
 </code></pre>
@@ -1857,14 +1803,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00</p>
 <pre><code class="language-text">@pethungry &lt;0-100&gt;
 </code></pre>
 <p>设置宠物的饥饿度等级，其中 100 被“塞满”。</p>
-<table>
-<thead>
-<tr>
-<th>9。 生命体命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-makehomun"></a></p>
+<h2 id="9-生命体命令">9. 生命体命令</h2><p><a id="cmd-makehomun"></a></p>
 <h3><code>makehomun</code></h3>
 <pre><code class="language-text">@makehomun &lt;Homunculus ID&gt;
 </code></pre>
@@ -1924,14 +1863,7 @@ LUK: 14 (13~15)</p>
 <pre><code class="language-text">@homhungry &lt;0-100&gt;
 </code></pre>
 <p>设置生命体的饥饿度等级，其中 100 被“塞满”。</p>
-<table>
-<thead>
-<tr>
-<th>10。通道命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-join"></a></p>
+<h2 id="10-通道命令">10. 通道命令</h2><p><a id="cmd-join"></a></p>
 <h3><code>join</code> / <code>channel</code></h3>
 <pre><code class="language-text">@join &lt;#channel_name&gt; {&lt;password&gt;}
 @channel join &lt;#channel_name&gt; {&lt;password&gt;}
@@ -2011,14 +1943,7 @@ LUK: 14 (13~15)</p>
 @checkquest &lt;quest ID&gt;
 </code></pre>
 <p><code>Changes/checks</code> 指定任务 <code>ID</code> 的状态。</p>
-<table>
-<thead>
-<tr>
-<th>11。 宗族命令</th>
-</tr>
-</thead>
-</table>
-<p><a id="cmd-clanspy"></a></p>
+<h2 id="11-宗族命令">11. 宗族命令</h2><p><a id="cmd-clanspy"></a></p>
 <h3><code>clanspy</code></h3>
 <pre><code class="language-text">@clanspy &lt;clan name&gt;
 </code></pre>
@@ -2030,7 +1955,7 @@ LUK: 14 (13~15)</p>
 <a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
 <aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
 <label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
-<p class="ra-toc-count" role="status" aria-live="polite">229 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-3"><a href="#cmd-version">version</a></li><li class="ra-toc-level-3"><a href="#cmd-rates">rates</a></li><li class="ra-toc-level-3"><a href="#cmd-time">time</a></li><li class="ra-toc-level-3"><a href="#cmd-uptime">uptime</a></li><li class="ra-toc-level-3"><a href="#cmd-refresh">refresh / refreshall</a></li><li class="ra-toc-level-3"><a href="#cmd-showexp">showexp</a></li><li class="ra-toc-level-3"><a href="#cmd-showzeny">showzeny</a></li><li class="ra-toc-level-3"><a href="#cmd-showdelay">showdelay</a></li><li class="ra-toc-level-3"><a href="#cmd-noask">noask</a></li><li class="ra-toc-level-3"><a href="#cmd-noks">noks</a></li><li class="ra-toc-level-3"><a href="#cmd-font">font</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart">agitstart / agitend</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart2">agitstart2 / agitend2</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart3">agitstart3 / agitend3</a></li><li class="ra-toc-level-3"><a href="#cmd-pvpon">pvpon / pvpoff</a></li><li class="ra-toc-level-3"><a href="#cmd-gvgon">gvgon / gvgoff</a></li><li class="ra-toc-level-3"><a href="#cmd-skillon">skillon / skilloff</a></li><li class="ra-toc-level-3"><a href="#cmd-allowks">allowks</a></li><li class="ra-toc-level-3"><a href="#cmd-day">day / night</a></li><li class="ra-toc-level-3"><a href="#cmd-sound">sound</a></li><li class="ra-toc-level-3"><a href="#cmd-snow">snow / clouds / clouds2 / fog / fireworks / sakura / leaves</a></li><li class="ra-toc-level-3"><a href="#cmd-clearweather">clearweather</a></li><li class="ra-toc-level-3"><a href="#cmd-mapflag">mapflag</a></li><li class="ra-toc-level-3"><a href="#cmd-addwarp">addwarp</a></li><li class="ra-toc-level-3"><a href="#cmd-addwarp-2">addwarp</a></li><li class="ra-toc-level-3"><a href="#cmd-effect">effect</a></li><li class="ra-toc-level-3"><a href="#cmd-misceffect">misceffect</a></li><li class="ra-toc-level-3"><a href="#cmd-displayskill">displayskill</a></li><li class="ra-toc-level-3"><a href="#cmd-option">option</a></li><li class="ra-toc-level-3"><a href="#cmd-displaystatus">displaystatus</a></li><li class="ra-toc-level-3"><a href="#cmd-send">send</a></li><li class="ra-toc-level-3"><a href="#cmd-mapinfo">mapinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-gat">gat</a></li><li class="ra-toc-level-3"><a href="#cmd-showrate">showrate</a></li><li class="ra-toc-level-3"><a href="#cmd-mobinfo">mobinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-mobinfo-2">mobinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-iteminfo">iteminfo</a></li><li class="ra-toc-level-3"><a href="#cmd-iteminfo-2">iteminfo</a></li><li class="ra-toc-level-3"><a href="#cmd-whodrops">whodrops</a></li><li class="ra-toc-level-3"><a href="#cmd-autoloot">autoloot</a></li><li class="ra-toc-level-3"><a href="#cmd-alootid">alootid / alootid</a></li><li class="ra-toc-level-3"><a href="#cmd-autoloottype">autoloottype / autoloottype</a></li><li class="ra-toc-level-3"><a href="#cmd-mobsearch">mobsearch</a></li><li class="ra-toc-level-3"><a href="#cmd-idsearch">idsearch</a></li><li class="ra-toc-level-3"><a href="#cmd-showmobs">showmobs</a></li><li class="ra-toc-level-3"><a href="#cmd-whereis">whereis</a></li><li class="ra-toc-level-3"><a href="#cmd-skillid">skillid</a></li><li class="ra-toc-level-3"><a href="#cmd-skilltree">skilltree</a></li><li class="ra-toc-level-3"><a href="#cmd-questskill">questskill / lostskill</a></li><li class="ra-toc-level-3"><a href="#cmd-useskill">useskill</a></li><li class="ra-toc-level-3"><a href="#cmd-useskill-2">useskill</a></li><li class="ra-toc-level-3"><a href="#cmd-commands">commands</a></li><li class="ra-toc-level-3"><a href="#cmd-charcommands">charcommands</a></li><li class="ra-toc-level-3"><a href="#cmd-help">help</a></li><li class="ra-toc-level-3"><a href="#cmd-exp">exp</a></li><li class="ra-toc-level-3"><a href="#cmd-stats">stats</a></li><li class="ra-toc-level-3"><a href="#cmd-storagelist">storagelist</a></li><li class="ra-toc-level-3"><a href="#cmd-cartlist">cartlist</a></li><li class="ra-toc-level-3"><a href="#cmd-itemlist">itemlist</a></li><li class="ra-toc-level-3"><a href="#cmd-who">who / who2 / who3</a></li><li class="ra-toc-level-3"><a href="#cmd-who-2">who / who2 / who3 / whomap / whomap2 / whomap3</a></li><li class="ra-toc-level-3"><a href="#cmd-whomap">whomap / whomap2 / whomap3 / whogm</a></li><li class="ra-toc-level-3"><a href="#cmd-users">users</a></li><li class="ra-toc-level-3"><a href="#cmd-where">where</a></li><li class="ra-toc-level-3"><a href="#cmd-jailtime">jailtime</a></li><li class="ra-toc-level-3"><a href="#cmd-accinfo">accinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-accinfo-2">accinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-me">me</a></li><li class="ra-toc-level-3"><a href="#cmd-storage">storage</a></li><li class="ra-toc-level-3"><a href="#cmd-mail">mail</a></li><li class="ra-toc-level-3"><a href="#cmd-auction">auction</a></li><li class="ra-toc-level-3"><a href="#cmd-identify">identify / identifyall</a></li><li class="ra-toc-level-3"><a href="#cmd-identifyall">identifyall / trade</a></li><li class="ra-toc-level-3"><a href="#cmd-autotrade">autotrade</a></li><li class="ra-toc-level-3"><a href="#cmd-monster">monster</a></li><li class="ra-toc-level-3"><a href="#cmd-monstersmall">monstersmall / monsterbig</a></li><li class="ra-toc-level-3"><a href="#cmd-summon">summon</a></li><li class="ra-toc-level-3"><a href="#cmd-clone">clone / slaveclone / evilclone</a></li><li class="ra-toc-level-3"><a href="#cmd-clone-2">clone / slaveclone / evilclone / item</a></li><li class="ra-toc-level-3"><a href="#cmd-item2">item2</a></li><li class="ra-toc-level-3"><a href="#cmd-itembound">itembound / itembound2</a></li><li class="ra-toc-level-3"><a href="#cmd-delitem">delitem</a></li><li class="ra-toc-level-3"><a href="#cmd-produce">produce</a></li><li class="ra-toc-level-3"><a href="#cmd-produce-2">produce</a></li><li class="ra-toc-level-3"><a href="#cmd-refine">refine</a></li><li class="ra-toc-level-3"><a href="#cmd-grade">grade</a></li><li class="ra-toc-level-3"><a href="#cmd-repairall">repairall</a></li><li class="ra-toc-level-3"><a href="#cmd-dropall">dropall</a></li><li class="ra-toc-level-3"><a href="#cmd-dropall-2">dropall / stockall</a></li><li class="ra-toc-level-3"><a href="#cmd-stockall">stockall / storeall</a></li><li class="ra-toc-level-3"><a href="#cmd-itemreset">itemreset</a></li><li class="ra-toc-level-3"><a href="#cmd-clearstorage">clearstorage / cleargstorage</a></li><li class="ra-toc-level-3"><a href="#cmd-clearcart">clearcart</a></li><li class="ra-toc-level-3"><a href="#cmd-cleanarea">cleanarea / cleanmap</a></li><li class="ra-toc-level-3"><a href="#cmd-save">save</a></li><li class="ra-toc-level-3"><a href="#cmd-memo">memo</a></li><li class="ra-toc-level-3"><a href="#cmd-load">load</a></li><li class="ra-toc-level-3"><a href="#cmd-jump">jump</a></li><li class="ra-toc-level-3"><a href="#cmd-go">go</a></li><li class="ra-toc-level-3"><a href="#cmd-warp">warp</a></li><li class="ra-toc-level-3"><a href="#cmd-jumpto">jumpto</a></li><li class="ra-toc-level-3"><a href="#cmd-follow">follow</a></li><li class="ra-toc-level-3"><a href="#cmd-recall">recall</a></li><li class="ra-toc-level-3"><a href="#cmd-recallall">recallall</a></li><li class="ra-toc-level-3"><a href="#cmd-tonpc">tonpc</a></li><li class="ra-toc-level-3"><a href="#cmd-killer">killer</a></li><li class="ra-toc-level-3"><a href="#cmd-killable">killable</a></li><li class="ra-toc-level-3"><a href="#cmd-blvl">blvl / jlvl</a></li><li class="ra-toc-level-3"><a href="#cmd-str">str / agi / vit / int / dex / luk</a></li><li class="ra-toc-level-3"><a href="#cmd-allstats">allstats</a></li><li class="ra-toc-level-3"><a href="#cmd-allskill">allskill</a></li><li class="ra-toc-level-3"><a href="#cmd-stpoint">stpoint / skpoint</a></li><li class="ra-toc-level-3"><a href="#cmd-resetstat">resetstat</a></li><li class="ra-toc-level-3"><a href="#cmd-resetskill">resetskill</a></li><li class="ra-toc-level-3"><a href="#cmd-reset">reset</a></li><li class="ra-toc-level-3"><a href="#cmd-feelreset">feelreset</a></li><li class="ra-toc-level-3"><a href="#cmd-hatereset">hatereset</a></li><li class="ra-toc-level-3"><a href="#cmd-jobchange">jobchange / jobchange</a></li><li class="ra-toc-level-3"><a href="#cmd-speed">speed</a></li><li class="ra-toc-level-3"><a href="#cmd-spiritball">spiritball</a></li><li class="ra-toc-level-3"><a href="#cmd-soulball">soulball</a></li><li class="ra-toc-level-3"><a href="#cmd-mount">mount / mount / mount2</a></li><li class="ra-toc-level-3"><a href="#cmd-zeny">zeny</a></li><li class="ra-toc-level-3"><a href="#cmd-cash">cash</a></li><li class="ra-toc-level-3"><a href="#cmd-points">points</a></li><li class="ra-toc-level-3"><a href="#cmd-model">model / hairstyle / haircolor / dye / bodystyle</a></li><li class="ra-toc-level-3"><a href="#cmd-changelook">changelook</a></li><li class="ra-toc-level-3"><a href="#cmd-costume">costume</a></li><li class="ra-toc-level-3"><a href="#cmd-changedress">changedress</a></li><li class="ra-toc-level-3"><a href="#cmd-fakename">fakename</a></li><li class="ra-toc-level-3"><a href="#cmd-size">size / sizeall</a></li><li class="ra-toc-level-3"><a href="#cmd-duel">duel / duel / invite / accept / reject / leave</a></li><li class="ra-toc-level-3"><a href="#cmd-heal">heal</a></li><li class="ra-toc-level-3"><a href="#cmd-alive">alive / raisemap / raise</a></li><li class="ra-toc-level-3"><a href="#cmd-alive-2">alive / raisemap / raise / disguise / undisguise / disguiseall / undisguiseall</a></li><li class="ra-toc-level-3"><a href="#cmd-monsterignore">monsterignore</a></li><li class="ra-toc-level-3"><a href="#cmd-hide">hide</a></li><li class="ra-toc-level-3"><a href="#cmd-npctalk">npctalk</a></li><li class="ra-toc-level-3"><a href="#cmd-vip">vip</a></li><li class="ra-toc-level-3"><a href="#cmd-vip-2">vip</a></li><li class="ra-toc-level-3"><a href="#cmd-fullstrip">fullstrip</a></li><li class="ra-toc-level-3"><a href="#cmd-cart">cart</a></li><li class="ra-toc-level-3"><a href="#cmd-cloneequip">cloneequip / cloneequip</a></li><li class="ra-toc-level-3"><a href="#cmd-clonestat">clonestat / clonestat</a></li><li class="ra-toc-level-3"><a href="#cmd-limitedsale">limitedsale</a></li><li class="ra-toc-level-3"><a href="#cmd-camerainfo">camerainfo</a></li><li class="ra-toc-level-3"><a href="#cmd-enchantgradeui">enchantgradeui</a></li><li class="ra-toc-level-3"><a href="#cmd-setcard">setcard</a></li><li class="ra-toc-level-3"><a href="#cmd-resetcooltime">resetcooltime</a></li><li class="ra-toc-level-3"><a href="#cmd-langtype">langtype</a></li><li class="ra-toc-level-3"><a href="#cmd-email">email</a></li><li class="ra-toc-level-3"><a href="#cmd-email-2">email</a></li><li class="ra-toc-level-3"><a href="#cmd-changesex">changesex</a></li><li class="ra-toc-level-3"><a href="#cmd-changecharsex">changecharsex</a></li><li class="ra-toc-level-3"><a href="#cmd-marry">marry / divorce</a></li><li class="ra-toc-level-3"><a href="#cmd-adopt">adopt</a></li><li class="ra-toc-level-3"><a href="#cmd-refineui">refineui</a></li><li class="ra-toc-level-3"><a href="#cmd-stylist">stylist</a></li><li class="ra-toc-level-3"><a href="#cmd-request">request</a></li><li class="ra-toc-level-3"><a href="#cmd-gmotd">gmotd</a></li><li class="ra-toc-level-3"><a href="#cmd-broadcast">broadcast</a></li><li class="ra-toc-level-3"><a href="#cmd-localbroadcast">localbroadcast</a></li><li class="ra-toc-level-3"><a href="#cmd-broadcast-2">broadcast / localbroadcast / kami / kamib / kamic / lkami</a></li><li class="ra-toc-level-3"><a href="#cmd-kami">kami / kamib / kamic / lkami</a></li><li class="ra-toc-level-3"><a href="#cmd-kamic">kamic / killmonster / killmonster2</a></li><li class="ra-toc-level-3"><a href="#cmd-kill">kill / nuke / doommap / doom</a></li><li class="ra-toc-level-3"><a href="#cmd-kill-2">kill / nuke / doommap / doom / mute / mutearea / unmute</a></li><li class="ra-toc-level-3"><a href="#cmd-mutearea">mutearea / jail / jailfor / unjail</a></li><li class="ra-toc-level-3"><a href="#cmd-kick">kick</a></li><li class="ra-toc-level-3"><a href="#cmd-kickall">kickall</a></li><li class="ra-toc-level-3"><a href="#cmd-ban">ban / unban</a></li><li class="ra-toc-level-3"><a href="#cmd-ban-2">ban</a></li><li class="ra-toc-level-3"><a href="#cmd-block">block / unblock</a></li><li class="ra-toc-level-3"><a href="#cmd-charban">charban / charunban</a></li><li class="ra-toc-level-3"><a href="#cmd-charban-2">charban</a></li><li class="ra-toc-level-3"><a href="#cmd-mapexit">mapexit</a></li><li class="ra-toc-level-3"><a href="#cmd-reload">reload / reloadatcommand / reloadbattleconf / reloadinstancedb / reloaditemdb / reloadmobdb / reloadmotd / reloadmsgconf / reloadpcdb / reloadquestdb / reloadscript / reloadskilldb / reloadstatusdb / reloadachievementdb / reloadattendancedb / reloadbarterdb</a></li><li class="ra-toc-level-3"><a href="#cmd-set">set</a></li><li class="ra-toc-level-3"><a href="#cmd-setbattleflag">setbattleflag</a></li><li class="ra-toc-level-3"><a href="#cmd-adjgroup">adjgroup</a></li><li class="ra-toc-level-3"><a href="#cmd-addperm">addperm / rmvperm</a></li><li class="ra-toc-level-3"><a href="#cmd-npcmove">npcmove</a></li><li class="ra-toc-level-3"><a href="#cmd-hidenpc">hidenpc / shownpc</a></li><li class="ra-toc-level-3"><a href="#cmd-loadnpc">loadnpc</a></li><li class="ra-toc-level-3"><a href="#cmd-loadnpc-2">loadnpc / unloadnpc</a></li><li class="ra-toc-level-3"><a href="#cmd-unloadnpc">unloadnpc / unloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-unloadnpcfile">unloadnpcfile / reloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-reloadnpcfile">reloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-party">party</a></li><li class="ra-toc-level-3"><a href="#cmd-partyoption">partyoption</a></li><li class="ra-toc-level-3"><a href="#cmd-changeleader">changeleader</a></li><li class="ra-toc-level-3"><a href="#cmd-partyrecall">partyrecall</a></li><li class="ra-toc-level-3"><a href="#cmd-partyspy">partyspy</a></li><li class="ra-toc-level-3"><a href="#cmd-partysharelvl">partysharelvl</a></li><li class="ra-toc-level-3"><a href="#cmd-guild">guild</a></li><li class="ra-toc-level-3"><a href="#cmd-breakguild">breakguild</a></li><li class="ra-toc-level-3"><a href="#cmd-changegm">changegm</a></li><li class="ra-toc-level-3"><a href="#cmd-guildstorage">guildstorage</a></li><li class="ra-toc-level-3"><a href="#cmd-glvl">glvl</a></li><li class="ra-toc-level-3"><a href="#cmd-disguiseguild">disguiseguild / undisguiseguild</a></li><li class="ra-toc-level-3"><a href="#cmd-sizeguild">sizeguild</a></li><li class="ra-toc-level-3"><a href="#cmd-guildrecall">guildrecall</a></li><li class="ra-toc-level-3"><a href="#cmd-guildspy">guildspy</a></li><li class="ra-toc-level-3"><a href="#cmd-makeegg">makeegg</a></li><li class="ra-toc-level-3"><a href="#cmd-hatch">hatch</a></li><li class="ra-toc-level-3"><a href="#cmd-pettalk">pettalk</a></li><li class="ra-toc-level-3"><a href="#cmd-petrename">petrename</a></li><li class="ra-toc-level-3"><a href="#cmd-petfriendly">petfriendly</a></li><li class="ra-toc-level-3"><a href="#cmd-pethungry">pethungry</a></li><li class="ra-toc-level-3"><a href="#cmd-makehomun">makehomun</a></li><li class="ra-toc-level-3"><a href="#cmd-homevolution">homevolution / hommutate</a></li><li class="ra-toc-level-3"><a href="#cmd-hominfo">hominfo / homstats</a></li><li class="ra-toc-level-3"><a href="#cmd-homshuffle">homshuffle</a></li><li class="ra-toc-level-3"><a href="#cmd-homtalk">homtalk</a></li><li class="ra-toc-level-3"><a href="#cmd-homlevel">homlevel</a></li><li class="ra-toc-level-3"><a href="#cmd-homfriendly">homfriendly</a></li><li class="ra-toc-level-3"><a href="#cmd-homhungry">homhungry</a></li><li class="ra-toc-level-3"><a href="#cmd-join">join / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-2">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-3">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-4">channel / channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-fontcolor">fontcolor</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-5">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-6">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-7">channel / channel / channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-8">channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-setquest">setquest / erasequest / completequest / checkquest</a></li><li class="ra-toc-level-3"><a href="#cmd-clanspy">clanspy</a></li></ul>
+<p class="ra-toc-count" role="status" aria-live="polite">240 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#1-系统命令">1. 系统命令</a></li><li class="ra-toc-level-3"><a href="#cmd-version">version</a></li><li class="ra-toc-level-3"><a href="#cmd-rates">rates</a></li><li class="ra-toc-level-3"><a href="#cmd-time">time</a></li><li class="ra-toc-level-3"><a href="#cmd-uptime">uptime</a></li><li class="ra-toc-level-3"><a href="#cmd-refresh">refresh / refreshall</a></li><li class="ra-toc-level-3"><a href="#cmd-showexp">showexp</a></li><li class="ra-toc-level-3"><a href="#cmd-showzeny">showzeny</a></li><li class="ra-toc-level-3"><a href="#cmd-showdelay">showdelay</a></li><li class="ra-toc-level-3"><a href="#cmd-noask">noask</a></li><li class="ra-toc-level-3"><a href="#cmd-noks">noks</a></li><li class="ra-toc-level-3"><a href="#cmd-font">font</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart">agitstart / agitend</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart2">agitstart2 / agitend2</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart3">agitstart3 / agitend3</a></li><li class="ra-toc-level-3"><a href="#cmd-pvpon">pvpon / pvpoff</a></li><li class="ra-toc-level-3"><a href="#cmd-gvgon">gvgon / gvgoff</a></li><li class="ra-toc-level-3"><a href="#cmd-skillon">skillon / skilloff</a></li><li class="ra-toc-level-3"><a href="#cmd-allowks">allowks</a></li><li class="ra-toc-level-3"><a href="#cmd-day">day / night</a></li><li class="ra-toc-level-3"><a href="#cmd-sound">sound</a></li><li class="ra-toc-level-3"><a href="#cmd-snow">snow / clouds / clouds2 / fog / fireworks / sakura / leaves</a></li><li class="ra-toc-level-3"><a href="#cmd-clearweather">clearweather</a></li><li class="ra-toc-level-3"><a href="#cmd-mapflag">mapflag</a></li><li class="ra-toc-level-3"><a href="#cmd-addwarp">addwarp</a></li><li class="ra-toc-level-3"><a href="#cmd-addwarp-2">addwarp</a></li><li class="ra-toc-level-3"><a href="#cmd-effect">effect</a></li><li class="ra-toc-level-3"><a href="#cmd-misceffect">misceffect</a></li><li class="ra-toc-level-3"><a href="#cmd-displayskill">displayskill</a></li><li class="ra-toc-level-3"><a href="#cmd-option">option</a></li><li class="ra-toc-level-3"><a href="#cmd-displaystatus">displaystatus</a></li><li class="ra-toc-level-3"><a href="#cmd-send">send</a></li><li class="ra-toc-level-3"><a href="#cmd-mapinfo">mapinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-gat">gat</a></li><li class="ra-toc-level-3"><a href="#cmd-showrate">showrate</a></li><li class="ra-toc-level-2"><a href="#2-数据库命令">2. 数据库命令</a></li><li class="ra-toc-level-3"><a href="#cmd-mobinfo">mobinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-mobinfo-2">mobinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-iteminfo">iteminfo</a></li><li class="ra-toc-level-3"><a href="#cmd-iteminfo-2">iteminfo</a></li><li class="ra-toc-level-3"><a href="#cmd-whodrops">whodrops</a></li><li class="ra-toc-level-3"><a href="#cmd-autoloot">autoloot</a></li><li class="ra-toc-level-3"><a href="#cmd-alootid">alootid / alootid</a></li><li class="ra-toc-level-3"><a href="#cmd-autoloottype">autoloottype / autoloottype</a></li><li class="ra-toc-level-3"><a href="#cmd-mobsearch">mobsearch</a></li><li class="ra-toc-level-3"><a href="#cmd-idsearch">idsearch</a></li><li class="ra-toc-level-3"><a href="#cmd-showmobs">showmobs</a></li><li class="ra-toc-level-3"><a href="#cmd-whereis">whereis</a></li><li class="ra-toc-level-3"><a href="#cmd-skillid">skillid</a></li><li class="ra-toc-level-3"><a href="#cmd-skilltree">skilltree</a></li><li class="ra-toc-level-3"><a href="#cmd-questskill">questskill / lostskill</a></li><li class="ra-toc-level-3"><a href="#cmd-useskill">useskill</a></li><li class="ra-toc-level-3"><a href="#cmd-useskill-2">useskill</a></li><li class="ra-toc-level-2"><a href="#3-玩家信息命令">3. 玩家信息命令</a></li><li class="ra-toc-level-3"><a href="#cmd-commands">commands</a></li><li class="ra-toc-level-3"><a href="#cmd-charcommands">charcommands</a></li><li class="ra-toc-level-3"><a href="#cmd-help">help</a></li><li class="ra-toc-level-3"><a href="#cmd-exp">exp</a></li><li class="ra-toc-level-3"><a href="#cmd-stats">stats</a></li><li class="ra-toc-level-3"><a href="#cmd-storagelist">storagelist</a></li><li class="ra-toc-level-3"><a href="#cmd-cartlist">cartlist</a></li><li class="ra-toc-level-3"><a href="#cmd-itemlist">itemlist</a></li><li class="ra-toc-level-3"><a href="#cmd-who">who / who2 / who3</a></li><li class="ra-toc-level-3"><a href="#cmd-who-2">who / who2 / who3 / whomap / whomap2 / whomap3</a></li><li class="ra-toc-level-3"><a href="#cmd-whomap">whomap / whomap2 / whomap3 / whogm</a></li><li class="ra-toc-level-3"><a href="#cmd-users">users</a></li><li class="ra-toc-level-3"><a href="#cmd-where">where</a></li><li class="ra-toc-level-3"><a href="#cmd-jailtime">jailtime</a></li><li class="ra-toc-level-3"><a href="#cmd-accinfo">accinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-accinfo-2">accinfo</a></li><li class="ra-toc-level-2"><a href="#4-动作命令">4. 动作命令</a></li><li class="ra-toc-level-3"><a href="#cmd-me">me</a></li><li class="ra-toc-level-3"><a href="#cmd-storage">storage</a></li><li class="ra-toc-level-3"><a href="#cmd-mail">mail</a></li><li class="ra-toc-level-3"><a href="#cmd-auction">auction</a></li><li class="ra-toc-level-3"><a href="#cmd-identify">identify / identifyall</a></li><li class="ra-toc-level-3"><a href="#cmd-identifyall">identifyall / trade</a></li><li class="ra-toc-level-3"><a href="#cmd-autotrade">autotrade</a></li><li class="ra-toc-level-3"><a href="#cmd-monster">monster</a></li><li class="ra-toc-level-3"><a href="#cmd-monstersmall">monstersmall / monsterbig</a></li><li class="ra-toc-level-3"><a href="#cmd-summon">summon</a></li><li class="ra-toc-level-3"><a href="#cmd-clone">clone / slaveclone / evilclone</a></li><li class="ra-toc-level-3"><a href="#cmd-clone-2">clone / slaveclone / evilclone / item</a></li><li class="ra-toc-level-3"><a href="#cmd-item2">item2</a></li><li class="ra-toc-level-3"><a href="#cmd-itembound">itembound / itembound2</a></li><li class="ra-toc-level-3"><a href="#cmd-delitem">delitem</a></li><li class="ra-toc-level-3"><a href="#cmd-produce">produce</a></li><li class="ra-toc-level-3"><a href="#cmd-produce-2">produce</a></li><li class="ra-toc-level-3"><a href="#cmd-refine">refine</a></li><li class="ra-toc-level-3"><a href="#cmd-grade">grade</a></li><li class="ra-toc-level-3"><a href="#cmd-repairall">repairall</a></li><li class="ra-toc-level-3"><a href="#cmd-dropall">dropall</a></li><li class="ra-toc-level-3"><a href="#cmd-dropall-2">dropall / stockall</a></li><li class="ra-toc-level-3"><a href="#cmd-stockall">stockall / storeall</a></li><li class="ra-toc-level-3"><a href="#cmd-itemreset">itemreset</a></li><li class="ra-toc-level-3"><a href="#cmd-clearstorage">clearstorage / cleargstorage</a></li><li class="ra-toc-level-3"><a href="#cmd-clearcart">clearcart</a></li><li class="ra-toc-level-3"><a href="#cmd-cleanarea">cleanarea / cleanmap</a></li><li class="ra-toc-level-3"><a href="#cmd-save">save</a></li><li class="ra-toc-level-3"><a href="#cmd-memo">memo</a></li><li class="ra-toc-level-3"><a href="#cmd-load">load</a></li><li class="ra-toc-level-3"><a href="#cmd-jump">jump</a></li><li class="ra-toc-level-3"><a href="#cmd-go">go</a></li><li class="ra-toc-level-3"><a href="#cmd-warp">warp</a></li><li class="ra-toc-level-3"><a href="#cmd-jumpto">jumpto</a></li><li class="ra-toc-level-3"><a href="#cmd-follow">follow</a></li><li class="ra-toc-level-3"><a href="#cmd-recall">recall</a></li><li class="ra-toc-level-3"><a href="#cmd-recallall">recallall</a></li><li class="ra-toc-level-3"><a href="#cmd-tonpc">tonpc</a></li><li class="ra-toc-level-3"><a href="#cmd-killer">killer</a></li><li class="ra-toc-level-3"><a href="#cmd-killable">killable</a></li><li class="ra-toc-level-3"><a href="#cmd-blvl">blvl / jlvl</a></li><li class="ra-toc-level-3"><a href="#cmd-str">str / agi / vit / int / dex / luk</a></li><li class="ra-toc-level-3"><a href="#cmd-allstats">allstats</a></li><li class="ra-toc-level-3"><a href="#cmd-allskill">allskill</a></li><li class="ra-toc-level-3"><a href="#cmd-stpoint">stpoint / skpoint</a></li><li class="ra-toc-level-3"><a href="#cmd-resetstat">resetstat</a></li><li class="ra-toc-level-3"><a href="#cmd-resetskill">resetskill</a></li><li class="ra-toc-level-3"><a href="#cmd-reset">reset</a></li><li class="ra-toc-level-3"><a href="#cmd-feelreset">feelreset</a></li><li class="ra-toc-level-3"><a href="#cmd-hatereset">hatereset</a></li><li class="ra-toc-level-3"><a href="#cmd-jobchange">jobchange / jobchange</a></li><li class="ra-toc-level-3"><a href="#cmd-speed">speed</a></li><li class="ra-toc-level-3"><a href="#cmd-spiritball">spiritball</a></li><li class="ra-toc-level-3"><a href="#cmd-soulball">soulball</a></li><li class="ra-toc-level-3"><a href="#cmd-mount">mount / mount / mount2</a></li><li class="ra-toc-level-3"><a href="#cmd-zeny">zeny</a></li><li class="ra-toc-level-3"><a href="#cmd-cash">cash</a></li><li class="ra-toc-level-3"><a href="#cmd-points">points</a></li><li class="ra-toc-level-3"><a href="#cmd-model">model / hairstyle / haircolor / dye / bodystyle</a></li><li class="ra-toc-level-3"><a href="#cmd-changelook">changelook</a></li><li class="ra-toc-level-3"><a href="#cmd-costume">costume</a></li><li class="ra-toc-level-3"><a href="#cmd-changedress">changedress</a></li><li class="ra-toc-level-3"><a href="#cmd-fakename">fakename</a></li><li class="ra-toc-level-3"><a href="#cmd-size">size / sizeall</a></li><li class="ra-toc-level-3"><a href="#cmd-duel">duel / duel / invite / accept / reject / leave</a></li><li class="ra-toc-level-3"><a href="#cmd-heal">heal</a></li><li class="ra-toc-level-3"><a href="#cmd-alive">alive / raisemap / raise</a></li><li class="ra-toc-level-3"><a href="#cmd-alive-2">alive / raisemap / raise / disguise / undisguise / disguiseall / undisguiseall</a></li><li class="ra-toc-level-3"><a href="#cmd-monsterignore">monsterignore</a></li><li class="ra-toc-level-3"><a href="#cmd-hide">hide</a></li><li class="ra-toc-level-3"><a href="#cmd-npctalk">npctalk</a></li><li class="ra-toc-level-3"><a href="#cmd-vip">vip</a></li><li class="ra-toc-level-3"><a href="#cmd-vip-2">vip</a></li><li class="ra-toc-level-3"><a href="#cmd-fullstrip">fullstrip</a></li><li class="ra-toc-level-3"><a href="#cmd-cart">cart</a></li><li class="ra-toc-level-3"><a href="#cmd-cloneequip">cloneequip / cloneequip</a></li><li class="ra-toc-level-3"><a href="#cmd-clonestat">clonestat / clonestat</a></li><li class="ra-toc-level-3"><a href="#cmd-limitedsale">limitedsale</a></li><li class="ra-toc-level-3"><a href="#cmd-camerainfo">camerainfo</a></li><li class="ra-toc-level-3"><a href="#cmd-enchantgradeui">enchantgradeui</a></li><li class="ra-toc-level-3"><a href="#cmd-setcard">setcard</a></li><li class="ra-toc-level-3"><a href="#cmd-resetcooltime">resetcooltime</a></li><li class="ra-toc-level-2"><a href="#5-行政命令">5. 行政命令</a></li><li class="ra-toc-level-3"><a href="#cmd-langtype">langtype</a></li><li class="ra-toc-level-3"><a href="#cmd-email">email</a></li><li class="ra-toc-level-3"><a href="#cmd-email-2">email</a></li><li class="ra-toc-level-3"><a href="#cmd-changesex">changesex</a></li><li class="ra-toc-level-3"><a href="#cmd-changecharsex">changecharsex</a></li><li class="ra-toc-level-3"><a href="#cmd-marry">marry / divorce</a></li><li class="ra-toc-level-3"><a href="#cmd-adopt">adopt</a></li><li class="ra-toc-level-3"><a href="#cmd-refineui">refineui</a></li><li class="ra-toc-level-3"><a href="#cmd-stylist">stylist</a></li><li class="ra-toc-level-3"><a href="#cmd-request">request</a></li><li class="ra-toc-level-3"><a href="#cmd-gmotd">gmotd</a></li><li class="ra-toc-level-3"><a href="#cmd-broadcast">broadcast</a></li><li class="ra-toc-level-3"><a href="#cmd-localbroadcast">localbroadcast</a></li><li class="ra-toc-level-3"><a href="#cmd-broadcast-2">broadcast / localbroadcast / kami / kamib / kamic / lkami</a></li><li class="ra-toc-level-3"><a href="#cmd-kami">kami / kamib / kamic / lkami</a></li><li class="ra-toc-level-3"><a href="#cmd-kamic">kamic / killmonster / killmonster2</a></li><li class="ra-toc-level-3"><a href="#cmd-kill">kill / nuke / doommap / doom</a></li><li class="ra-toc-level-3"><a href="#cmd-kill-2">kill / nuke / doommap / doom / mute / mutearea / unmute</a></li><li class="ra-toc-level-3"><a href="#cmd-mutearea">mutearea / jail / jailfor / unjail</a></li><li class="ra-toc-level-3"><a href="#cmd-kick">kick</a></li><li class="ra-toc-level-3"><a href="#cmd-kickall">kickall</a></li><li class="ra-toc-level-3"><a href="#cmd-ban">ban / unban</a></li><li class="ra-toc-level-3"><a href="#cmd-ban-2">ban</a></li><li class="ra-toc-level-3"><a href="#cmd-block">block / unblock</a></li><li class="ra-toc-level-3"><a href="#cmd-charban">charban / charunban</a></li><li class="ra-toc-level-3"><a href="#cmd-charban-2">charban</a></li><li class="ra-toc-level-3"><a href="#cmd-mapexit">mapexit</a></li><li class="ra-toc-level-3"><a href="#cmd-reload">reload / reloadatcommand / reloadbattleconf / reloadinstancedb / reloaditemdb / reloadmobdb / reloadmotd / reloadmsgconf / reloadpcdb / reloadquestdb / reloadscript / reloadskilldb / reloadstatusdb / reloadachievementdb / reloadattendancedb / reloadbarterdb</a></li><li class="ra-toc-level-3"><a href="#cmd-set">set</a></li><li class="ra-toc-level-3"><a href="#cmd-setbattleflag">setbattleflag</a></li><li class="ra-toc-level-3"><a href="#cmd-adjgroup">adjgroup</a></li><li class="ra-toc-level-3"><a href="#cmd-addperm">addperm / rmvperm</a></li><li class="ra-toc-level-3"><a href="#cmd-npcmove">npcmove</a></li><li class="ra-toc-level-3"><a href="#cmd-hidenpc">hidenpc / shownpc</a></li><li class="ra-toc-level-3"><a href="#cmd-loadnpc">loadnpc</a></li><li class="ra-toc-level-3"><a href="#cmd-loadnpc-2">loadnpc / unloadnpc</a></li><li class="ra-toc-level-3"><a href="#cmd-unloadnpc">unloadnpc / unloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-unloadnpcfile">unloadnpcfile / reloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-reloadnpcfile">reloadnpcfile</a></li><li class="ra-toc-level-2"><a href="#6-队伍命令">6. 队伍命令</a></li><li class="ra-toc-level-3"><a href="#cmd-party">party</a></li><li class="ra-toc-level-3"><a href="#cmd-partyoption">partyoption</a></li><li class="ra-toc-level-3"><a href="#cmd-changeleader">changeleader</a></li><li class="ra-toc-level-3"><a href="#cmd-partyrecall">partyrecall</a></li><li class="ra-toc-level-3"><a href="#cmd-partyspy">partyspy</a></li><li class="ra-toc-level-3"><a href="#cmd-partysharelvl">partysharelvl</a></li><li class="ra-toc-level-2"><a href="#7-公会命令">7. 公会命令</a></li><li class="ra-toc-level-3"><a href="#cmd-guild">guild</a></li><li class="ra-toc-level-3"><a href="#cmd-breakguild">breakguild</a></li><li class="ra-toc-level-3"><a href="#cmd-changegm">changegm</a></li><li class="ra-toc-level-3"><a href="#cmd-guildstorage">guildstorage</a></li><li class="ra-toc-level-3"><a href="#cmd-glvl">glvl</a></li><li class="ra-toc-level-3"><a href="#cmd-disguiseguild">disguiseguild / undisguiseguild</a></li><li class="ra-toc-level-3"><a href="#cmd-sizeguild">sizeguild</a></li><li class="ra-toc-level-3"><a href="#cmd-guildrecall">guildrecall</a></li><li class="ra-toc-level-3"><a href="#cmd-guildspy">guildspy</a></li><li class="ra-toc-level-2"><a href="#8-宠物命令">8. 宠物命令</a></li><li class="ra-toc-level-3"><a href="#cmd-makeegg">makeegg</a></li><li class="ra-toc-level-3"><a href="#cmd-hatch">hatch</a></li><li class="ra-toc-level-3"><a href="#cmd-pettalk">pettalk</a></li><li class="ra-toc-level-3"><a href="#cmd-petrename">petrename</a></li><li class="ra-toc-level-3"><a href="#cmd-petfriendly">petfriendly</a></li><li class="ra-toc-level-3"><a href="#cmd-pethungry">pethungry</a></li><li class="ra-toc-level-2"><a href="#9-生命体命令">9. 生命体命令</a></li><li class="ra-toc-level-3"><a href="#cmd-makehomun">makehomun</a></li><li class="ra-toc-level-3"><a href="#cmd-homevolution">homevolution / hommutate</a></li><li class="ra-toc-level-3"><a href="#cmd-hominfo">hominfo / homstats</a></li><li class="ra-toc-level-3"><a href="#cmd-homshuffle">homshuffle</a></li><li class="ra-toc-level-3"><a href="#cmd-homtalk">homtalk</a></li><li class="ra-toc-level-3"><a href="#cmd-homlevel">homlevel</a></li><li class="ra-toc-level-3"><a href="#cmd-homfriendly">homfriendly</a></li><li class="ra-toc-level-3"><a href="#cmd-homhungry">homhungry</a></li><li class="ra-toc-level-2"><a href="#10-通道命令">10. 通道命令</a></li><li class="ra-toc-level-3"><a href="#cmd-join">join / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-2">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-3">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-4">channel / channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-fontcolor">fontcolor</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-5">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-6">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-7">channel / channel / channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-8">channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-setquest">setquest / erasequest / completequest / checkquest</a></li><li class="ra-toc-level-2"><a href="#11-宗族命令">11. 宗族命令</a></li><li class="ra-toc-level-3"><a href="#cmd-clanspy">clanspy</a></li></ul>
 </div></details></aside>
 </main><footer id="footer"></footer>
 </body></html>

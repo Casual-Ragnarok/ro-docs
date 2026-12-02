@@ -10,11 +10,11 @@ import re
 import shutil
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from markdown_it import MarkdownIt
+from rathena_markdown import make_parser, parse_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'docs/01-developer/01-docs/rathena'
-parser = MarkdownIt('commonmark', {'html': True}).enable('table')
+parser = make_parser()
 esc = html.escape
 
 
@@ -77,7 +77,7 @@ def main():
         raw = (source / doc['source']).read_bytes()
         text = raw.decode('utf-8-sig')
         assert '\ufffd' not in text, doc['source']
-        tokens = parser.parse(text)
+        tokens, section_boxes = parse_reference(parser, text)
         lines = text.splitlines()
         ids = set(re.findall(r'\bid="([^"]+)"', text))
         headings, section = [], None
@@ -148,7 +148,7 @@ def main():
 <link rel="icon" href="{theme}/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
 <link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
-<link rel="stylesheet" href="{theme}/rathena.css?v=20261202">
+<link rel="stylesheet" href="{theme}/rathena.css?v=20261202-format1">
 <script defer src="{theme}/rathena.js?v=20261202"></script>
 <script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
@@ -177,9 +177,9 @@ def main():
 </body></html>
 '''
         page_file.write_text(output, encoding='utf-8', newline='\n')
-        manifest.append({**doc, 'sourceSha256': hashlib.sha256(raw).hexdigest(), 'htmlSha256': hashlib.sha256(output.encode()).hexdigest(), 'headings': len(headings)})
+        manifest.append({**doc, 'sourceSha256': hashlib.sha256(raw).hexdigest(), 'htmlSha256': hashlib.sha256(output.encode()).hexdigest(), 'headings': len(headings), 'restoredSectionHeadings': section_boxes})
     (DEST / 'search-index.json').write_text(json.dumps(search_sections, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    (DEST / 'build-manifest.json').write_text(json.dumps({'pages': manifest, 'assets': assets}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (DEST / 'build-manifest.json').write_text(json.dumps({'pages': manifest, 'assets': assets}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     catalog_file = ROOT / 'docs/index.html'
     catalog = catalog_file.read_text(encoding='utf-8')
     rows = []
