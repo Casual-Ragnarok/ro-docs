@@ -146,13 +146,11 @@ def main():
 <meta name="description" content="{esc(doc['title'])}，随缘仙境 rAthena 中文开发文档。">
 <title>{esc(doc['title'])} · 随缘仙境</title>
 <link rel="icon" href="{theme}/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{theme}/site.css">
-<link rel="stylesheet" href="{theme}/sakura.css">
-<link rel="stylesheet" href="{theme}/fonts.css">
-<link rel="stylesheet" href="{theme}/community.css">
+<link rel="stylesheet" href="https://repos.casualro.top/shared/catalog.css">
+<link rel="stylesheet" href="https://repos.casualro.top/shared/site.css">
 <link rel="stylesheet" href="{theme}/rathena.css?v=20261202">
 <script defer src="{theme}/rathena.js?v=20261202"></script>
-<script defer src="{theme}/community.js?v=5"></script>
+<script defer data-site="docs" src="https://repos.casualro.top/shared/site.js"></script>
 </head>
 <body class="ra-page" data-search-index="{library}">
 <header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
