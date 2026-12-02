@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="数据包结构记法，随缘仙境 rAthena 中文开发文档。">
+<title>数据包结构记法 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html" aria-current="page">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">工具、源码与协议</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="数据包结构记法">数据包结构记法</h1>
+<p>原文：<a href="packet_struct_notation.md">packet_struct_notation.md</a><br />
+原作者：rAthena Dev Team</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#section">数据包描述示例</a></li>
+<li><a href="#section-2">字段数据类型及长度</a></li>
+<li><a href="#section-3">可变长度字段</a></li>
+<li><a href="#section-4">字段重复与可选部分</a></li>
+<li><a href="#section-5">来源与目标组件标记</a></li>
+<li><a href="#section-6">示例</a></li>
+</ul>
+<p>本文档指定了数据包是如何以及应该如何记录的，以
+在整个代码库中保持数据包结构注释一致。它
+也可以为那些不熟悉一般知识的人提供指导
+数据包布局。</p>
+<p>所有提到的数据类型均假定为小端字节序 （至少
+有效字节在前，最低有效位在后）且大小相同
+与架构无关。</p>
+<p><a id="section"></a></p>
+<h3>数据包描述示例</h3>
+<pre><code class="language-text">通知客户端进入聊天室。
+00db &lt;packet len&gt;.W &lt;chat id&gt;.L { &lt;role&gt;.L &lt;name&gt;.24B }* (ZC_ENTER_ROOM)
+role:  
+  0 = 所有者（显示管理菜单）
+  1 = 普通成员
+</code></pre>
+<p>第一行包含数据包功能的简要描述，
+或者它有什么用处，后面是括号中的 <code>AEGIS</code> 名称；
+<code>AEGIS</code> 名称的前两个字母指定来源（第一个字母）
+和数据包的目的地（第二个字母）。如果数据包的名字
+未知或不适用（<code>rAthena</code> 服务器-服务器数据包），
+至少指定这两个字母来指示方向
+数据包。不要为此使用 <code>S(end)/R(ecv)</code>，因为它不准确并且
+位置相关（如果描述被复制到不同的服务器
+或其他 <code>RO</code> 相关项目，它可能会改变它的含义）。</p>
+<p>如果数据包有多个版本，则 <code>AEGIS</code> 名称为
+改为附加到数据包结构的末尾。如果名字
+版本之间没有变化，附加了 <code>PACKETVER</code> 表达式，
+例如 <code>(PACKETVER &gt;= 20111111)</code>。</p>
+<p>第二行描述数据包的字段结构，以
+<code>%04x</code> 格式化数据包类型，后跟各个字段和
+他们的类型。每个字段都以其名称开头，并用角度括起来
+方括号 ( <code>&lt;field name&gt;</code> ) 后跟一个点和数据大小类型。
+字段名称应小写且不含下划线。如果是其他
+数据包已经有一个共同的字段，使用该名称，而不是
+发明你自己的（例如“数据包 len”和“账号 id”）。重复和
+可选字段用大括号和方括号指定
+分别在每一侧填充一个空格。</p>
+<p>其他行是可选的，并且包含有关
+数据包的机制或对数据包字段的进一步解释
+价值观。</p>
+<p><a id="section-2"></a></p>
+<h3>字段数据类型及长度</h3>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>字段说明</th>
+<th>字段长度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>字节</td>
+<td>1 字节</td>
+</tr>
+<tr>
+<td>W</td>
+<td>词</td>
+<td>2 字节</td>
+</tr>
+<tr>
+<td>L</td>
+<td>长，双字</td>
+<td>4 字节</td>
+</tr>
+<tr>
+<td>F</td>
+<td>浮动</td>
+<td>4 字节</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>四边形</td>
+<td>8 字节</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-3"></a></p>
+<h3>可变长度字段</h3>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>字段说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nB</td>
+<td>n 字节</td>
+</tr>
+<tr>
+<td>?B</td>
+<td><code>variable/unknown</code> 字节数</td>
+</tr>
+<tr>
+<td>nS</td>
+<td>n 字节，以零结尾</td>
+</tr>
+<tr>
+<td>?S</td>
+<td><code>variable/unknown</code> 字节数，以零结尾</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-4"></a></p>
+<h3>字段重复与可选部分</h3>
+<table>
+<thead>
+<tr>
+<th>字段名称</th>
+<th>字段说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{}</td>
+<td>重复块</td>
+</tr>
+<tr>
+<td>{}*</td>
+<td><code>variable/unknown</code> 连续块的数量</td>
+</tr>
+<tr>
+<td>{}*n</td>
+<td>n次重复块</td>
+</tr>
+<tr>
+<td>[]</td>
+<td>可选字段</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-5"></a></p>
+<h3>来源与目标组件标记</h3>
+<table>
+<thead>
+<tr>
+<th>Origin</th>
+<th>对应组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>账号（登录）</td>
+</tr>
+<tr>
+<td>C</td>
+<td>客户</td>
+</tr>
+<tr>
+<td>H</td>
+<td>角色</td>
+</tr>
+<tr>
+<td>I</td>
+<td>国际米兰</td>
+</tr>
+<tr>
+<td>S</td>
+<td>服务器（任何类型的服务器）</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>区域（地图）</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-6"></a></p>
+<h3>示例</h3>
+<ul>
+<li>数据包带有嵌套重复块：</li>
+</ul>
+<pre><code class="language-text">/// 提供可生成的道具的文本列表。
+// / 018d `&lt;packet len&gt;`.W { `&lt;name id&gt;`.W { `&lt;material id&gt;`.W }*3 }* (`ZC_MAKABLEITEMLIST`)
+/// 物料编号：
+///     客户未使用
+</code></pre>
+<ul>
+<li>数据包具有多个版本已鉴定具有不同的 <code>AEGIS</code> 名称：</li>
+</ul>
+<pre><code class="language-text">/// 请求服务器的计时值。
+// /007e `&lt;client tick&gt;`.L (`CZ_REQUEST_TIME`)
+// / 0360 `&lt;client tick&gt;`.L (`CZ_REQUEST_TIME2`)
+</code></pre>
+<ul>
+<li>数据包具有多个版本已鉴定具有相同的 <code>AEGIS</code> 名称：</li>
+</ul>
+<pre><code class="language-text">/// 商城购买确认。
+// / 0289 `&lt;cash point&gt;`.L `&lt;error&gt;`.W (`ZC_PC_CASH_POINT_UPDATE`)
+// / 0289 `&lt;cash point&gt;`.L `&lt;kafra point&gt;`.L `&lt;error&gt;`.W (`PACKETVER` &gt;= 20070711) (`ZC_PC_CASH_POINT_UPDATE`)
+</code></pre>
+<ul>
+<li>数据包具有不同 <code>AEGIS</code> 名称和具有相同名称的不同版本的组合：</li>
+</ul>
+<pre><code class="language-text">/// 发送热键栏。
+/// 02b9 { `&lt;is skill&gt;`.B `&lt;id&gt;`.L `&lt;count&gt;`.W }*27 (`ZC_SHORTCUT_KEY_LIST`)
+/// 07d9 { `&lt;is skill&gt;`.B `&lt;id&gt;`.L `&lt;count&gt;`.W }*36 (`ZC_SHORTCUT_KEY_LIST_V2`, `PACKETVER` &gt;= 20090603)
+/// 07d9 { `&lt;is skill&gt;`.B `&lt;id&gt;`.L `&lt;count&gt;`.W }*38 (`ZC_SHORTCUT_KEY_LIST_V2`, `PACKETVER` &gt;= 20090617)
+</code></pre>
+<ul>
+<li>数据包用于客户端命令：</li>
+</ul>
+<pre><code class="language-text">/// /道具 /魔物。
+/// 请求制作道具或生成魔物。
+// /013f `&lt;item/mob name&gt;`.24B (`CZ_ITEM_CREATE`)
+</code></pre>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="source_doc.html"><small>上一篇</small>源码结构与通信说明</a><a href="packet_interserv.html"><small>下一篇</small>服务器间通信协议参考</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">7 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#section">数据包描述示例</a></li><li class="ra-toc-level-3"><a href="#section-2">字段数据类型及长度</a></li><li class="ra-toc-level-3"><a href="#section-3">可变长度字段</a></li><li class="ra-toc-level-3"><a href="#section-4">字段重复与可选部分</a></li><li class="ra-toc-level-3"><a href="#section-5">来源与目标组件标记</a></li><li class="ra-toc-level-3"><a href="#section-6">示例</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

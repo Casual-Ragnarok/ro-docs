@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="地图缓存工具与格式，随缘仙境 rAthena 中文开发文档。">
+<title>地图缓存工具与格式 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html" aria-current="page">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">工具、源码与协议</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="地图缓存工具与格式">地图缓存工具与格式</h1>
+<p>原文：<a href="map_cache.txt">map_cache.txt</a><br />
+原作者：DracoRPG<br />
+原文更新日期：20070724</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#section">前言</a></li>
+<li><a href="#section-2">地图缓存生成器手册：</a></li>
+<li><a href="#section-3">地图缓存格式参考：</a></li>
+</ul>
+<p>rAthena 地图缓存生成工具的使用说明，以及缓存文件的格式参考。</p>
+<p><a id="section"></a></p>
+<h2>前言</h2>
+<p>从约 SVN 修订 10000 起，地图服务器不再直接读取 GRF，而是从地图缓存文件读取所需的地图数据。默认缓存包含当时 rAthena 支持的全部官方 kRO Sakray 地图。需要加入自定义地图，或希望为多地图服务器、轻量测试服缩减缓存时，可用地图缓存生成工具重新生成。</p>
+<p><a id="section-2"></a></p>
+<h2>地图缓存生成器手册：</h2>
+<p>工具源码位于 <code>src/tool/</code>。使用 Makefile 时运行 <code>make tools</code>；使用 Visual Studio 时编译 <code>mapcache</code> 项目。生成的 <code>mapcache</code> 可执行文件位于 rAthena 根目录。</p>
+<p>工具需要三条路径：GRF／data 目录清单、要加入缓存的地图清单、输出缓存路径。默认分别为 <code>tools/mapcache/grf_files.txt</code>、<code>db/map_index.txt</code>、<code>db/(pre-)re/map_cache.dat</code>。</p>
+<p>从 r16867 起，缓存可分别放在 <code>db/pre-re/</code> 和 <code>db/re/</code>，因为 PRE-RE 与 RE 模式的部分地图不同。生成时应指向相应模式的目录。</p>
+<p>GRF／data 目录清单采用默认文件的格式：可以有多个 <code>grf:</code> 条目，但最多只能有一个 <code>data_dir:</code> 条目；目录末尾需包含反斜杠。支持 <code>//</code> 注释。</p>
+<p>地图清单每行一个地图名，名称后的内容会被忽略；同样支持 <code>//</code> 注释。若一行以 <code>map:</code> 开头，则读取第二个词作为地图名，因此也可以把 <code>maps_athena.conf</code> 作为输入，为各地图服务器生成最小缓存。默认采用地图索引文件，以包含所有受支持地图。</p>
+<p>输出文件可以已经存在：工具只追加尚未缓存的地图。因此无需重新提供官方地图，也能向原缓存加入自定义地图。需要完全重建时，可指定尚不存在的输出文件，或使用强制重建模式。</p>
+<p>命令行参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-grf path/to/grf/list</code></td>
+<td>指定 GRF／data 目录清单</td>
+</tr>
+<tr>
+<td><code>-list path/to/map/list</code></td>
+<td>指定地图清单</td>
+</tr>
+<tr>
+<td><code>-cache path/to/map/cache</code></td>
+<td>指定输出缓存文件</td>
+</tr>
+<tr>
+<td><code>-rebuild</code></td>
+<td>强制重建；即使文件已存在也会覆盖</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-3"></a></p>
+<h2>地图缓存格式参考：</h2>
+<p>为兼容不同架构，文件始终按小端字节序写入，即使生成工具运行在大端架构上也会执行必要转换。</p>
+<p>文件首先包含 <code>6</code> 字节的主文件头：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsigned int</code></td>
+<td>文件大小</td>
+</tr>
+<tr>
+<td><code>unsigned short</code></td>
+<td>地图数量</td>
+</tr>
+</tbody>
+</table>
+<p>随后连续存放各地图记录：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12-characters-long string</code></td>
+<td>地图名（原文格式为固定 12 字节字符串）</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>X 方向尺寸</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>Y 方向尺寸</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>压缩后的格子数据长度</td>
+</tr>
+<tr>
+<td><code>variable</code></td>
+<td>压缩后的格子数据</td>
+</tr>
+</tbody>
+</table>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="yaml/index.html"><small>上一篇</small>YAML 字段说明与 SQL 转换模板</a><a href="map_server_generator.html"><small>下一篇</small>地图服务器数据生成工具</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">4 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#section">前言</a></li><li class="ra-toc-level-2"><a href="#section-2">地图缓存生成器手册：</a></li><li class="ra-toc-level-2"><a href="#section-3">地图缓存格式参考：</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

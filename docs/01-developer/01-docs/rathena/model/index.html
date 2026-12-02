@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="数据库关系模型与源码类图，随缘仙境 rAthena 中文开发文档。">
+<title>数据库关系模型与源码类图 · 随缘仙境</title>
+<link rel="icon" href="../../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../casualro/site.css">
+<link rel="stylesheet" href="../../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../../casualro/community.css">
+<link rel="stylesheet" href="../../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="../search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="../index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="../sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="../script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="../atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="../mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="../permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="../item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="../status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="../effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="../ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="../quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="../whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="../woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="../achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="../captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="../item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="../item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="../mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="../mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="../mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="../mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="../mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="../quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="../skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="../status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="index.html" aria-current="page">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="../yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="../map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="../map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="../md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="../source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="../packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="../packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="../packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="../index.html">模型与转换模板</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="数据库关系模型与源码类图">数据库关系模型与源码类图</h1>
+<p><a href="../index.html">返回文档索引</a></p>
+<p>这里保存 rAthena 的历史建模工程和关系图。数据库部分包含表、字段、数据类型、键与表间关系，可作为物理数据模型（PDM）参考；其中 Visual Paradigm 工程还包含源码类图。</p>
+<h2 id="文件说明">文件说明</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>格式与用途</th>
+<th>查看方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Model_Relation.mwb">Model_Relation.mwb</a></td>
+<td>MySQL Workbench 模型，包含 42 张表、421 个字段、41 个模型外键关系，以及一张 <code>EER Diagram</code></td>
+<td>用 MySQL Workbench 打开</td>
+</tr>
+<tr>
+<td><a href="rathena.vpp">rathena.vpp</a></td>
+<td>Visual Paradigm 工程，包含 47 个数据库表模型、46 个数据库关系，以及 <code>Entity Relationship Diagram1</code>、<code>SRC</code> 两张图</td>
+<td>用 Visual Paradigm 打开</td>
+</tr>
+<tr>
+<td><a href="Model_Relation.png">Model_Relation.png</a></td>
+<td>数据库关系图的静态图片，图中有 Visual Paradigm 导出标识</td>
+<td>直接打开图片，放大查看字段和连线</td>
+</tr>
+</tbody>
+</table>
+<p>三个文件不能视为内容完全一致的副本。两个工程的表数量不同；<code>rathena.vpp</code> 还包含 <code>Item</code>、<code>Item_Cash</code>、<code>Mob</code>、<code>Mob_Skill</code> 等表模型和源码类模型。不能仅根据图片文件名，就认定它是 <code>.mwb</code> 的直接导出结果。</p>
+<h2 id="主要能查什么">主要能查什么</h2>
+<ul>
+<li>账号与角色：<code>login</code>、<code>char</code>。</li>
+<li>道具持有：<code>inventory</code>、<code>cart_inventory</code>、<code>storage</code>、<code>guild_storage</code>。</li>
+<li>队伍与公会：<code>party</code>、<code>guild</code>、<code>guild_member</code>、<code>guild_skill</code> 等。</li>
+<li>角色附属数据：技能、快捷键、任务、宠物、生命体、佣兵、元素精灵等。</li>
+<li>邮件、拍卖、摆摊、收购商店及其他持久化数据之间的关系。</li>
+</ul>
+<p>连线用于理解数据关联。模型里的外键关系是否由实际数据库约束执行，需要检查对应 SQL 中的表引擎、索引与约束定义，不能只看图判断。</p>
+<h2 id="与当前数据库的关系">与当前数据库的关系</h2>
+<p>这些模型有明确的历史版本痕迹：<code>.mwb</code> 内记录的创建和修改日期均为 <code>2014-06-22</code>，作者为 <code>lighta</code>；<code>.vpp</code> 的数据库表模型时间记录也来自 2014 年。</p>
+<p>模型中存在 <code>global_reg_value</code>、<code>interreg</code>、<code>ragsrvinfo</code>、<code>sstatus</code> 等旧表。核对本机 rAthena 的 <code>sql-files/main.sql</code> 时，这些表已不在其中，角色与账号变量则使用 <code>char_reg_num</code>、<code>char_reg_str</code>、<code>acc_reg_num</code>、<code>acc_reg_str</code>、<code>global_acc_reg_num</code>、<code>global_acc_reg_str</code> 等表。这说明它们适合用来理解历史设计，不能直接当作当前完整表结构。</p>
+<p>需要确认当前字段或更新数据库时，应以对应 rAthena 版本的 <code>sql-files/</code> 建表文件、升级脚本，以及实际数据库结构为依据。这里的模型不负责创建或升级开发服数据库。</p>
+<h2 id="与其他目录的区别">与其他目录的区别</h2>
+<ul>
+<li>本目录关注 SQL 持久化数据及源码对象的结构关系。</li>
+<li><a href="../yaml/index.html">yaml</a> 保存数据库转换工具的模板，包含游戏数据配置的字段说明与部分 SQL 表结构模板。</li>
+<li><a href="../sample/index.html">sample</a> 保存可加载的 NPC 教学脚本。</li>
+</ul>
+<p>本次只补充说明，三个原始模型与图片文件保持不变。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="../status.html"><small>上一篇</small>状态数据库结构</a><a href="../yaml/index.html"><small>下一篇</small>YAML 字段说明与 SQL 转换模板</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">4 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#文件说明">文件说明</a></li><li class="ra-toc-level-2"><a href="#主要能查什么">主要能查什么</a></li><li class="ra-toc-level-2"><a href="#与当前数据库的关系">与当前数据库的关系</a></li><li class="ra-toc-level-2"><a href="#与其他目录的区别">与其他目录的区别</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

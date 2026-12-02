@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="持久任务变量与位标志，随缘仙境 rAthena 中文开发文档。">
+<title>持久任务变量与位标志 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html" aria-current="page">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="持久任务变量与位标志">持久任务变量与位标志</h1>
+<p>原文：<a href="quest_variables.txt">quest_variables.txt</a><br />
+原作者：Lupus<br />
+原文更新日期：20120826</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#variable-misc_quest"><code>Variable</code>: <code>MISC_QUEST</code></a></li>
+<li><a href="#variable-misc_quest2"><code>Variable</code>: <code>MISC_QUEST2</code></a></li>
+</ul>
+<p>该文件应该有助于理解和管理按位
+任务变量。你最多可以将 31 布尔值存储到
+单个变量。</p>
+<p><a id="variable-misc_quest"></a></p>
+<h2><code>Variable</code>: <code>MISC_QUEST</code></h2>
+<p><a id="section"></a></p>
+<h3>任务：果汁机任务</h3>
+<p>How to make juices.该位保留任务的最终状态。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 1;
+if (MISC_QUEST &amp; 1) {}
+</code></pre>
+<p><a id="section-2"></a></p>
+<h3>任务：-</h3>
+<p>原文未说明此位的用途。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 2;
+if (MISC_QUEST &amp; 2) {}
+</code></pre>
+<p><a id="section-3"></a></p>
+<h3>任务：摩根斯坦任务</h3>
+<p>如何制作混合物和反剂。该位保留任务的最终状态。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 4;
+if (MISC_QUEST &amp; 4) {}
+</code></pre>
+<p><a id="section-4"></a></p>
+<h3>任务：普隆德拉涵洞任务</h3>
+<p>确定玩家是否可以进入普隆德拉涵洞。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 8;
+if (MISC_QUEST &amp; 8) {}
+</code></pre>
+<p><a id="section-5"></a></p>
+<h3>任务：埃德加的提议</h3>
+<p>从伊兹鲁德飞往艾伯塔省的廉价机票。该位保留任务的最终状态。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 16;
+if (MISC_QUEST &amp; 16) {}
+</code></pre>
+<p><a id="section-6"></a></p>
+<h3>任务：钢琴探索</h3>
+<p>从尼福尔海姆到翁巴拉的必经之路。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 32;
+if (MISC_QUEST &amp; 32) {}
+</code></pre>
+<p><a id="section-7"></a></p>
+<h3>任务：-</h3>
+<p>原文未说明此位的用途。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 64;
+if (MISC_QUEST &amp; 64) {}
+</code></pre>
+<p><a id="section-8"></a></p>
+<h3>任务：-</h3>
+<p>原文未说明此位的用途。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 128;
+if (MISC_QUEST &amp; 128) {}
+</code></pre>
+<p><a id="section-9"></a></p>
+<h3>任务：-</h3>
+<p>原文未说明此位的用途。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 256;
+if (MISC_QUEST &amp; 256) {}
+</code></pre>
+<p><a id="section-10"></a></p>
+<h3>任务：立方体房间</h3>
+<p>Lighthalzen Cube Room 任务（进入生物实验室）</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 512;
+if (MISC_QUEST &amp; 512) {}
+</code></pre>
+<p><a id="section-11"></a></p>
+<h3>任务：重置技能活动</h3>
+<p>Yuno, Hypnotist Teacher</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 1024;
+if (MISC_QUEST &amp; 1024) {}
+</code></pre>
+<p><a id="section-12"></a></p>
+<h3>任务：开槽臂卫任务</h3>
+<p>忍者职业房间，Boshuu</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 2048;
+if (MISC_QUEST &amp; 2048) {}
+</code></pre>
+<p><a id="section-13"></a></p>
+<h3>任务：改进护臂任务</h3>
+<p>忍者职业房间，巴州</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 4096;
+if (MISC_QUEST &amp; 4096) {}
+</code></pre>
+<p><a id="section-14"></a></p>
+<h3>任务：雷切尔庇护所任务</h3>
+<p>确定玩家是否可以访问 Rachel Santuary。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 8192;
+if (MISC_QUEST &amp; 8192) {}
+</code></pre>
+<p><a id="section-15"></a></p>
+<h3>任务：消息传递任务</h3>
+<p>从 Erious 向尼福尔海姆的 Elly 发送消息。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 16384;
+if (MISC_QUEST &amp; 16384) {}
+</code></pre>
+<p><a id="section-16"></a></p>
+<h3>任务：乌巴拉家庭纠纷？</h3>
+<p><code>Reward</code>: 1 Yggdrasil 叶子。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 32768;
+if (MISC_QUEST &amp; 32768) {}
+</code></pre>
+<p><a id="section-17"></a></p>
+<h3>任务：进入海龟岛</h3>
+<p><code>Reward</code>：~1 <code>OCA</code>、<code>OVB</code>、<code>GB</code>。</p>
+<pre><code class="language-text">set MISC_QUEST, MISC_QUEST | 65536;
+if (MISC_QUEST &amp; 65536) {}
+</code></pre>
+<p><a id="variable-misc_quest2"></a></p>
+<h2><code>Variable</code>: <code>MISC_QUEST2</code></h2>
+<p><a id="section-18"></a></p>
+<h3>任务：-</h3>
+<p>原文未说明此位的用途。</p>
+<pre><code class="language-text">set MISC_QUEST2, MISC_QUEST2 | ?;
+if (MISC_QUEST2 &amp; ?) {}
+</code></pre>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="ea_job_system.html"><small>上一篇</small>eAthena 内部职业系统</a><a href="whisper_sys.html"><small>下一篇</small>NPC 密聊系统</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">21 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#variable-misc_quest">Variable: MISC_QUEST</a></li><li class="ra-toc-level-3"><a href="#section">任务：果汁机任务</a></li><li class="ra-toc-level-3"><a href="#section-2">任务：-</a></li><li class="ra-toc-level-3"><a href="#section-3">任务：摩根斯坦任务</a></li><li class="ra-toc-level-3"><a href="#section-4">任务：普隆德拉涵洞任务</a></li><li class="ra-toc-level-3"><a href="#section-5">任务：埃德加的提议</a></li><li class="ra-toc-level-3"><a href="#section-6">任务：钢琴探索</a></li><li class="ra-toc-level-3"><a href="#section-7">任务：-</a></li><li class="ra-toc-level-3"><a href="#section-8">任务：-</a></li><li class="ra-toc-level-3"><a href="#section-9">任务：-</a></li><li class="ra-toc-level-3"><a href="#section-10">任务：立方体房间</a></li><li class="ra-toc-level-3"><a href="#section-11">任务：重置技能活动</a></li><li class="ra-toc-level-3"><a href="#section-12">任务：开槽臂卫任务</a></li><li class="ra-toc-level-3"><a href="#section-13">任务：改进护臂任务</a></li><li class="ra-toc-level-3"><a href="#section-14">任务：雷切尔庇护所任务</a></li><li class="ra-toc-level-3"><a href="#section-15">任务：消息传递任务</a></li><li class="ra-toc-level-3"><a href="#section-16">任务：乌巴拉家庭纠纷？</a></li><li class="ra-toc-level-3"><a href="#section-17">任务：进入海龟岛</a></li><li class="ra-toc-level-2"><a href="#variable-misc_quest2">Variable: MISC_QUEST2</a></li><li class="ra-toc-level-3"><a href="#section-18">任务：-</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

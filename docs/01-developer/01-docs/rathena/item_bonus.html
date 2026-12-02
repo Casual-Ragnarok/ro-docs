@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="道具脚本加成参考，随缘仙境 rAthena 中文开发文档。">
+<title>道具脚本加成参考 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html" aria-current="page">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="道具脚本加成参考">道具脚本加成参考</h1>
+<p>原文：<a href="item_bonus.txt">item_bonus.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20151029</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#section">常量</a></li>
+<li><a href="#section-2">加成</a></li>
+<li><a href="#section-3">基本素质</a></li>
+<li><a href="#section-4">特性素质</a></li>
+<li><a href="#hp-sp-ap"><code>HP/SP/AP</code></a></li>
+<li><a href="#atk-def"><code>Atk/Def</code></a></li>
+<li><a href="#section-5">战斗属性</a></li>
+<li><a href="#hp-sp"><code>HP/SP</code></a></li>
+<li><a href="#atk-def-2"><code>Atk/Def</code></a></li>
+<li><a href="#section-6">治疗与恢复</a></li>
+<li><a href="#section-7">咏唱时间与技能延迟</a></li>
+<li><a href="#section-8">伤害修正</a></li>
+<li><a href="#atk-def-3"><code>Atk/Def</code></a></li>
+<li><a href="#def">忽略 DEF</a></li>
+<li><a href="#res">忽略 RES</a></li>
+<li><a href="#section-9">经验</a></li>
+<li><a href="#hp-sp-2">HP／SP 吸收</a></li>
+<li><a href="#hp-sp-3">HP／SP 削减</a></li>
+<li><a href="#hp-sp-4">HP／SP 恢复</a></li>
+<li><a href="#section-10">伤害反射</a></li>
+<li><a href="#section-11">卸除与损坏装备</a></li>
+<li><a href="#section-12">魔物掉落</a></li>
+<li><a href="#section-13">其他效果</a></li>
+</ul>
+<p>道具加成中使用的脚本指令列表。</p>
+<p><a id="section"></a></p>
+<h2>常量</h2>
+<p>此列表包含 <code>bonus</code> 命令中引用的所有可用常量。</p>
+<ul>
+<li>状态效果 (有效)</li>
+</ul>
+<p><code>Eff_Bleeding</code>、<code>Eff_Blind</code>、<code>Eff_Burning</code>、<code>Eff_Confusion</code>、<code>Eff_Crystalize</code>、<code>Eff_Curse</code>、<code>Eff_DPoison</code>、</p>
+<p><code>Eff_Fear</code>、<code>Eff_Freeze</code>、<code>Eff_Poison</code>、<code>Eff_Silence</code>、<code>Eff_Sleep</code>、<code>Eff_Stone</code>、<code>Eff_Stun</code>、<code>Eff_Freezing</code>、</p>
+<pre><code class="language-text">	Eff_Heat, Eff_Deepsleep, Eff_WhiteImprison, Eff_Hallucination
+</code></pre>
+<ul>
+<li>属性 (e)</li>
+</ul>
+<p><code>Ele_Dark</code>、<code>Ele_Earth</code>、<code>Ele_Fire</code>、<code>Ele_Ghost</code>、<code>Ele_Holy</code>、<code>Ele_Neutral</code>、<code>Ele_Poison</code>、</p>
+<pre><code class="language-text">	Ele_Undead, Ele_Water, Ele_Wind, Ele_All
+</code></pre>
+<ul>
+<li>种族 (r)</li>
+</ul>
+<p><code>RC_Angel</code>、<code>RC_Brute</code>、<code>RC_DemiHuman</code>、<code>RC_Demon</code>、<code>RC_Dragon</code>、<code>RC_Fish</code>、<code>RC_Formless</code>、</p>
+<p><code>RC_Insect</code>、<code>RC_Plant</code>、<code>RC_Player_Human</code>（<code>RC_Player</code> 已弃用）、<code>RC_Player_Doram</code>、<code>RC_Undead</code>、<code>RC_All</code></p>
+<ul>
+<li>魔物种族 （先生）</li>
+</ul>
+<p><code>RC2_Goblin</code>、<code>RC2_Kobold</code>、<code>RC2_Orc</code>、<code>RC2_Golem</code>、<code>RC2_Guardian</code>、<code>RC2_Ninja</code>、<code>RC2_GVG</code>、<code>RC2_Battlefield</code>、</p>
+<p><code>RC2_Treasure</code>、<code>RC2_BioLab</code>、<code>RC2_Manuk</code>、<code>RC2_Splendide</code>、<code>RC2_Scaraba</code>、<code>RC2_OGH_ATK_DEF</code>、<code>RC2_OGH_Hidden</code>、</p>
+<p><code>RC2_Bio5_Swordman_Thief</code>、<code>RC2_Bio5_Acolyte_Merchant</code>、<code>RC2_Bio5_Mage_Archer</code>、<code>RC2_Bio5_MVP</code>、</p>
+<p><code>RC2_Clocktower</code>、<code>RC2_Thanatos</code>、<code>RC2_Faceworm</code>、<code>RC2_Hearthunter</code>、<code>RC2_Rockridge</code>、<code>RC2_Werner_Lab</code>、</p>
+<p><code>RC2_Temple_Demon</code>、<code>RC2_Illusion_Vampire</code>、<code>RC2_Malangdo</code>、<code>RC2_EP172ALPHA</code>、<code>RC2_EP172BETA</code>、<code>RC2_EP172BATH</code>、</p>
+<p><code>RC2_Illusion_Turtle</code>、<code>RC2_Rachel_Sanctuary</code>、<code>RC2_Illusion_Luanda</code>、<code>RC2_Illusion_Frozen</code>、<code>RC2_Illusion_Moonlight</code>、</p>
+<pre><code class="language-text">	RC2_Ep16_def, RC2_Edda_Arunafeltz, RC2_Lasagna, RC2_Glast_Heim_Abyss, RC2_Destroyed_Valkyrie_Realm, RC2_Encroached_Gephenia
+</code></pre>
+<ul>
+<li>(c) 类</li>
+</ul>
+<pre><code class="language-text">	Class_Normal, Class_Boss, Class_Guardian, Class_All
+</code></pre>
+<ul>
+<li>尺寸</li>
+</ul>
+<pre><code class="language-text">	Size_Small, Size_Medium, Size_Large, Size_All
+</code></pre>
+<ul>
+<li>触发条件(bf)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BF_SHORT</code></td>
+<td>近战攻击触发</td>
+</tr>
+<tr>
+<td><code>BF_LONG</code></td>
+<td>触发远程攻击</td>
+</tr>
+</tbody>
+</table>
+<p>（默认值：<code>BF_SHORT</code>+<code>BF_LONG</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BF_WEAPON</code></td>
+<td>武器技能触发</td>
+</tr>
+<tr>
+<td><code>BF_MAGIC</code></td>
+<td>触发魔法技能</td>
+</tr>
+<tr>
+<td><code>BF_MISC</code></td>
+<td>触发杂项技能</td>
+</tr>
+</tbody>
+</table>
+<p>（默认值：<code>BF_WEAPON</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BF_NORMAL</code></td>
+<td>普通攻击触发</td>
+</tr>
+<tr>
+<td><code>BF_SKILL</code></td>
+<td>技能触发</td>
+</tr>
+</tbody>
+</table>
+<p>（默认值：如果类型为 <code>BF_MISC</code> 或 <code>BF_MAGIC</code>，则为 <code>BF_SKILL</code>；如果类型为 <code>BF_WEAPON</code>，则为 <code>BF_NORMAL</code>）</p>
+<ul>
+<li>触发条件（atf）</li>
+</ul>
+<p>效果目标：（默认：被攻击目标）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SELF</code></td>
+<td>对自身的触发效应</td>
+</tr>
+<tr>
+<td><code>ATF_TARGET</code></td>
+<td>对目标触发效果</td>
+</tr>
+</tbody>
+</table>
+<p>攻击范围标准：（默认：所有攻击）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SHORT</code></td>
+<td>近战攻击触发</td>
+</tr>
+<tr>
+<td><code>ATF_LONG</code></td>
+<td>触发远程攻击</td>
+</tr>
+</tbody>
+</table>
+<p><code>Skill/attack</code> 类型标准：（默认值：<code>Physical/weapon</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SKILL</code></td>
+<td>触发 <code>magic/misc</code> 技能</td>
+</tr>
+<tr>
+<td><code>ATF_WEAPON</code></td>
+<td>武器技能/物理攻击触发</td>
+</tr>
+<tr>
+<td><code>ATF_MAGIC</code></td>
+<td>触发魔法技能</td>
+</tr>
+<tr>
+<td><code>ATF_MISC</code></td>
+<td>触发杂项技能</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>其他值：</li>
+</ul>
+<p>技能 (sk)：请参阅 <code>db/(pre-)re/skill_db.yml</code> （<code>NOTE</code>：支持带引号的技能 ID 和名称。）</p>
+<p>魔物 id（中）：参见 <code>db/(pre-)re/mob_db.yml</code></p>
+<p>道具 id (iid)：参见 <code>db/item_db.yml</code></p>
+<p>道具组 (ig)：请参阅 <code>db/(pre-)re/item_group_db.yml</code> 和 <code>src/map/script_constants.hpp</code> 中的常量，前缀为 <code>IG_</code>*</p>
+<p>武器类型 (w)：参见 <code>doc/item_db.txt</code> -&gt; <code>SubType</code></p>
+<p><a id="section-2"></a></p>
+<h2>加成</h2>
+<p>该文件中列出的加成的格式如下：</p>
+<p>1。基本加成</p>
+<p>2。扩展加成</p>
+<p>3。特定于组的加成</p>
+<p>4。状态相关加成</p>
+<p>5。 <code>AutoSpell</code> 加成</p>
+<p>6。其他加成</p>
+<table>
+<thead>
+<tr>
+<th>1。基本加成</th>
+</tr>
+</thead>
+</table>
+<p><a id="section-3"></a></p>
+<h2>基本素质</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bStr,n;</code></td>
+<td><code>STR</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bAgi,n;</code></td>
+<td><code>AGI</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bVit,n;</code></td>
+<td><code>VIT</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bInt,n;</code></td>
+<td><code>INT</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bDex,n;</code></td>
+<td><code>DEX</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bLuk,n;</code></td>
+<td><code>LUK</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bAllStats,n;</code></td>
+<td><code>STR</code> + n、<code>AGI</code> + n、<code>VIT</code> + n、<code>INT</code> + n、<code>DEX</code> + n、<code>LUK</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bAgiVit,n;</code></td>
+<td><code>AGI</code> + n, <code>VIT</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bAgiDexStr,n;</code></td>
+<td><code>STR</code> + n、<code>AGI</code> + n、<code>DEX</code> + n</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-4"></a></p>
+<h2>特性素质</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bPow,n;</code></td>
+<td><code>POW</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bSta,n;</code></td>
+<td><code>STA</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bWis,n;</code></td>
+<td><code>WIS</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bSpl,n;</code></td>
+<td><code>SPL</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bCon,n;</code></td>
+<td><code>CON</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bCrt,n;</code></td>
+<td><code>CRT</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bAllTraitStats,n;</code></td>
+<td><code>POW</code> + n、<code>STA</code> + n、<code>WIS</code> + n、<code>SPL</code> + n、<code>CON</code> + n、<code>CRT</code> + n</td>
+</tr>
+</tbody>
+</table>
+<p><a id="hp-sp-ap"></a></p>
+<h2><code>HP/SP/AP</code></h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bMaxHP,n;</code></td>
+<td><code>MaxHP</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bMaxHPrate,n;</code></td>
+<td><code>MaxHP</code> + n%</td>
+</tr>
+<tr>
+<td><code>bonus bMaxSP,n;</code></td>
+<td><code>MaxSP</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bMaxSPrate,n;</code></td>
+<td><code>MaxSP</code> + n%</td>
+</tr>
+<tr>
+<td><code>bonus bMaxAP,n;</code></td>
+<td><code>MaxAP</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bMaxAPrate,n;</code></td>
+<td><code>MaxAP</code> + n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="atk-def"></a></p>
+<h2><code>Atk/Def</code></h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bBaseAtk,n;</code></td>
+<td>基础攻击力+n</td>
+</tr>
+<tr>
+<td><code>bonus bAtk,n;</code></td>
+<td><code>ATK</code> + n（非官方）</td>
+</tr>
+<tr>
+<td><code>bonus bAtk2,n;</code></td>
+<td><code>ATK2</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bAtkRate,n;</code></td>
+<td><code>ATK</code> + n% 不会干扰伤害修饰符和 <code>SC_EDP</code> （仅限RE 模式模式）</td>
+</tr>
+<tr>
+<td><code>bonus bWeaponAtkRate,n;</code></td>
+<td>武器 <code>ATK</code> + n%</td>
+</tr>
+<tr>
+<td><code>bonus bMatk,n;</code></td>
+<td>魔法攻击力+n</td>
+</tr>
+<tr>
+<td><code>bonus bMatk2,n;</code></td>
+<td>魔法攻击力+n（在状态窗口中不可见）</td>
+</tr>
+<tr>
+<td><code>bonus bMatkRate,n;</code></td>
+<td>魔法攻击力+n%</td>
+</tr>
+<tr>
+<td><code>bonus bWeaponMatkRate,n;</code></td>
+<td>魔法武器 <code>ATK</code> + n%（仅限RE 模式模式）</td>
+</tr>
+<tr>
+<td><code>bonus bDef,n;</code></td>
+<td>装备 <code>DEF</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bDefRate,n;</code></td>
+<td>装备 <code>DEF</code> + n%</td>
+</tr>
+<tr>
+<td><code>bonus bDef2,n;</code></td>
+<td><code>VIT</code> 基于 <code>DEF</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bDef2Rate,n;</code></td>
+<td><code>VIT</code> 基于 <code>DEF</code> + n%</td>
+</tr>
+<tr>
+<td><code>bonus bMdef,n;</code></td>
+<td>装备 <code>MDEF</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bMdefRate,n;</code></td>
+<td>装备 <code>MDEF</code> + n%</td>
+</tr>
+<tr>
+<td><code>bonus bMdef2,n;</code></td>
+<td><code>INT</code> 基于 <code>MDEF</code> + n</td>
+</tr>
+<tr>
+<td><code>bonus bMdef2Rate,n;</code></td>
+<td><code>INT</code> 基于 <code>MDEF</code> + n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-5"></a></p>
+<h2>战斗属性</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bHit,n;</code></td>
+<td>HIT + n</td>
+</tr>
+<tr>
+<td><code>bonus bHitRate,n;</code></td>
+<td>HIT + n%</td>
+</tr>
+<tr>
+<td><code>bonus bCritical,n;</code></td>
+<td>暴击值 + n。</td>
+</tr>
+<tr>
+<td><code>bonus bCriticalLong,n;</code></td>
+<td>普通远距离攻击的暴击值 + n，不显示在属性窗口。</td>
+</tr>
+<tr>
+<td><code>bonus2 bCriticalAddRace,r,n;</code></td>
+<td>对种族 r 的敌人，暴击值 + n。</td>
+</tr>
+<tr>
+<td><code>bonus bCriticalRate,n;</code></td>
+<td>暴击值 + n%。</td>
+</tr>
+<tr>
+<td><code>bonus bFlee,n;</code></td>
+<td>FLEE + n</td>
+</tr>
+<tr>
+<td><code>bonus bFleeRate,n;</code></td>
+<td>FLEE + n%</td>
+</tr>
+<tr>
+<td><code>bonus bFlee2,n;</code></td>
+<td>完美闪避+n</td>
+</tr>
+<tr>
+<td><code>bonus bFlee2Rate,n;</code></td>
+<td>完美闪避 + n%</td>
+</tr>
+<tr>
+<td><code>bonus bPerfectHitRate,n;</code></td>
+<td>中目标撞击攻击概率 n%（仅应用其中最高的）</td>
+</tr>
+<tr>
+<td><code>bonus bPerfectHitAddRate,n;</code></td>
+<td>命中目标的攻击概率 + n%</td>
+</tr>
+<tr>
+<td><code>bonus bSpeedRate,n;</code></td>
+<td>移动速度+n%（只应用其中最高的，不会与<code>SC_SPEEDUP0</code>、<code>SC_SPEEDUP1</code>叠加）</td>
+</tr>
+<tr>
+<td><code>bonus bSpeedAddRate,n;</code></td>
+<td>移动速度+n%</td>
+</tr>
+<tr>
+<td><code>bonus bAspd,n;</code></td>
+<td>攻击速度+n</td>
+</tr>
+<tr>
+<td><code>bonus bAspdRate,n;</code></td>
+<td>攻击速度+n%</td>
+</tr>
+<tr>
+<td><code>bonus bAtkRange,n;</code></td>
+<td>攻击范围+n</td>
+</tr>
+<tr>
+<td><code>bonus bAddMaxWeight,n;</code></td>
+<td><code>MaxWeight</code> + n（以 0.1 为单位）</td>
+</tr>
+<tr>
+<td><code>bonus bPAtk,n;</code></td>
+<td>帕特克+n</td>
+</tr>
+<tr>
+<td><code>bonus bPAtkRate,n;</code></td>
+<td>PAtk + n%</td>
+</tr>
+<tr>
+<td><code>bonus bSMatk,n;</code></td>
+<td>SMatk + n</td>
+</tr>
+<tr>
+<td><code>bonus bSMatkRate,n;</code></td>
+<td>SMatk + n%</td>
+</tr>
+<tr>
+<td><code>bonus bRes,n;</code></td>
+<td>RES + n</td>
+</tr>
+<tr>
+<td><code>bonus bResRate,n;</code></td>
+<td>RES + n%</td>
+</tr>
+<tr>
+<td><code>bonus bMRes,n;</code></td>
+<td>MRES + n</td>
+</tr>
+<tr>
+<td><code>bonus bMResRate,n;</code></td>
+<td>MRES + n%</td>
+</tr>
+<tr>
+<td><code>bonus bHPlus,n;</code></td>
+<td>H++n</td>
+</tr>
+<tr>
+<td><code>bonus bHPlusRate,n;</code></td>
+<td>HPlus + n%</td>
+</tr>
+<tr>
+<td><code>bonus bCRate,n;</code></td>
+<td>CR率+n</td>
+</tr>
+<tr>
+<td><code>bonus bCRateRate,n;</code></td>
+<td>CR率+n%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>2。扩展加成</th>
+</tr>
+</thead>
+</table>
+<p><a id="hp-sp"></a></p>
+<h2><code>HP/SP</code></h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bHPrecovRate,n;</code></td>
+<td>自然 <code>HP</code> 回收率 + n%</td>
+</tr>
+<tr>
+<td><code>bonus bSPrecovRate,n;</code></td>
+<td>自然 <code>SP</code> 回收率 + n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bHPRegenRate,n,t;</code></td>
+<td>每 t 毫秒获得 n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bHPLossRate,n,t;</code></td>
+<td>每 t 毫秒丢失 n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bSPRegenRate,n,t;</code></td>
+<td>每 t 毫秒获得 n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bSPLossRate,n,t;</code></td>
+<td>每 t 毫秒丢失 n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bRegenPercentHP,n,t;</code></td>
+<td>每 t 毫秒获得最大 <code>HP</code> 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bRegenPercentSP,n,t;</code></td>
+<td>每 t 毫秒获得最大 <code>SP</code> 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus bNoRegen,x;</code></td>
+<td>停止 <code>HP</code> 或 <code>SP</code> 重新生成（x：1=<code>HP</code>、2=<code>SP</code>）</td>
+</tr>
+<tr>
+<td><code>bonus bUseSPrate,n;</code></td>
+<td><code>SP</code> 消耗 + n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillUseSP,sk,n;</code></td>
+<td>将 <code>SP</code> 技能 sk 的消耗减少 n</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillUseSPrate,sk,n;</code></td>
+<td><code>SP</code> 技能 sk 消耗减少 n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="atk-def-2"></a></p>
+<h2><code>Atk/Def</code></h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bSkillAtk,sk,n;</code></td>
+<td>将技能 sk 的伤害增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus bSkillRatio,n;</code></td>
+<td>将 n 添加到所有使用它的 <code>attacks/skills</code> 的技能比率中</td>
+</tr>
+<tr>
+<td><code>bonus bShortAtkRate,n;</code></td>
+<td>短距离攻击的伤害增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus bLongAtkRate,n;</code></td>
+<td>远程攻击的伤害增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus bCritAtkRate,n;</code></td>
+<td>暴击伤害提高 n%。</td>
+</tr>
+<tr>
+<td><code>bonus bNonCritAtkRate,n;</code></td>
+<td>非暴击伤害提高 n%。</td>
+</tr>
+<tr>
+<td><code>bonus bCritDefRate,n;</code></td>
+<td>受到的暴击伤害降低 n%。</td>
+</tr>
+<tr>
+<td><code>bonus bCriticalDef,n;</code></td>
+<td>被暴击的概率降低 n%。</td>
+</tr>
+<tr>
+<td><code>bonus2 bWeaponAtk,w,n;</code></td>
+<td>装备w类型武器时添加n <code>ATK</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bWeaponDamageRate,w,n;</code></td>
+<td>当装备 w 类型武器时，普通攻击添加 n% 伤害</td>
+</tr>
+<tr>
+<td><code>bonus bNearAtkDef,n;</code></td>
+<td>减少近战物理攻击 n% 伤害</td>
+</tr>
+<tr>
+<td><code>bonus bLongAtkDef,n;</code></td>
+<td>针对远程物理攻击增加 n% 伤害减少</td>
+</tr>
+<tr>
+<td><code>bonus bMagicAtkDef,n;</code></td>
+<td>对魔法攻击增加 n% 伤害减少</td>
+</tr>
+<tr>
+<td><code>bonus bMiscAtkDef,n;</code></td>
+<td>针对 <code>MISC</code> 攻击（陷阱、猎鹰等）增加 n% 伤害减少</td>
+</tr>
+<tr>
+<td><code>bonus bNoWeaponDamage,n;</code></td>
+<td>为收到的物理伤害添加 n% 的减少</td>
+</tr>
+<tr>
+<td><code>bonus bNoMagicDamage,n;</code></td>
+<td>收到的魔法效果减少 n%（攻击、治疗、辅助法术全部被阻挡）</td>
+</tr>
+<tr>
+<td><code>bonus bNoMiscDamage,n;</code></td>
+<td>为收到的杂项伤害添加 n% 减少</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-6"></a></p>
+<h2>治疗与恢复</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bHealPower,n;</code></td>
+<td>所有治疗技能的治疗量增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus bHealPower2,n;</code></td>
+<td>如果你被任何技能治愈，则治疗量增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillHeal,sk,n;</code></td>
+<td>技能sk的治疗量增加n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillHeal2,sk,n;</code></td>
+<td>如果你被技能sk治疗则治疗量增加n%</td>
+</tr>
+<tr>
+<td><code>bonus bAddItemHealRate,n;</code></td>
+<td>治疗道具时恢复的 <code>HP</code> 增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddItemHealRate,iid,n;</code></td>
+<td>使道具 iid 恢复的 <code>HP</code> 增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddItemGroupHealRate,ig,n;</code></td>
+<td>使道具组 ig 的道具恢复的 <code>HP</code> 增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus bAddItemSPHealRate,n;</code></td>
+<td>治疗道具时恢复的 <code>SP</code> 增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddItemSPHealRate,iid,n;</code></td>
+<td>使道具 iid 恢复的 <code>SP</code> 增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddItemGroupSPHealRate,ig,n;</code></td>
+<td>使道具组 ig 的道具恢复的 <code>SP</code> 增加 n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-7"></a></p>
+<h2>咏唱时间与技能延迟</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bCastrate,n;</code></td>
+<td>技能咏唱时间率 + n%。 （如果定义了 <code>RENEWAL_CAST</code>，则此加成等于 <code>bVariableCastrate</code>）</td>
+</tr>
+<tr>
+<td><code>bonus2 bCastrate,sk,n;</code></td>
+<td>将技能sk的咏唱时间调整n%。（如果定义了<code>RENEWAL_CAST</code>，则该加成等于<code>bVariableCastrate</code>）</td>
+</tr>
+<tr>
+<td><code>bonus bFixedCastrate,n;</code></td>
+<td>所有技能的固定咏唱时间增加 n%（仅对 <code>RENEWAL_CAST</code> 有效）</td>
+</tr>
+<tr>
+<td><code>bonus2 bFixedCastrate,sk,n;</code></td>
+<td>将技能 sk 的固定咏唱时间增加 n%（仅对 <code>RENEWAL_CAST</code> 有效）</td>
+</tr>
+<tr>
+<td><code>bonus bVariableCastrate,n;</code></td>
+<td>将所有技能的变量咏唱时间增加 n%。 （如果未定义<code>RENEWAL_CAST</code>，则此加成等于<code>bCastrate</code>）</td>
+</tr>
+<tr>
+<td><code>bonus2 bVariableCastrate,sk,n;</code></td>
+<td>将技能 sk 的变量咏唱时间增加 n%（如果未定义 <code>RENEWAL_CAST</code>，则该加成等于 <code>bCastrate</code>）</td>
+</tr>
+<tr>
+<td><code>bonus bFixedCast,t;</code></td>
+<td>将所有技能的固定咏唱时间增加 t 毫秒 （仅对 <code>RENEWAL_CAST</code> 有效）</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillFixedCast,sk,t;</code></td>
+<td>将技能 sk 的固定咏唱时间增加 t 毫秒 （仅对 <code>RENEWAL_CAST</code> 有效）</td>
+</tr>
+<tr>
+<td><code>bonus bVariableCast,t;</code></td>
+<td>将所有技能的变量咏唱时间增加 t 毫秒</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillVariableCast,sk,t;</code></td>
+<td>将技能 sk 的变量咏唱时间增加 t 毫秒</td>
+</tr>
+<tr>
+<td><code>bonus bNoCastCancel;</code></td>
+<td>受到攻击时，咏唱不会被打断；在 GvG 中无效。</td>
+</tr>
+<tr>
+<td><code>bonus bNoCastCancel2;</code></td>
+<td>受到攻击时，咏唱不会被打断；在 GvG 中也生效。</td>
+</tr>
+<tr>
+<td><code>bonus bDelayrate,n;</code></td>
+<td>技能延迟增加 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillDelay,sk,t;</code></td>
+<td>将技能 sk 的延迟增加 t 毫秒</td>
+</tr>
+<tr>
+<td><code>bonus2 bSkillCooldown,sk,t;</code></td>
+<td>将技能 sk 的冷却时间增加 t 毫秒</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>3。特定于组的加成</th>
+</tr>
+</thead>
+</table>
+<p><a id="section-8"></a></p>
+<h2>伤害修正</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bAddEle,e,x;</code></td>
+<td>+x% 物理伤害与属性 e</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddEle,e,x,bf;</code></td>
+<td>+x% 物理伤害对照属性 e，触发条件 bf</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicAddEle,e,x;</code></td>
+<td>+x% 神奇伤害对抗属性 e</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubEle,e,x;</code></td>
+<td>+x% 伤害减少攻击属性 e</td>
+</tr>
+<tr>
+<td><code>bonus3 bSubEle,e,x,bf;</code></td>
+<td>+x% 伤害减少针对攻击属性 e 的触发标准 bf</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubDefEle,e,x;</code></td>
+<td>使用防御力属性 e 使敌人减少 +x% 物理伤害物理伤害</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicSubDefEle,e,x;</code></td>
+<td>+x% 魔法伤害减少敌人的防御力属性 e</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddRace,r,x;</code></td>
+<td>+x% 物理伤害与种族 r</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicAddRace,r,x;</code></td>
+<td>+x% 神奇伤害对抗种族 r</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubRace,r,x;</code></td>
+<td>+x% 伤害相对于种族 r 的减少</td>
+</tr>
+<tr>
+<td><code>bonus3 bSubRace,r,x,bf;</code></td>
+<td>+x% 伤害相对于种族 r 的减少，触发条件 bf</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddClass,c,x;</code></td>
+<td>+x% 物理伤害针对 c 类</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicAddClass,c,x;</code></td>
+<td>+x% 魔法伤害对抗 c 类</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubClass,c,x;</code></td>
+<td>+x% 伤害相对于 c 类的减少</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddSize,s,x;</code></td>
+<td>+x% 物理伤害相对于尺寸 s</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicAddSize,s,x;</code></td>
+<td>+x% 神奇伤害针对尺寸 s</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubSize,s,x;</code></td>
+<td>+x% 伤害相对于尺寸 s 的减少</td>
+</tr>
+<tr>
+<td><code>bonus2 bWeaponSubSize,s,x;</code></td>
+<td>+x% 物理伤害尺寸 s 减少</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicSubSize,s,x;</code></td>
+<td>+x% magic 伤害减少尺寸 s</td>
+</tr>
+<tr>
+<td><code>bonus bNoSizeFix;</code></td>
+<td>计算伤害时忽略大小修饰符</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddDamageClass,mid,x;</code></td>
+<td>+x% 物理伤害相对于魔物中</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddMagicDamageClass,mid,x;</code></td>
+<td>+x% 魔法伤害对抗魔物中</td>
+</tr>
+</tbody>
+</table>
+<p><code>NOTE</code>：相对于玩家，mid 是玩家的职业 id。</p>
+<p><code>LIMIT</code>：只能设置加成中的 10。那些超过 10 的将被忽略。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bAddDefMonster,mid,x;</code></td>
+<td>+x% 物理伤害相对于魔物中值减少</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddMDefMonster,mid,x;</code></td>
+<td>+x% 魔法伤害相对于魔物中减少</td>
+</tr>
+</tbody>
+</table>
+<p><code>NOTE</code>：相对于玩家，mid 是玩家的职业 id。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bAddRace2,mr,x;</code></td>
+<td>+x% 伤害反对魔物种族 mr</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubRace2,mr,x;</code></td>
+<td>+x% 伤害相对魔物种族 mr 减少</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicAddRace2,mr,x;</code></td>
+<td>+x% 魔法伤害对抗魔物种族 mr</td>
+</tr>
+<tr>
+<td><code>bonus2 bSubSkill,sk,n;</code></td>
+<td>减少从技能 sk 收到的 n% 伤害</td>
+</tr>
+<tr>
+<td><code>bonus bAbsorbDmgMaxHP,n;</code></td>
+<td>如果接收到的伤害大于最大 <code>HP</code> 的 n%，则接收到的伤害为 [<code>TotalDamage</code>] - [n% of <code>MaxHP</code>]（不是栈，将使用最高值）（旧版 <code>rAthena</code> 行为）</td>
+</tr>
+<tr>
+<td><code>bonus bAbsorbDmgMaxHP2,n;</code></td>
+<td>如果收到的伤害大于 Max <code>HP</code> 的 n%，则收到的伤害会减少到 <code>MaxHP</code> 的 n% （栈不会，将使用最高值）（官方行为）</td>
+</tr>
+</tbody>
+</table>
+<p><a id="atk-def-3"></a></p>
+<h2><code>Atk/Def</code></h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bAtkEle,e;</code></td>
+<td>给出玩家的攻击属性 e</td>
+</tr>
+<tr>
+<td><code>bonus bDefEle,e;</code></td>
+<td>给出玩家的防御力属性 e</td>
+</tr>
+<tr>
+<td><code>bonus2 bMagicAtkEle,e,x;</code></td>
+<td>将 e 属性魔法的伤害增加 x%</td>
+</tr>
+<tr>
+<td><code>bonus bDefRatioAtkRace,r;</code></td>
+<td>对具有更高防御力的种族 r 敌人造成更多伤害</td>
+</tr>
+<tr>
+<td><code>bonus bDefRatioAtkEle,e;</code></td>
+<td>对具有更高防御力的属性 e 敌人造成更多伤害</td>
+</tr>
+<tr>
+<td><code>bonus bDefRatioAtkClass,c;</code></td>
+<td>对防御力较高的 c 级敌人造成更多伤害</td>
+</tr>
+<tr>
+<td><code>bonus4 bSetDefRace,r,n,t,y;</code></td>
+<td>将 <code>DEF</code> 设置为种族 r 的敌人的 y，在 t 毫秒的 n% 处进行普通攻击</td>
+</tr>
+<tr>
+<td><code>bonus4 bSetMDefRace,r,n,t,y;</code></td>
+<td>将 <code>MDEF</code> 设置为种族 r 的敌人的 y，在 t 毫秒的 n% 处进行普通攻击</td>
+</tr>
+</tbody>
+</table>
+<p><a id="def"></a></p>
+<h2>忽略 DEF</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bIgnoreDefEle,e;</code></td>
+<td>对属性 e 的敌人无视 <code>DEF</code></td>
+</tr>
+<tr>
+<td><code>bonus bIgnoreDefRace,r;</code></td>
+<td>对种族 r 的敌人无视 <code>DEF</code></td>
+</tr>
+<tr>
+<td><code>bonus bIgnoreDefClass,c;</code></td>
+<td>对 c 级敌人无视 <code>DEF</code></td>
+</tr>
+<tr>
+<td><code>bonus bIgnoreMDefRace,r;</code></td>
+<td>对种族 r 的敌人无视 <code>MDEF</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bIgnoreDefRaceRate,r,n;</code></td>
+<td>如果目标属于种族 r，则忽略目标的 <code>DEF</code> 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bIgnoreMdefRaceRate,r,n;</code></td>
+<td>如果目标属于种族 r，则忽略目标的 <code>MDEF</code> 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bIgnoreMdefRace2Rate,mr,n;</code></td>
+<td>如果目标属于魔物种族 mr，则忽略目标的 <code>MDEF</code> 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus bIgnoreMDefEle,e;</code></td>
+<td>对属性 e 的敌人无视 <code>MDEF</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bIgnoreDefClassRate,c,n;</code></td>
+<td>如果目标属于 c 类，则忽略目标的 <code>DEF</code> 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bIgnoreMdefClassRate,c,n;</code></td>
+<td>如果目标属于 c 类，则忽略目标的 <code>MDEF</code> 的 n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="res"></a></p>
+<h2>忽略 RES</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bIgnoreResRaceRate,r,n;</code></td>
+<td>如果目标属于种族 r，则忽略目标的 RES 的 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bIgnoreMResRaceRate,r,n;</code></td>
+<td>如果目标属于种族 r，则忽略目标的 MRES 的 n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-9"></a></p>
+<h2>经验</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bExpAddRace,r,x;</code></td>
+<td>对种族 r 的敌人增加 x% 的经验值</td>
+</tr>
+<tr>
+<td><code>bonus2 bExpAddClass,c,x;</code></td>
+<td>对 c 级敌人获得的经验值增加 x%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>4。状态相关加成</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bAddEff,eff,n;</code></td>
+<td>添加 <code>n/100</code>% 概率在攻击时对目标造成状态效果</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddEff2,eff,n;</code></td>
+<td>添加 <code>n/100</code>% 概率在攻击时对自身造成状态效果</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddEffWhenHit,eff,n;</code></td>
+<td>受到物理伤害时，以 n/100% 的概率对敌人施加状态 eff。</td>
+</tr>
+<tr>
+<td><code>bonus2 bResEff,eff,n;</code></td>
+<td>为状态 eff 添加 <code>n/100</code>% 容差</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddEff,eff,n,atf;</code></td>
+<td>添加 <code>n/100</code>% 概率在攻击时对目标造成状态效果</td>
+</tr>
+<tr>
+<td><code>bonus4 bAddEff,eff,n,atf,t;</code></td>
+<td>添加 <code>n/100</code>% 概率以在攻击时对目标造成 t 毫秒的状态 eff</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddEffWhenHit,eff,n,atf;</code></td>
+<td>受到物理伤害时，以 n/100% 的概率对目标施加状态 eff。</td>
+</tr>
+<tr>
+<td><code>bonus4 bAddEffWhenHit,eff,n,atf,t;</code></td>
+<td>受到物理伤害时，以 n/100% 的概率对目标施加状态 eff，持续 t 毫秒。</td>
+</tr>
+</tbody>
+</table>
+<p>atf 是触发条件：</p>
+<p>效果目标：（默认：被攻击目标）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SELF</code></td>
+<td>对自我的触发效应</td>
+</tr>
+</tbody>
+</table>
+<p><code>ATF_TARGET</code> = 对目标触发效果</p>
+<p>攻击范围标准：（默认：所有攻击）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SHORT</code></td>
+<td>近战攻击时触发</td>
+</tr>
+<tr>
+<td><code>ATF_LONG</code></td>
+<td>触发远程攻击</td>
+</tr>
+</tbody>
+</table>
+<p><code>Skill/attack</code> 类型标准：（默认值：<code>Physical/weapon</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SKILL</code></td>
+<td>触发 <code>magic/misc</code> 技能</td>
+</tr>
+</tbody>
+</table>
+<p><code>ATF_WEAPON</code> = 武器技能/物理攻击触发</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_MAGIC</code></td>
+<td>触发魔法技能</td>
+</tr>
+<tr>
+<td><code>ATF_MISC</code></td>
+<td>触发杂项技能</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddEffOnSkill,sk,eff,n;</code></td>
+<td>添加 <code>n/100</code>% 概率在使用技能 sk 时对敌人造成状态效果</td>
+</tr>
+<tr>
+<td><code>bonus4 bAddEffOnSkill,sk,eff,n,atf;</code></td>
+<td>添加 <code>n/100</code>% 概率以在使用技能 sk 时对目标造成状态 eff</td>
+</tr>
+<tr>
+<td><code>bonus5 bAddEffOnSkill,sk,eff,n,atf,t;</code></td>
+<td>添加 <code>n/100</code>% 概率以在使用技能 sk 时对目标上的 t 毫秒造成状态 eff</td>
+</tr>
+</tbody>
+</table>
+<p>atf 是触发条件：</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATF_SELF</code></td>
+<td>对自我的触发效应</td>
+</tr>
+</tbody>
+</table>
+<p><code>ATF_TARGET</code> = 对目标触发效果</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bComaClass,c,n;</code></td>
+<td>添加<code>n/100</code>% 概率，在攻击c类目标时导致昏迷（无论攻击类型如何）</td>
+</tr>
+<tr>
+<td><code>bonus2 bComaRace,r,n;</code></td>
+<td>添加 <code>n/100</code>% 概率在攻击种族 r 目标时导致昏迷（无论攻击类型如何）</td>
+</tr>
+<tr>
+<td><code>bonus2 bWeaponComaEle,e,n;</code></td>
+<td>添加<code>n/100</code>% 概率，在普通攻击攻击属性 e目标时造成昏迷</td>
+</tr>
+<tr>
+<td><code>bonus2 bWeaponComaClass,c,n;</code></td>
+<td>添加<code>n/100</code>% 概率，在普通攻击攻击c级目标时造成昏迷</td>
+</tr>
+<tr>
+<td><code>bonus2 bWeaponComaRace,r,n;</code></td>
+<td>添加<code>n/100</code>% 概率，在普通攻击攻击种族 r目标时造成昏迷</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>5。 <code>AutoSpell</code> 加成</th>
+</tr>
+</thead>
+</table>
+<p><code>NOTES</code>：</p>
+<ul>
+<li>对于所有 <code>AutoSpell</code> 加成，目标不必在法术范围内即可触发。</li>
+</ul>
+<p>-- 启用 <code>conf/battle/battle.conf::autospell_check_range</code> 强制进行范围检查。</p>
+<ul>
+<li>默认情况下，<code>AutoSpell</code> 技能会施放于目标，除非它是自我技能或辅助技能 (inf = <code>4/16</code>)。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus3 bAutoSpell,sk,y,n;</code></td>
+<td>攻击时将 <code>n/10</code>% 概率添加到等级 y 的施放技能 sk</td>
+</tr>
+<tr>
+<td><code>bonus3 bAutoSpellWhenHit,sk,y,n;</code></td>
+<td>受到直接攻击时，以 n/10% 的概率自动施放 y 级技能 sk。</td>
+</tr>
+<tr>
+<td><code>bonus4 bAutoSpell,sk,y,n,i;</code></td>
+<td>攻击时将 <code>n/10</code>% 概率添加到等级 y 的施放技能 sk</td>
+</tr>
+<tr>
+<td><code>bonus5 bAutoSpell,sk,y,n,bf,i;</code></td>
+<td>当使用触发条件 bf 进行攻击时，将 <code>n/10</code>% 概率添加到等级 y 的施放技能 sk</td>
+</tr>
+<tr>
+<td><code>bonus4 bAutoSpellWhenHit,sk,y,n,i;</code></td>
+<td>受到直接攻击时，以 n/10% 的概率自动施放 y 级技能 sk。</td>
+</tr>
+<tr>
+<td><code>bonus5 bAutoSpellWhenHit,sk,y,n,bf,i;</code></td>
+<td>受到符合 bf 触发条件的直接攻击时，以 n/10% 的概率自动施放 y 级技能 sk。</td>
+</tr>
+</tbody>
+</table>
+<p>我提供了附加选项（位字段）：</p>
+<p>&amp;0 = 施放自身</p>
+<p>&amp;1 = 施放对敌人</p>
+<p>&amp;2 = 在 [1.<code>.y</code>] 中使用随机技能等级</p>
+<p>&amp;3 = 1+2 （敌人随机等级）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus4 bAutoSpellOnSkill,sk,x,y,n;</code></td>
+<td>使用技能 sk 时，在等级 y 处的自动拼写技能 x 中添加 <code>n/10</code>% 概率</td>
+</tr>
+<tr>
+<td><code>bonus5 bAutoSpellOnSkill,sk,x,y,n,i;</code></td>
+<td>使用技能 sk 时，在等级 y 处的自动拼写技能 x 中添加 <code>n/10</code>% 概率</td>
+</tr>
+</tbody>
+</table>
+<p>我提供了附加选项（位字段）：</p>
+<p>&amp;1 = 强制技能施放于自身，而不是技能 sk 的目标</p>
+<p>&amp;2 = 选择 [1.<code>.y</code>] 中的随机技能等级</p>
+<table>
+<thead>
+<tr>
+<th>6。其他加成</th>
+</tr>
+</thead>
+</table>
+<p><a id="hp-sp-2"></a></p>
+<h2>HP／SP 吸收</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bHPDrainValue,n;</code></td>
+<td>普通攻击可治愈 +n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bHPDrainValueRace,r,n;</code></td>
+<td>使用普通攻击攻击种族 r 的魔物时，治疗 +n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bHpDrainValueClass,c,n;</code></td>
+<td>使用普通攻击攻击 c 级魔物时治疗 +n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus bSPDrainValue,n;</code></td>
+<td>普通攻击可治愈 +n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bSPDrainValueRace,r,n;</code></td>
+<td>使用普通攻击攻击种族 r 的魔物时，治疗 +n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bSpDrainValueClass,c,n;</code></td>
+<td>使用普通攻击攻击 c 级魔物时治疗 +n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bHPDrainRate,x,n;</code></td>
+<td>添加 <code>x/10</code>% 概率以在攻击时从造成的伤害中排出 n% <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bSPDrainRate,x,n;</code></td>
+<td>添加 <code>x/10</code>% 概率以在攻击时从造成的伤害中排出 n% <code>SP</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="hp-sp-3"></a></p>
+<h2>HP／SP 削减</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bHPVanishRate,x,n;</code></td>
+<td>普通攻击时增加 <code>x/10</code>% 概率，使敌人的 <code>HP</code> 数量减少 n%</td>
+</tr>
+<tr>
+<td><code>bonus3 bHPVanishRaceRate,r,x,n;</code></td>
+<td>攻击时增加 <code>x/10</code>% 概率，使敌人的 <code>HP</code> 数量减少 n%，取决于敌人种族 r</td>
+</tr>
+<tr>
+<td><code>bonus3 bHPVanishRate,x,n,bf;</code></td>
+<td>使用触发条件 bf 进行攻击时，增加 <code>x/10</code>% 概率，使敌人的 <code>HP</code> 数量减少 n%</td>
+</tr>
+<tr>
+<td><code>bonus2 bSPVanishRate,x,n;</code></td>
+<td>普通攻击时增加 <code>x/10</code>% 概率，使敌人的 <code>SP</code> 数量减少 n%</td>
+</tr>
+<tr>
+<td><code>bonus3 bSPVanishRaceRate,r,x,n;</code></td>
+<td>攻击时增加 <code>x/10</code>% 概率，使敌人的 <code>SP</code> 数量减少 n%，取决于敌人种族 r</td>
+</tr>
+<tr>
+<td><code>bonus3 bSPVanishRate,x,n,bf;</code></td>
+<td>使用触发条件 bf 进行攻击时，增加 <code>x/10</code>% 概率，使敌人的 <code>SP</code> 数量减少 n%</td>
+</tr>
+<tr>
+<td><code>bonus3 bStateNoRecoverRace,r,x,t;</code></td>
+<td>在 t 毫秒的 <code>x/100</code>% 处将种族 r 的敌人设置为不可恢复状态，并进行普通攻击。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="hp-sp-4"></a></p>
+<h2>HP／SP 恢复</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bHPGainValue,n;</code></td>
+<td>通过近战物理攻击杀死敌人时治疗 +n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus bSPGainValue,n;</code></td>
+<td>通过近战物理攻击杀死敌人时治疗 +n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus2 bSPGainRace,r,n;</code></td>
+<td>通过近战物理攻击杀死种族 r 的敌人时治疗 +n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus bLongHPGainValue,n;</code></td>
+<td>通过范围物理攻击杀死敌人时治疗 +n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus bLongSPGainValue,n;</code></td>
+<td>通过范围物理攻击杀死敌人时治疗 +n <code>SP</code></td>
+</tr>
+<tr>
+<td><code>bonus bMagicHPGainValue,n;</code></td>
+<td>用魔法攻击杀死敌人时治疗 +n <code>HP</code></td>
+</tr>
+<tr>
+<td><code>bonus bMagicSPGainValue,n;</code></td>
+<td>用魔法攻击杀死敌人时治疗 +n <code>SP</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-10"></a></p>
+<h2>伤害反射</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bShortWeaponDamageReturn,n;</code></td>
+<td>将收到的近战伤害的 n% 反射回造成它的敌人</td>
+</tr>
+<tr>
+<td><code>bonus bLongWeaponDamageReturn,n;</code></td>
+<td>将收到的远程伤害的 n% 反射回造成它的敌人</td>
+</tr>
+<tr>
+<td><code>bonus bMagicDamageReturn,n;</code></td>
+<td>添加 n% 概率将目标魔法反射回造成它的敌人</td>
+</tr>
+<tr>
+<td><code>bonus bReduceDamageReturn,n;</code></td>
+<td>将反射的伤害 (<code>melee/ranged/magic</code>) 减少 n%</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-11"></a></p>
+<h2>卸除与损坏装备</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bUnstripableWeapon;</code></td>
+<td>武器无法通过脱衣技能脱下</td>
+</tr>
+<tr>
+<td><code>bonus bUnstripableArmor;</code></td>
+<td>无法通过脱衣技能脱掉盔甲</td>
+</tr>
+<tr>
+<td><code>bonus bUnstripableHelm;</code></td>
+<td>头盔无法通过脱衣技能脱下</td>
+</tr>
+<tr>
+<td><code>bonus bUnstripableShield;</code></td>
+<td>无法通过剥离技能将护盾取下</td>
+</tr>
+<tr>
+<td><code>bonus bUnstripable;</code></td>
+<td>所有装备都不能通过脱衣技能脱下来</td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakableGarment;</code></td>
+<td>服装无论如何都不能是 <code>damaged/broken</code></td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakableWeapon;</code></td>
+<td>武器无论如何都不能是 <code>damaged/broken</code></td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakableArmor;</code></td>
+<td>无论如何，护甲都不能是 <code>damaged/broken</code></td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakableHelm;</code></td>
+<td>Helm 无论如何都不能是 <code>damaged/broken</code></td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakableShield;</code></td>
+<td>无论如何，屏蔽不能是 <code>damaged/broken</code></td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakableShoes;</code></td>
+<td>鞋子无论如何都不能是 <code>damaged/broken</code></td>
+</tr>
+<tr>
+<td><code>bonus bUnbreakable,n;</code></td>
+<td>将所有装备的装备的中断概率减少 n%</td>
+</tr>
+<tr>
+<td><code>bonus bBreakWeaponRate,n;</code></td>
+<td>添加 <code>n/100</code>% 概率以在攻击时破坏敌人的武器（与其他破坏机会叠加）</td>
+</tr>
+<tr>
+<td><code>bonus bBreakArmorRate,n;</code></td>
+<td>添加 <code>n/100</code>% 概率在攻击时打破敌人的护甲（与其他打破机会叠加）</td>
+</tr>
+</tbody>
+</table>
+<p><a id="section-12"></a></p>
+<h2>魔物掉落</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bDropAddRace,r,x;</code></td>
+<td>当使用种族 r 杀死魔物时，将 x% 添加到玩家的掉落倍率中。</td>
+</tr>
+<tr>
+<td><code>bonus2 bDropAddClass,c,x;</code></td>
+<td>当使用 c 类杀死魔物时，将 x% 添加到玩家的掉落倍率中。</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddMonsterIdDropItem,iid,mid,n;</code></td>
+<td>添加 <code>n/100</code>% 概率，在杀死魔物 mid 时删除道具 iid</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddMonsterDropItem,iid,n;</code></td>
+<td>添加 <code>n/100</code>% 概率以便在杀死魔物时删除道具 iid</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddMonsterDropItem,iid,r,n;</code></td>
+<td>添加 <code>n/100</code>% 概率以便在杀死种族 r 的魔物时删除道具 iid</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddClassDropItem,iid,c,n;</code></td>
+<td>添加 <code>n/100</code>% 概率以便在杀死 c 类的魔物时删除道具 iid</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddMonsterDropItemGroup,ig,n;</code></td>
+<td>添加 <code>n/100</code>% 概率以在杀死魔物时获得组类型 ig 的道具</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddMonsterDropItemGroup,ig,r,n;</code></td>
+<td>添加 <code>n/100</code>% 概率以在杀死种族 r 的魔物时获得组类型 ig 的道具</td>
+</tr>
+<tr>
+<td><code>bonus3 bAddClassDropItemGroup,ig,c,n;</code></td>
+<td>在杀死 c 类的魔物时，添加 <code>n/100</code>% 概率以获得组类型 ig 的道具</td>
+</tr>
+</tbody>
+</table>
+<p><code>NOTE</code>：如果“x”是负值，那么它是公式的一部分：</p>
+<p>概率 = -n*(<code>killed_mob_level/10</code>)+1</p>
+<p><code>NOTE</code>：正式地，组的下降加成始终激活为 100% 因此，对于所有组，n 应该是 10000</p>
+<pre><code class="language-text">                                              official items. The actual drop rate of each item is defined in the item_group_db instead.
+</code></pre>
+<p>请注意，每次仅检查组中一个随机道具的掉落倍率。</p>
+<p>这意味着概率除以组中道具的数量。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bGetZenyNum,x,n;</code></td>
+<td>在杀死魔物时添加 n% 概率获得 1~x Zeny （仅应用其中最高的）</td>
+</tr>
+<tr>
+<td><code>bonus2 bAddGetZenyNum,x,n;</code></td>
+<td>杀死魔物时，增加 n% 概率获得 1~x Zeny</td>
+</tr>
+</tbody>
+</table>
+<p><code>NOTE</code>：如果 n &lt; 0，则获得的最大 Zeny 为 -x*魔物等级。</p>
+<p><a id="section-13"></a></p>
+<h2>其他效果</h2>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bDoubleRate,n;</code></td>
+<td>双重攻击概率 n%（适用于所有武器 | 仅应用所有武器中最高的）</td>
+</tr>
+<tr>
+<td><code>bonus bDoubleAddRate,n;</code></td>
+<td>双重攻击概率 + n%（适用于所有武器）</td>
+</tr>
+<tr>
+<td><code>bonus bSplashRange,n;</code></td>
+<td>飞溅攻击半径 + n（仅应用其中最高的）</td>
+</tr>
+<tr>
+<td><code>bonus bSplashAddRange,n;</code></td>
+<td>飞溅攻击半径 + n</td>
+</tr>
+</tbody>
+</table>
+<p><code>NOTE</code>：n=1 形成 3<em>3 单元格区域，n=2 形成 5</em>5 区域，依此类推。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus2 bAddSkillBlow,sk,n;</code></td>
+<td>使用技能sk时将目标击退n格</td>
+</tr>
+<tr>
+<td><code>bonus bNoKnockback;</code></td>
+<td>角色不再被具有这种效果的敌方技能击退</td>
+</tr>
+<tr>
+<td><code>bonus bNoGemStone;</code></td>
+<td>需要宝石的技能不需要宝石</td>
+</tr>
+</tbody>
+</table>
+<p><code>NOTE</code>：Hocus Pocus 仍需要 1 黄色宝石，Ganbantein 要求未减少</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bonus bIntravision;</code></td>
+<td>始终看到隐藏和伪装 <code>players/mobs</code></td>
+</tr>
+<tr>
+<td><code>bonus bPerfectHide;</code></td>
+<td><code>Hidden/cloaked</code> 角色不再被魔物在“检测器”模式下检测到</td>
+</tr>
+<tr>
+<td><code>bonus bRestartFullRecover;</code></td>
+<td>复活时，<code>HP</code> 和 <code>SP</code> 已完全治愈</td>
+</tr>
+<tr>
+<td><code>bonus bClassChange,n;</code></td>
+<td>给出 <code>n/100</code>% 概率将被攻击的魔物的类更改为普通攻击</td>
+</tr>
+<tr>
+<td><code>bonus bAddStealRate,n;</code></td>
+<td>偷窃技能的成功率提高 <code>n/100</code>%</td>
+</tr>
+<tr>
+<td><code>bonus bNoMadoFuel;</code></td>
+<td>取消魔法装备技能的燃料要求。</td>
+</tr>
+<tr>
+<td><code>bonus bNoWalkDelay;</code></td>
+<td>给予无限的忍耐。</td>
+</tr>
+</tbody>
+</table>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="permissions.html"><small>上一篇</small>玩家组权限参考</a><a href="status_change.html"><small>下一篇</small>状态效果与 val1～val4 参数参考</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">24 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#section">常量</a></li><li class="ra-toc-level-2"><a href="#section-2">加成</a></li><li class="ra-toc-level-2"><a href="#section-3">基本素质</a></li><li class="ra-toc-level-2"><a href="#section-4">特性素质</a></li><li class="ra-toc-level-2"><a href="#hp-sp-ap">HP/SP/AP</a></li><li class="ra-toc-level-2"><a href="#atk-def">Atk/Def</a></li><li class="ra-toc-level-2"><a href="#section-5">战斗属性</a></li><li class="ra-toc-level-2"><a href="#hp-sp">HP/SP</a></li><li class="ra-toc-level-2"><a href="#atk-def-2">Atk/Def</a></li><li class="ra-toc-level-2"><a href="#section-6">治疗与恢复</a></li><li class="ra-toc-level-2"><a href="#section-7">咏唱时间与技能延迟</a></li><li class="ra-toc-level-2"><a href="#section-8">伤害修正</a></li><li class="ra-toc-level-2"><a href="#atk-def-3">Atk/Def</a></li><li class="ra-toc-level-2"><a href="#def">忽略 DEF</a></li><li class="ra-toc-level-2"><a href="#res">忽略 RES</a></li><li class="ra-toc-level-2"><a href="#section-9">经验</a></li><li class="ra-toc-level-2"><a href="#hp-sp-2">HP／SP 吸收</a></li><li class="ra-toc-level-2"><a href="#hp-sp-3">HP／SP 削减</a></li><li class="ra-toc-level-2"><a href="#hp-sp-4">HP／SP 恢复</a></li><li class="ra-toc-level-2"><a href="#section-10">伤害反射</a></li><li class="ra-toc-level-2"><a href="#section-11">卸除与损坏装备</a></li><li class="ra-toc-level-2"><a href="#section-12">魔物掉落</a></li><li class="ra-toc-level-2"><a href="#section-13">其他效果</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

@@ -1,0 +1,784 @@
+{
+  "pages": [
+    {
+      "source": "README.md",
+      "title": "rAthena 中文开发文档",
+      "group": "文档总览",
+      "output": "index.html",
+      "sourceSha256": "19379b2614a8a88e020b86f2d03f4f385ae29c154273f1a696af8079bcc7ae30",
+      "htmlSha256": "a6baa0bd2af043468663a9433c1715a0c60b849c4470456d83faf994df0cd66d",
+      "headings": 4
+    },
+    {
+      "source": "sample/README.md",
+      "title": "NPC 教学示例：用途、依赖与加载方式",
+      "group": "脚本与游戏配置",
+      "output": "sample/index.html",
+      "sourceSha256": "186f39624cfa358ad7d0ddc5a5d19e1de2a7cb4dee046f55a725d8e18005e00e",
+      "htmlSha256": "06ec72e7caf619705deea2157c7e92330f2d7a01930ca3f49fd34d9fe9453a78",
+      "headings": 5
+    },
+    {
+      "source": "script_commands_ch.md",
+      "title": "脚本命令参考手册",
+      "group": "脚本与游戏配置",
+      "output": "script_commands.html",
+      "sourceSha256": "5df1df4739f77392eb668a1df65c160d181dbbf4887ee946d5d1ab23ae976604",
+      "htmlSha256": "d6404bbd58a88f4f6804464e3d47096ff7c4e96eba75cc4740d18fc8b5000994",
+      "headings": 628
+    },
+    {
+      "source": "atcommands_ch.md",
+      "title": "GM 与玩家命令参考",
+      "group": "脚本与游戏配置",
+      "output": "atcommands.html",
+      "sourceSha256": "ae82c353b257ded42ada86684129dc55ba77632f7db72c8f804d21e2a89d4141",
+      "htmlSha256": "a84711648acd7760d0c8a5d19f7f0be33db07af4a1660c4ddaf99c9263b22a97",
+      "headings": 229
+    },
+    {
+      "source": "mapflags_ch.md",
+      "title": "地图标志参考",
+      "group": "脚本与游戏配置",
+      "output": "mapflags.html",
+      "sourceSha256": "6595f5a9fe81c09730a134df91bbb3417a7b1e8d8045f7fefb731c5f698bc811",
+      "htmlSha256": "ac056e52e637676380b86da4a09177a1606367a97a6d7ee801245f1f147f63c3",
+      "headings": 53
+    },
+    {
+      "source": "permissions_ch.md",
+      "title": "玩家组权限参考",
+      "group": "脚本与游戏配置",
+      "output": "permissions.html",
+      "sourceSha256": "9e69a727d4139dc1269ce2735c06a8f3e049dab503f84e6eebff8c99dcf3edfe",
+      "htmlSha256": "a52f927faea1740076b2b3aca32456fcde696dea1e739e5ebd5eedc3952996d5",
+      "headings": 33
+    },
+    {
+      "source": "item_bonus_ch.md",
+      "title": "道具脚本加成参考",
+      "group": "脚本与游戏配置",
+      "output": "item_bonus.html",
+      "sourceSha256": "cfabd158f9a784e915d529fd57ad0ef9f7bfc76f77bc44a72a2b3c6ab16f7504",
+      "htmlSha256": "d5f95ef3b04ec63051c87179244966b147dcdd3506c63d0b1aa690754556ceff",
+      "headings": 24
+    },
+    {
+      "source": "status_change_ch.md",
+      "title": "状态效果与 val1～val4 参数参考",
+      "group": "脚本与游戏配置",
+      "output": "status_change.html",
+      "sourceSha256": "06e14296f8c833f01e78109b10f7405e53899cbfe7c24ca42baf590b09cee624",
+      "htmlSha256": "6fb0d08955766783db4933242d0d68567b96221d5a2f92d7157eae0b4d35c444",
+      "headings": 670
+    },
+    {
+      "source": "effect_list_ch.md",
+      "title": "客户端特效编号表",
+      "group": "脚本与游戏配置",
+      "output": "effect_list.html",
+      "sourceSha256": "8965f32884ab321fbd3885ddaedab54f5850811a159b88c7632829f879b3afbc",
+      "htmlSha256": "0310031471598495f152b7df0858d0ce957e22090e1da9457456aad2a0442f6f",
+      "headings": 0
+    },
+    {
+      "source": "ea_job_system_ch.md",
+      "title": "eAthena 内部职业系统",
+      "group": "脚本与游戏配置",
+      "output": "ea_job_system.html",
+      "sourceSha256": "69c576c3ac7e1b91982255a6cd4d49bcb634838496ca2308975f4cdd8740ba8d",
+      "htmlSha256": "aa27500f6080636ce03decb86352b25d43eee364cfd0916c32f6431f7cf5d981",
+      "headings": 6
+    },
+    {
+      "source": "quest_variables_ch.md",
+      "title": "持久任务变量与位标志",
+      "group": "脚本与游戏配置",
+      "output": "quest_variables.html",
+      "sourceSha256": "5c32bf954f7871b4bb3b97b230e163d03c26bfd683d48228e8306a428cbeeeb9",
+      "htmlSha256": "ed143a87a64a59c14f13da03ac11030fd981a9acf46fc4d08993cd3f3153a88d",
+      "headings": 21
+    },
+    {
+      "source": "whisper_sys_ch.md",
+      "title": "NPC 密聊系统",
+      "group": "脚本与游戏配置",
+      "output": "whisper_sys.html",
+      "sourceSha256": "efa4c0384d5302727715872af8d11170dc9f661b2dbe703323231e60ddb423e8",
+      "htmlSha256": "07d2b0c86c0eddaef12a646f4a5522d44cfb4718a02c0f8e8084668bb5993616",
+      "headings": 2
+    },
+    {
+      "source": "woe_time_explanation_ch.md",
+      "title": "WoE 攻城战时间配置说明",
+      "group": "脚本与游戏配置",
+      "output": "woe_time_explanation.html",
+      "sourceSha256": "5fdf85a7772b3e817501a9e8825a15baabc5ba11dee6b320ef315f584c399446",
+      "htmlSha256": "e0bb2138b16d803e0e3fca09bd3170b4b27ca1f188b5d98c77de74a783039509",
+      "headings": 0
+    },
+    {
+      "source": "achievements_ch.md",
+      "title": "成就数据库结构",
+      "group": "数据库结构",
+      "output": "achievements.html",
+      "sourceSha256": "1a665ab32443f0c93c42d64d3fb6cdf92579ea47aef8333d9ea50e2840c56f03",
+      "htmlSha256": "dcf8b92fcb12740f78405cda35a6cbf9f7f3ea1a7ae7d31c8a4fd2bd1860a79f",
+      "headings": 12
+    },
+    {
+      "source": "captcha_db_ch.md",
+      "title": "验证码数据库结构",
+      "group": "数据库结构",
+      "output": "captcha_db.html",
+      "sourceSha256": "aff72960f25a93f8eb846f54dffafff30920029dedc64c5b18749809db7f4e03",
+      "htmlSha256": "0619f0ece557f9c8028e4dd761bc7d442bf1412841e57f9c46213890840f0e78",
+      "headings": 10
+    },
+    {
+      "source": "item_db_ch.md",
+      "title": "道具数据库结构",
+      "group": "数据库结构",
+      "output": "item_db.html",
+      "sourceSha256": "ee2e8de4f341dcea24922b1f43a78c67cfa920af5d60e25cea7494c45ce7bc71",
+      "htmlSha256": "3a9c1c201803e56dd5e7689d956c6dd3509216375f795373e1074b1e7c6a770e",
+      "headings": 33
+    },
+    {
+      "source": "item_group_ch.md",
+      "title": "道具组数据库结构",
+      "group": "数据库结构",
+      "output": "item_group.html",
+      "sourceSha256": "e8b718515f0f35038779e2484acc4428c40a246c74f5a085104fbeabc7bd6b5c",
+      "htmlSha256": "f46f93b35d6e5a0e897b2450130b911e16af40b0bd8fc5545b59902fa40174a0",
+      "headings": 25
+    },
+    {
+      "source": "mob_db_ch.md",
+      "title": "魔物数据库结构",
+      "group": "数据库结构",
+      "output": "mob_db.html",
+      "sourceSha256": "10ef70622cf5b57d68381d8965c5bdad459ccbc2d416ba01bb652bba8f2ab552",
+      "htmlSha256": "69c2eae3e8b3cc418cc9add249d71e03a9a2af84219eaf0740c29c5d275802ac",
+      "headings": 45
+    },
+    {
+      "source": "mob_avail_ch.md",
+      "title": "魔物外观替换数据库",
+      "group": "数据库结构",
+      "output": "mob_avail.html",
+      "sourceSha256": "19a9194d06d8499f50f0e527649f4c1635ae3c5e4fd4b15c664a87085c7586c0",
+      "htmlSha256": "994fc1082bedef168e629d7ada0a91e32eadf49445ec528be8f8c2e3db26e0b8",
+      "headings": 15
+    },
+    {
+      "source": "mob_db_mode_list_ch.md",
+      "title": "魔物行为模式参考",
+      "group": "数据库结构",
+      "output": "mob_db_mode_list.html",
+      "sourceSha256": "aaa10c8985f339718974675ddaf5e595360813870db985123534a4c142022512",
+      "htmlSha256": "b3c32aa2b84b6340b990dfc5a63cbe6620cfd535443ba73546cf44e01e703a78",
+      "headings": 6
+    },
+    {
+      "source": "mob_item_ratio_ch.md",
+      "title": "魔物道具掉落倍率数据库",
+      "group": "数据库结构",
+      "output": "mob_item_ratio.html",
+      "sourceSha256": "6018d0e6803cefbf7b1b8539d035e16c438feb87e9ed7c7e3656d97166c8db15",
+      "htmlSha256": "e3f9286dc9b40c62e61182da174a7e834be16074e3580afa18715bfce8a1342d",
+      "headings": 3
+    },
+    {
+      "source": "mob_skill_db_powerskill_ch.md",
+      "title": "魔物强化技能等级",
+      "group": "数据库结构",
+      "output": "mob_skill_db_powerskill.html",
+      "sourceSha256": "9c0a03b958172c43cb6924887054d01ad5e19d7967f8f9159a953a5830959850",
+      "htmlSha256": "97f6ac162f47d95ab70069558212cf5f50821319a024dc3d0cbd170e8063f621",
+      "headings": 2
+    },
+    {
+      "source": "quest_db_ch.md",
+      "title": "任务数据库结构",
+      "group": "数据库结构",
+      "output": "quest_db.html",
+      "sourceSha256": "49aeae1627fee4544bda46a7a79c536d7e22da390f001d6e5cce01086c4272a0",
+      "htmlSha256": "4987b7fdab563ff7e8765851c9dc7e445b3f7cd92ffc853fba5784010c4ffbcd",
+      "headings": 13
+    },
+    {
+      "source": "skill_db_ch.md",
+      "title": "技能数据库结构",
+      "group": "数据库结构",
+      "output": "skill_db.html",
+      "sourceSha256": "73e00f4103b280fd3c5f0e11021b2508a57293ff9af16c4152aedbd477e6a596",
+      "htmlSha256": "d6a7612527b6491134b52fae6b34479626fbde58069f9c398d1422c56eb703c8",
+      "headings": 57
+    },
+    {
+      "source": "status_ch.md",
+      "title": "状态数据库结构",
+      "group": "数据库结构",
+      "output": "status.html",
+      "sourceSha256": "24ae74240587d08039c4332baf87ba56e4935c061b469a6322a83511962df41c",
+      "htmlSha256": "bc282f543d303f0d154b6e3a4f783fd2f622dda56cdc29bfa67968ae0a4e7b9f",
+      "headings": 19
+    },
+    {
+      "source": "model/README.md",
+      "title": "数据库关系模型与源码类图",
+      "group": "模型与转换模板",
+      "output": "model/index.html",
+      "sourceSha256": "dd2fb5c5245e643422f0cd85aa229475faa0d1d0bc728dce47474f458468ae13",
+      "htmlSha256": "25c0b6533e7e15da018e8e17bccd5194499c4323927a7d610fd253aa7043b9b0",
+      "headings": 4
+    },
+    {
+      "source": "yaml/README.md",
+      "title": "YAML 字段说明与 SQL 转换模板",
+      "group": "模型与转换模板",
+      "output": "yaml/index.html",
+      "sourceSha256": "ac9f6d68c62977e775182689fc3bcd723ca3a5fac333514921d635414b331780",
+      "htmlSha256": "41f0f1d949a5102f099bb0ab0d28cc1d36847f6a5b386764e83bb38859c9a5d5",
+      "headings": 4
+    },
+    {
+      "source": "map_cache_ch.md",
+      "title": "地图缓存工具与格式",
+      "group": "工具、源码与协议",
+      "output": "map_cache.html",
+      "sourceSha256": "8337135093864cc269bfc0b455822be9b0b43ca46282923cf034811509433974",
+      "htmlSha256": "48b2ee62806d5f258d036c80749d02fdbbb11d3886b25d4b12222f145d77d4f3",
+      "headings": 4
+    },
+    {
+      "source": "map_server_generator_ch.md",
+      "title": "地图服务器数据生成工具",
+      "group": "工具、源码与协议",
+      "output": "map_server_generator.html",
+      "sourceSha256": "ed23b7a979280bcde8386bf3b611b45016b59055aba23b45eae1aa79d0b283b3",
+      "htmlSha256": "868487461e16236bbc49ff72fe0c36d4447718bce21f3b3c5f7d9cffd4d82137",
+      "headings": 5
+    },
+    {
+      "source": "md5_hashcheck_ch.md",
+      "title": "客户端 MD5 校验",
+      "group": "工具、源码与协议",
+      "output": "md5_hashcheck.html",
+      "sourceSha256": "a4249ad8de23d4425534c8f23010e9321641402b7dc43d6d7ef714b63fbd3fb5",
+      "htmlSha256": "dcdf144e9451e8bef726da7343a392702b06de43f13110729b0be84f884c8cd4",
+      "headings": 0
+    },
+    {
+      "source": "source_doc_ch.md",
+      "title": "源码结构与通信说明",
+      "group": "工具、源码与协议",
+      "output": "source_doc.html",
+      "sourceSha256": "3bf7157f5bb2a409f5143f459c2932b4b946f67854645e84395be636d08afc00",
+      "htmlSha256": "046b569e6a05b5896498468f897c58cf80d400f8abd0363299145674a87b2f13",
+      "headings": 3
+    },
+    {
+      "source": "packet_struct_notation_ch.md",
+      "title": "数据包结构记法",
+      "group": "工具、源码与协议",
+      "output": "packet_struct_notation.html",
+      "sourceSha256": "51a19476c19a8ee4b6750d5d838ac0b1d20d7928a51083122fcf62967f4c4a75",
+      "htmlSha256": "22f6dc022dcfad35f25c04fe1f26ebc2a6817455632e4965dda8840dfbc0bc37",
+      "headings": 7
+    },
+    {
+      "source": "packet_interserv_ch.md",
+      "title": "服务器间通信协议参考",
+      "group": "工具、源码与协议",
+      "output": "packet_interserv.html",
+      "sourceSha256": "40f173b89d0ef3d42b95430ae1b09c3c55990824e1db12fd38dd38ac0f1a10d1",
+      "htmlSha256": "14730c2892fae3713e24f88b59fca483304805ab5b1b7feacc425b7b9de4f043",
+      "headings": 497
+    },
+    {
+      "source": "packet_client_ch.md",
+      "title": "客户端通信协议说明",
+      "group": "工具、源码与协议",
+      "output": "packet_client.html",
+      "sourceSha256": "fdacd09b2e54afe17a2463c82718df23a733ce6c62ee179ad667762617ba82d4",
+      "htmlSha256": "51b83549a38c7128c22bf389b5d5d1092f913b3b29ffa7a11f95965196888705",
+      "headings": 0
+    }
+  ],
+  "assets": [
+    {
+      "path": "achievements.md",
+      "sha256": "0aaba6a9250bfd36738cdb7de36cfc40cd3c856a5b24ae7484794e23a19389e6"
+    },
+    {
+      "path": "atcommands.txt",
+      "sha256": "33c789c8a0ad112088f7429fd2a27e161bc963efb1703efa2a3e5798ae1cc27a"
+    },
+    {
+      "path": "captcha_db.txt",
+      "sha256": "206767df6f6d714c26ca7a0f5bb3dcdf38d3fbac72affd49002491bbfdc3aa51"
+    },
+    {
+      "path": "ea_job_system.txt",
+      "sha256": "dfb59e900c16fc4a665145fa10e5befc40d406d13dda2f5673e708bcdbf19a22"
+    },
+    {
+      "path": "effect_list.md",
+      "sha256": "3b1d4d8df06f6b4e6a4e47826ee388f4a7c2524615cefeea66a92bb70ae0b4bc"
+    },
+    {
+      "path": "item_bonus.txt",
+      "sha256": "523eb7f57c6fbd2d9220aeb289d615ddf740d050798c065428c8b3da3e9c5c99"
+    },
+    {
+      "path": "item_db.txt",
+      "sha256": "748044a66742dbad289ee3891c552875d398a06c1cbb03062457dd7a2a664c53"
+    },
+    {
+      "path": "item_group.txt",
+      "sha256": "1b9868d100365d3d8c3372f37999ec93962a13dd389a6727c5ed778ec16bd610"
+    },
+    {
+      "path": "logo.png",
+      "sha256": "6f836285c1d5e75ff4c6f02461924a2cfb43bfc2c497bfcd2471f84bc11f28ad"
+    },
+    {
+      "path": "map_cache.txt",
+      "sha256": "7cb36990782fb27555b03e80f3a9660a8a37564f840fd3aa8d42f9e0986b79ee"
+    },
+    {
+      "path": "map_server_generator.md",
+      "sha256": "7a134343a990107e58583125d39cc948bf26f4d084d2ffa0fcc3cc0a80e048f7"
+    },
+    {
+      "path": "mapflags.txt",
+      "sha256": "206bb8059fb4c0298e7bf274db713079bc6bc3b8c0c355b339735a7e99995ffd"
+    },
+    {
+      "path": "md5_hashcheck.txt",
+      "sha256": "1bb2d4ba7f4afe88751ccefebd4c9d05a9861ca6fa54b9b493e2f7686c814d08"
+    },
+    {
+      "path": "mob_avail.txt",
+      "sha256": "9691e1f3158a9c99482ed2b72e9a9102d52d4b3ee10ce0624f89485741258221"
+    },
+    {
+      "path": "mob_db.txt",
+      "sha256": "150569bd03770fccb0219306686d78aad7597021bbf846d78b709acd27d35f33"
+    },
+    {
+      "path": "mob_db_mode_list.txt",
+      "sha256": "daae7537ed4a89b17d524ec9ed1267b00cf4005c24facef9f7b3d4028a715b8b"
+    },
+    {
+      "path": "mob_item_ratio.txt",
+      "sha256": "f659fe379af9b1f7c974cba5a1a5e2809c37f255d31fea1f55ada22d6322d360"
+    },
+    {
+      "path": "mob_skill_db_powerskill.txt",
+      "sha256": "f300a14f858f8c6f6949bc57fe651cf03ba3e3c89628fd2609d60cc44588d608"
+    },
+    {
+      "path": "model/Model_Relation.mwb",
+      "sha256": "15f7f9db2afbc42e742f7382d4b93ade90e73c39f2693b0a4b8a4c0b71312c8e"
+    },
+    {
+      "path": "model/Model_Relation.png",
+      "sha256": "6f4bad626197c0f090b7e46e3b5b756e403ee02a3b43146cf643d52ac482ed56"
+    },
+    {
+      "path": "model/rathena.vpp",
+      "sha256": "708cdc075781dd406e3860ccdeb3956df29755ec5f3c45dae9de9c83f125dbdf"
+    },
+    {
+      "path": "packet_client.txt",
+      "sha256": "c65f82faf03b59b0cd9798a8a6846a1a150c88ab950bcf59fbaaf12d2feafecb"
+    },
+    {
+      "path": "packet_interserv.txt",
+      "sha256": "c61185f02f842c6292cb707fb826b5baf4e0124009dfc740b9e57dd286e0bd9a"
+    },
+    {
+      "path": "packet_struct_notation.md",
+      "sha256": "2246ba0acb9a946c51a2b5f3ae10bc998d59f7c66d8fe9edde486f04b28deae3"
+    },
+    {
+      "path": "permissions.txt",
+      "sha256": "1be61c4edb3540445b77eb630c392d80c90d0900f1f654ee1b439e6731fbdd7b"
+    },
+    {
+      "path": "quest_db.txt",
+      "sha256": "e56a25967503e1f75d38699cc5aeccaa861fe00ee270933c6a58512cd2490f77"
+    },
+    {
+      "path": "quest_variables.txt",
+      "sha256": "9b02bd314f24e357866f57bbb8b6fc7dec3751e85c2c66dffc28b538f4dc7628"
+    },
+    {
+      "path": "sample/bank_test.txt",
+      "sha256": "89c3bbf8f026964e9847f96217205c72db78613084cfa1e53009c85219239912"
+    },
+    {
+      "path": "sample/basejob_baseclass_upper.txt",
+      "sha256": "7b85f58206e540aee3f734cddee45421478c2f4ed6e49221614edd6b5ff084e1"
+    },
+    {
+      "path": "sample/checkoption.txt",
+      "sha256": "4516dad8f1bc8e2baaa285933c1e4f75b5cec9c16ca01db5ce215cb0bc14c5aa"
+    },
+    {
+      "path": "sample/delitem2.txt",
+      "sha256": "21f570756d0af5e909106b4ae60aad3299660886edd3d715c6e1dc458f187578"
+    },
+    {
+      "path": "sample/getequipcardid.txt",
+      "sha256": "dc4ecf310c1be0e3b1ed2652a76d294751ac91901e6ec2813d5526413777f424"
+    },
+    {
+      "path": "sample/getequipid.txt",
+      "sha256": "bc90c4c59681c34a2b9eefbc2e142e69062f59f1db604623ffa3ba7f11630ca4"
+    },
+    {
+      "path": "sample/getguildinfo.txt",
+      "sha256": "6d56ef6cc5d3cb842d0c162d8641d7cfec0b46990927659466fae51d6fe84ae3"
+    },
+    {
+      "path": "sample/getiteminfo.txt",
+      "sha256": "4bcd1737fec42495db0dc19013e55504895dc64fe686cfaebbef34862b81f262"
+    },
+    {
+      "path": "sample/getmonsterinfo.txt",
+      "sha256": "3e28d88520f5aa3c4e3b0f09ff72e9d0442600b3d1e3af6910bb2973a73a58a8"
+    },
+    {
+      "path": "sample/gstorage_test.txt",
+      "sha256": "481b4cfce72c39e2e98006acd76332cdfa6c073a71162632d67d1198b03c86a1"
+    },
+    {
+      "path": "sample/inarray.txt",
+      "sha256": "57ad1222d3b7db91cb56f7a99cf364e26ea35ca1ee1f84654b2ca3c307fb5490"
+    },
+    {
+      "path": "sample/instancing.txt",
+      "sha256": "0f03d78687a42ea456fb9cc7eed221b204405019385c74b2ba9ad2a4b8cb7398"
+    },
+    {
+      "path": "sample/localized_npc.txt",
+      "sha256": "c8f8a7a27e52bac1e86d725ff8680579e69a7d14234657acadf90352f5673686"
+    },
+    {
+      "path": "sample/navigate.txt",
+      "sha256": "f2014c6e6ac494dd1587aae8639b011daeaf3a22ab893ba89eda7243ae6cea98"
+    },
+    {
+      "path": "sample/npc_dynamic_shop.txt",
+      "sha256": "82019411a692369fa82db01e628d147431a7b08e59a06b98d0cd98ac80ade869"
+    },
+    {
+      "path": "sample/npc_extend_shop.txt",
+      "sha256": "08bc80653aa96bc6840fb49534a09340c0b2febb0e80981ef8258716f27065f1"
+    },
+    {
+      "path": "sample/npc_live_dialogues.txt",
+      "sha256": "af7a411e4e7d3c768c03f81a165f4e64da1e39f4e031ae505ded2a102337f74d"
+    },
+    {
+      "path": "sample/npc_shop_test.txt",
+      "sha256": "cd9bac7468cb4871a9df4ee8029332980c2a807a67a4a14292c1854c59ed89af"
+    },
+    {
+      "path": "sample/npc_test_array.txt",
+      "sha256": "7bc022efec43c458f333db2d975953bfb968ce10b252ab9f2d04c1bb5998048a"
+    },
+    {
+      "path": "sample/npc_test_chat.txt",
+      "sha256": "c5668f4891a3e5b0a6ae5efd48034dbb056edba4ff4ea1cbc6038b519bf74ed6"
+    },
+    {
+      "path": "sample/npc_test_duplicate.txt",
+      "sha256": "4ba55e39755d6ce588701e43faac43fd60afe2d5137fd858bda2199968e65a79"
+    },
+    {
+      "path": "sample/npc_test_func.txt",
+      "sha256": "2bb78059272cd6fd358bb15b7a0fb21971092b8f127239b2471198608fde9969"
+    },
+    {
+      "path": "sample/npc_test_getunits.txt",
+      "sha256": "8957b0b7ab695ec8b7bfe99e69dc7c2fe78a4af89c9c5450c948dc1cc49d448e"
+    },
+    {
+      "path": "sample/npc_test_npctimer.txt",
+      "sha256": "1796a62b38811753f588a87d03ce6a0364b000cd035886ec57a3903e3566c836"
+    },
+    {
+      "path": "sample/npc_test_npctimer2.txt",
+      "sha256": "a1c27d6d63c62618788c652177e89fe2d4415dc3bd397c75191b297c322ba2e2"
+    },
+    {
+      "path": "sample/npc_test_pcre.txt",
+      "sha256": "27e522747252047f8f7ae6f53c204e91146b243620737cb377543fe2ff2d1687"
+    },
+    {
+      "path": "sample/npc_test_quest.txt",
+      "sha256": "fae186f717087b603c03b510622de6efe6cce75e1def45b5809cd7a54632cf88"
+    },
+    {
+      "path": "sample/npc_test_setitemx.txt",
+      "sha256": "0806d48c8f30b57650bbf6fb295dbebfb0e66b23245e06345e37a6d10d7fc1fb"
+    },
+    {
+      "path": "sample/npc_test_setmapflag.txt",
+      "sha256": "70305f0975eb87232f3d09e02c42968cf1951f25e00c26392edccc7fae875429"
+    },
+    {
+      "path": "sample/npc_test_skill.txt",
+      "sha256": "d1831a6827d1fa03d9074599a1e2d06293642bd4f4079a6e703d17dc79069cb0"
+    },
+    {
+      "path": "sample/npc_test_time.txt",
+      "sha256": "76fd4dd4611ce2686b52858ca4282e02b47c6809a48c54be69cc1dae586f85a0"
+    },
+    {
+      "path": "sample/randomopt.txt",
+      "sha256": "709a8f43e582791a20da371d77c202d0c21deb57c99f4ac8a0785e90d5e2fc65"
+    },
+    {
+      "path": "script_commands.txt",
+      "sha256": "7d8d446f93e5575041319560cfea0a88ec523334a97156cf72138cf4126b266e"
+    },
+    {
+      "path": "skill_db.txt",
+      "sha256": "ad4f94150f4f1f5aea8b380e6f5f42fe07192ca91c2c92e4dc0cc50a528e30a0"
+    },
+    {
+      "path": "source_doc.txt",
+      "sha256": "5136627d316cceaf5c2ecf65b0092bded08b92edfc06d51e0d9b19ea31ca8777"
+    },
+    {
+      "path": "status.txt",
+      "sha256": "b7e4b1171212e6fa8d8df8c178ea75772d2f80a5248ab7e227bbdb0a684170d0"
+    },
+    {
+      "path": "status_change.txt",
+      "sha256": "41fab2a8a4ba09c7e81feeabf88df6515600e655bea6d013707143a0d58805bc"
+    },
+    {
+      "path": "whisper_sys.txt",
+      "sha256": "7f6924a9dae51e76a34fe9cc14ed80f9d5da07babe67f9bb02b629c310703357"
+    },
+    {
+      "path": "woe_time_explanation.txt",
+      "sha256": "8f0f493c3aba66232e7cb0422ed11f33d29c8d9fe0cc4c693de3f4ef13740f26"
+    },
+    {
+      "path": "yaml/db/abra_db.yml",
+      "sha256": "e01a652110d0a517f6e02e18d13b66a192dc5596f3210b99e79be13554eae79d"
+    },
+    {
+      "path": "yaml/db/achievement_db.yml",
+      "sha256": "25c60d49aa59b2e2cbcf58be7d75ad35411199fa16699149b61789c43c15babd"
+    },
+    {
+      "path": "yaml/db/attr_fix.yml",
+      "sha256": "2c7f31d0c894a6f84fd003fa683570877977244e4340a1b87fa5ec2408ffc4d1"
+    },
+    {
+      "path": "yaml/db/castle_db.yml",
+      "sha256": "9c0a54a7ac19ecc1c34b75a91bed3cac67b7c34965ea7e28a6c96d9bccc2a1e4"
+    },
+    {
+      "path": "yaml/db/const.yml",
+      "sha256": "ec8c5eaffd5d865e0e29576ce0cfcaa94d17f69ae0f6b8f4abfdf982a0d4c2cc"
+    },
+    {
+      "path": "yaml/db/create_arrow_db.yml",
+      "sha256": "aac7a7500ebf65b59fd4acb7128e4317b8b1e1560ce11891b576a2190a3d4ad0"
+    },
+    {
+      "path": "yaml/db/elemental_db.yml",
+      "sha256": "a108f8155017814f219d1af0346157864e1c028c8e89c9295978edb5c6a7d60c"
+    },
+    {
+      "path": "yaml/db/enchantgrade.yml",
+      "sha256": "c293f313b6a7bed12a6169efdb0ee12c5dd1f83672c26fdb01230a451b4940c1"
+    },
+    {
+      "path": "yaml/db/exp_guild.yml",
+      "sha256": "5cdc0e1b5b3cbc836fb51bea498ae948f48fded629e7063beabca1dd38128494"
+    },
+    {
+      "path": "yaml/db/exp_homun.yml",
+      "sha256": "bf5c57c19d1096fd0f522f2954bc935f65421236aef49bc0236d2f1d54ae5d85"
+    },
+    {
+      "path": "yaml/db/guild_skill_tree.yml",
+      "sha256": "7943e4761bcf1d2220836a0a0c4f53cf848eaffbc6764a63436e65e56dee32ec"
+    },
+    {
+      "path": "yaml/db/homunculus_db.yml",
+      "sha256": "34b0604cb5793cf9be275aa7da4d140c5ef6cde7ad9d1449b1cdca59bacddf75"
+    },
+    {
+      "path": "yaml/db/instance_db.yml",
+      "sha256": "0b65d52ad05c5d84adbc346f066fa52aae3b5aba37a303bdabe8cb8a71ba8895"
+    },
+    {
+      "path": "yaml/db/item_cash.yml",
+      "sha256": "c31d08417322b9b8caf41626674742363568e1fba9dfe5f8e292441d838600c5"
+    },
+    {
+      "path": "yaml/db/item_combos.yml",
+      "sha256": "7b4d4009839b7c1e62b208381a971a0ec87c4ca8b0da216771342df248b887cf"
+    },
+    {
+      "path": "yaml/db/item_db.yml",
+      "sha256": "731ffa1cdd9c657adee02022b2e682504a1b6b6ceb8241fcb4f41b187c475e74"
+    },
+    {
+      "path": "yaml/db/item_group_db.yml",
+      "sha256": "ad9590a227f1c4fe3c70c42cf4aaa1ad36008447880e6386972455734182bff7"
+    },
+    {
+      "path": "yaml/db/item_packages.yml",
+      "sha256": "a2ef5f60e1fd5dd90e27d96e15f2bd75d96b9163035c9a939e97bd652d1f2681"
+    },
+    {
+      "path": "yaml/db/item_randomopt_db.yml",
+      "sha256": "7d0c99c8c1ea358583b85cb8a9fc09e26f2e26ea986b391ab9276bf78800c406"
+    },
+    {
+      "path": "yaml/db/item_randomopt_group.yml",
+      "sha256": "ae83aacc6b60564d4811141b7bf7c113218ea0a820d5882617a0635f0caadace"
+    },
+    {
+      "path": "yaml/db/job_basepoints.yml",
+      "sha256": "fb1ef3c80366c95209ffb21678571e7522c256ff5aadeb2201084e63d48b1b6b"
+    },
+    {
+      "path": "yaml/db/job_exp.yml",
+      "sha256": "fb1ef3c80366c95209ffb21678571e7522c256ff5aadeb2201084e63d48b1b6b"
+    },
+    {
+      "path": "yaml/db/job_stats.yml",
+      "sha256": "fb1ef3c80366c95209ffb21678571e7522c256ff5aadeb2201084e63d48b1b6b"
+    },
+    {
+      "path": "yaml/db/level_penalty.yml",
+      "sha256": "b1e39afff28e024a4aaa4b85c9be76ee4e51550768c926a4c598984b28fe72a5"
+    },
+    {
+      "path": "yaml/db/license.yml",
+      "sha256": "3f336a9b60fec0d2b499e41d4bd4eb9832956d8982d2a4c4530026941fdeef71"
+    },
+    {
+      "path": "yaml/db/magicmushroom_db.yml",
+      "sha256": "453151c774902b425474758a92dad3ddfe9715c3669f3fac0f4c550e4cccc74f"
+    },
+    {
+      "path": "yaml/db/mercenary_db.yml",
+      "sha256": "1317eb55d7c0657d32bdefb5719ddbde85a7d0c94cc49abddabc1dee63376560"
+    },
+    {
+      "path": "yaml/db/mob_avail.yml",
+      "sha256": "62f16fdf37556f723700d9b2092e05b98dcd76a0800a2c24f267982c09ac8ba3"
+    },
+    {
+      "path": "yaml/db/mob_chat_db.yml",
+      "sha256": "06f9187551d57d1c078e60999f0ac202708403e640cc24ede42371b100b91fde"
+    },
+    {
+      "path": "yaml/db/mob_db.yml",
+      "sha256": "5b0124187c98b00fd0545651125c66f8a0de8c93658b933477c1b78ff5096c45"
+    },
+    {
+      "path": "yaml/db/mob_item_ratio.yml",
+      "sha256": "8dd8e8a07275b2b7442f4c49e96bf20ad94533311fcc6912df3c08a9be7c9a23"
+    },
+    {
+      "path": "yaml/db/mob_summon.yml",
+      "sha256": "63f2602e8ae2514edb7fa4bbec61d7fa806811eb39c9ac0ef81292bf9dfdd43a"
+    },
+    {
+      "path": "yaml/db/pet_db.yml",
+      "sha256": "b16c2981df5d1f441c6716282cb8c51d8e66a319ef7c32a63101183cd76cc36a"
+    },
+    {
+      "path": "yaml/db/quest_db.yml",
+      "sha256": "f65b2d30bebad8332754f1d0cc4870951b054e29f074bfc3c7069aa253e93480"
+    },
+    {
+      "path": "yaml/db/skill_db.yml",
+      "sha256": "dd55390fbfe8eafc7a779df15321b5d22f209949bda9298a61b14fee26a19271"
+    },
+    {
+      "path": "yaml/db/skill_tree.yml",
+      "sha256": "d09652b18fb0955efc0f354f88ad5b0fe5b51613370e7ffa11fdc18b53a1c307"
+    },
+    {
+      "path": "yaml/db/spellbook_db.yml",
+      "sha256": "bb56cb78fb9d860499482f9dc8de560fa48f416636d0e57fd29ddc2e128cbed1"
+    },
+    {
+      "path": "yaml/db/statpoint.yml",
+      "sha256": "eee4058f4863f5c3416c58d4752de5d947e7789c0cc83176f9e8b573e0138f12"
+    },
+    {
+      "path": "yaml/sql/item_db.sql",
+      "sha256": "97023abf27a89aa926e49bf1f6ce791ea5fb5db8dd6627a7cad7bd8bb560c2fd"
+    },
+    {
+      "path": "yaml/sql/item_db2.sql",
+      "sha256": "2d0cb16cff2441eecc39e77f44cf8d53dc06e236dffc85100b25d45753ced1a9"
+    },
+    {
+      "path": "yaml/sql/item_db2_re.sql",
+      "sha256": "67590c0a01c03320893b70f562f48d9ea4f54ed4a20dcad352de9b3efbe3af05"
+    },
+    {
+      "path": "yaml/sql/item_db_equip.sql",
+      "sha256": "4cf1b0a075fb437ac57c6fc9b2f97ae8a963c26b5facdf1f2ceea75c932b23a1"
+    },
+    {
+      "path": "yaml/sql/item_db_etc.sql",
+      "sha256": "4cf1b0a075fb437ac57c6fc9b2f97ae8a963c26b5facdf1f2ceea75c932b23a1"
+    },
+    {
+      "path": "yaml/sql/item_db_re.sql",
+      "sha256": "f9831ffb29ae56b1d4a8b0755be704ee98eda8e21262b6c18588f9e1228672cc"
+    },
+    {
+      "path": "yaml/sql/item_db_re_equip.sql",
+      "sha256": "466e359fd0a6663116df6d59d364e7fb21e068e7916ca96b7d13a385350ad783"
+    },
+    {
+      "path": "yaml/sql/item_db_re_etc.sql",
+      "sha256": "466e359fd0a6663116df6d59d364e7fb21e068e7916ca96b7d13a385350ad783"
+    },
+    {
+      "path": "yaml/sql/item_db_re_usable.sql",
+      "sha256": "466e359fd0a6663116df6d59d364e7fb21e068e7916ca96b7d13a385350ad783"
+    },
+    {
+      "path": "yaml/sql/item_db_usable.sql",
+      "sha256": "4cf1b0a075fb437ac57c6fc9b2f97ae8a963c26b5facdf1f2ceea75c932b23a1"
+    },
+    {
+      "path": "yaml/sql/mob_db.sql",
+      "sha256": "4cdf90c0d877a7eb8f840a40029ba1f2e33452d1167442bc146c4f23d18e7076"
+    },
+    {
+      "path": "yaml/sql/mob_db2.sql",
+      "sha256": "edca7698f86c287d8aa3de9e23f76531271602a92637aea17ea9186f0b72f812"
+    },
+    {
+      "path": "yaml/sql/mob_db2_re.sql",
+      "sha256": "4954537bf68c6bf38310696e3068f8ff22d3e0698e108ae5519e79fda45a2425"
+    },
+    {
+      "path": "yaml/sql/mob_db_re.sql",
+      "sha256": "becf7dc6625c58277a4f136179a66d7f1b8ca2b46b3a728233dea7a10b1f286d"
+    }
+  ]
+}

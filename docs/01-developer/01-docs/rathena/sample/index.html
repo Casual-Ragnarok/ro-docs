@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NPC 教学示例：用途、依赖与加载方式，随缘仙境 rAthena 中文开发文档。">
+<title>NPC 教学示例：用途、依赖与加载方式 · 随缘仙境</title>
+<link rel="icon" href="../../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../casualro/site.css">
+<link rel="stylesheet" href="../../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../../casualro/community.css">
+<link rel="stylesheet" href="../../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="../search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="../index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="index.html" aria-current="page">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="../script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="../atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="../mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="../permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="../item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="../status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="../effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="../ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="../quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="../whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="../woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="../achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="../captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="../item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="../item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="../mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="../mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="../mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="../mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="../mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="../quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="../skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="../status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="../model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="../yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="../map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="../map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="../md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="../source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="../packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="../packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="../packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="../index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="npc-教学示例">NPC 教学示例</h1>
+<p><a href="../index.html">返回文档索引</a> · <a href="../script_commands.html">脚本命令参考</a></p>
+<p>这里保存 32 份上游 NPC 教学脚本，对应 rAthena 的 <code>doc/sample/</code>。文件包含真实的 NPC 定义、事件、函数或商店声明，可以在补齐依赖后显式加载，用来研究脚本命令的调用方式。</p>
+<p>本目录保留原始示例及作者署名；本次只补目录说明，没有改动脚本、部署文件或加入 NPC 加载清单。示例的对话、售价、奖励和数据库条目采用其原始版本。</p>
+<h2 id="基础查询与信息显示">基础查询与信息显示</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>演示内容</th>
+<th>使用条件或结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="basejob_baseclass_upper.txt">basejob_baseclass_upper.txt</a></td>
+<td>显示 <code>Class</code>、<code>BaseClass</code>、<code>BaseJob</code>、<code>Upper</code></td>
+<td>观察职业类型的不同表示方式</td>
+</tr>
+<tr>
+<td><a href="checkoption.txt">checkoption.txt</a></td>
+<td><code>checkoption</code></td>
+<td>输入选项值，查看当前角色是否具有该选项</td>
+</tr>
+<tr>
+<td><a href="getequipid.txt">getequipid.txt</a></td>
+<td>遍历装备栏并调用 <code>getequipid</code></td>
+<td>显示各装备栏对应的道具 ID</td>
+</tr>
+<tr>
+<td><a href="getequipcardid.txt">getequipcardid.txt</a></td>
+<td>查询头部装备与卡片数据槽</td>
+<td>需要在对应装备栏穿戴装备才能查看完整结果</td>
+</tr>
+<tr>
+<td><a href="getiteminfo.txt">getiteminfo.txt</a></td>
+<td>按编号或名称查询道具信息</td>
+<td>查询道具字段及类型常量；菜单中的内部名、显示名选项与分支提示文字对调，两分支都调用 <code>getiteminfo</code></td>
+</tr>
+<tr>
+<td><a href="getmonsterinfo.txt">getmonsterinfo.txt</a></td>
+<td><code>getmonsterinfo</code></td>
+<td>输入魔物 ID，查询其信息</td>
+</tr>
+<tr>
+<td><a href="getguildinfo.txt">getguildinfo.txt</a></td>
+<td><code>getguildinfo</code>、<code>requestguildinfo</code></td>
+<td>两个 NPC 分别查询当前公会、请求指定公会信息；第二个示例把公会 ID 写为 <code>1234</code></td>
+</tr>
+<tr>
+<td><a href="npc_test_getunits.txt">npc_test_getunits.txt</a></td>
+<td><code>getunits</code>、<code>getmapunits</code></td>
+<td>按对象类型查询全服或指定地图的单位</td>
+</tr>
+<tr>
+<td><a href="npc_test_time.txt">npc_test_time.txt</a></td>
+<td><code>gettimetick</code>、<code>gettime</code>、<code>gettimestr</code></td>
+<td>对照服务器计时值、日期分量和格式化时间</td>
+</tr>
+<tr>
+<td><a href="navigate.txt">navigate.txt</a></td>
+<td><code>navigateto</code></td>
+<td>需要客户端支持导航；具体路线由客户端计算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="数组-函数-字符串与事件">数组、函数、字符串与事件</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>演示内容</th>
+<th>使用条件或结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="inarray.txt">inarray.txt</a></td>
+<td><code>inarray</code>、<code>countinarray</code></td>
+<td>查询数组中元素的位置与出现次数</td>
+</tr>
+<tr>
+<td><a href="npc_test_array.txt">npc_test_array.txt</a></td>
+<td>数组设置、复制、删除等</td>
+<td>通过菜单观察数组变化</td>
+</tr>
+<tr>
+<td><a href="npc_test_func.txt">npc_test_func.txt</a></td>
+<td>函数定义与调用</td>
+<td>同一文件定义 <code>func001</code>、<code>func002</code> 并由 NPC 调用</td>
+</tr>
+<tr>
+<td><a href="npc_test_pcre.txt">npc_test_pcre.txt</a></td>
+<td>PCRE 正则表达式命令</td>
+<td>包含较完整的正则匹配测试和结果显示</td>
+</tr>
+<tr>
+<td><a href="localized_npc.txt">localized_npc.txt</a></td>
+<td>自定义消息表与语言选择函数</td>
+<td>使用账号变量 <code>##_langid_</code>；语言 <code>0</code> 为默认回退，消息缺失时取默认语言</td>
+</tr>
+<tr>
+<td><a href="npc_test_duplicate.txt">npc_test_duplicate.txt</a></td>
+<td>NPC 复制、共享变量、坐标与触发区域</td>
+<td>同时包含声明式和命令式复制示例</td>
+</tr>
+<tr>
+<td><a href="npc_test_chat.txt">npc_test_chat.txt</a></td>
+<td><code>waitingroom</code> 等聊天室命令</td>
+<td>建立并操作 NPC 聊天室</td>
+</tr>
+<tr>
+<td><a href="npc_test_npctimer.txt">npc_test_npctimer.txt</a></td>
+<td>NPC 计时器</td>
+<td>展示定时标签和计时器控制</td>
+</tr>
+<tr>
+<td><a href="npc_test_npctimer2.txt">npc_test_npctimer2.txt</a></td>
+<td>挂接玩家的 NPC 计时器</td>
+<td>观察计时事件与玩家挂接的关系</td>
+</tr>
+<tr>
+<td><a href="npc_live_dialogues.txt">npc_live_dialogues.txt</a></td>
+<td>随机问候、按性别选择文本、随机赠送道具</td>
+<td>依赖 <code>Global_Functions.txt</code> 的 <code>F_Hi</code>、<code>F_Bye</code>、<code>F_SexMes</code>、<code>F_Rand</code>；<code>@gotstuff</code> 为临时角色变量，重新登录后可再次领取</td>
+</tr>
+</tbody>
+</table>
+<h2 id="道具-商店与角色数据操作">道具、商店与角色数据操作</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>演示内容</th>
+<th>会产生的实际操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="bank_test.txt">bank_test.txt</a></td>
+<td>自定义银行存取款</td>
+<td>修改角色 <code>Zeny</code> 与账号变量 <code>#kafrabank</code>，最低存款为 <code>1000</code></td>
+</tr>
+<tr>
+<td><a href="gstorage_test.txt">gstorage_test.txt</a></td>
+<td><code>guildopenstorage</code> 与返回结果处理</td>
+<td>打开公会仓库，需要相应公会条件</td>
+</tr>
+<tr>
+<td><a href="delitem2.txt">delitem2.txt</a></td>
+<td>按鉴定、精炼、损坏、卡片等属性删除道具</td>
+<td>从角色背包实际删除符合条件的道具</td>
+</tr>
+<tr>
+<td><a href="randomopt.txt">randomopt.txt</a></td>
+<td><code>setrandomoption</code> 等随机词条命令</td>
+<td>给符合条件的右手武器写入随机属性词条；原白名单为道具 <code>1201</code>、<code>1202</code></td>
+</tr>
+<tr>
+<td><a href="npc_test_setitemx.txt">npc_test_setitemx.txt</a></td>
+<td><code>setiteminfo</code>、<code>setitemscript</code></td>
+<td>修改道具数据库定义与脚本，作用于该道具类型，并非只修改当前角色的一件物品</td>
+</tr>
+<tr>
+<td><a href="npc_test_skill.txt">npc_test_skill.txt</a></td>
+<td>永久、临时给予技能</td>
+<td>实际改变角色技能；示例包含急救、装死和治愈术</td>
+</tr>
+<tr>
+<td><a href="npc_test_setmapflag.txt">npc_test_setmapflag.txt</a></td>
+<td><code>setmapflag</code>、<code>removemapflag</code></td>
+<td>修改 <code>prontera</code> 的基本／职业经验倍率和 PVP 标志</td>
+</tr>
+<tr>
+<td><a href="npc_dynamic_shop.txt">npc_dynamic_shop.txt</a></td>
+<td>动态商店及 <code>OnBuyItem</code>、<code>OnSellItem</code> 回调</td>
+<td>处理真实买卖和道具数量变化</td>
+</tr>
+<tr>
+<td><a href="npc_extend_shop.txt">npc_extend_shop.txt</a></td>
+<td>多种普通商店声明</td>
+<td>注册装备等教学商店，可进行真实交易</td>
+</tr>
+<tr>
+<td><a href="npc_shop_test.txt">npc_shop_test.txt</a></td>
+<td>大批量商品的商店声明</td>
+<td>注册卡片、装备等测试商店，可进行真实交易</td>
+</tr>
+</tbody>
+</table>
+<h2 id="任务与副本">任务与副本</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>演示内容</th>
+<th>配套依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="npc_test_quest.txt">npc_test_quest.txt</a></td>
+<td>接取、狩猎检查、完成任务</td>
+<td>需要任务 ID <code>70000</code> 的任务数据库定义；样例目标为击杀 3 只波利，完成后给予 <code>10000</code> 基本经验</td>
+</tr>
+<tr>
+<td><a href="instancing.txt">instancing.txt</a></td>
+<td>队伍副本创建、进入、事件、刷怪、完成和销毁</td>
+<td>脚本使用副本名 <code>Abyss Lake Instance</code> 与地图 <code>abyss_03</code>，需要匹配的副本数据库定义</td>
+</tr>
+</tbody>
+</table>
+<p>这两个文件的头部仍给出旧式 <code>quest_db.txt</code>、<code>instance_db.txt</code> 配置示例。当前使用 YAML 数据库时，应按<a href="../quest_db.html">任务数据库说明</a>和<a href="../script_commands.html#section-7">副本命令说明</a>转换相应配置，保留脚本使用的任务 ID、副本查找名和地图名；不能把旧 CSV 行直接粘贴进 YAML。</p>
+<h2 id="如何加载研究">如何加载研究</h2>
+<p>先选择一份示例并准备其依赖。实际服务端必须能读取该脚本；本仓库资料路径是 <code>docs/03_rathena/sample/</code>，上游源码树中的对应路径是 <code>doc/sample/</code>。</p>
+<p>如果文件已放在服务端的上游示例路径，可用有权限的角色执行：</p>
+<pre><code class="language-text">@loadnpc doc/sample/basejob_baseclass_upper.txt
+</code></pre>
+<p>若放在其他位置，把路径换成服务端实际路径。查找 NPC 时以脚本中的地图和坐标为准；例如这个职业查询示例位于 <code>prontera,155,177</code>，NPC 名为 <code>Tell Me</code>。</p>
+<p>修改测试副本后，可用 <code>@reloadnpcfile &lt;path&gt;</code> 重新加载；结束研究可用 <code>@unloadnpcfile &lt;path&gt;</code> 卸载整份文件。<code>@unloadnpc &lt;npc name&gt;</code> 接收的是 NPC 名，不能拿文件路径代替。命令说明见 <a href="../atcommands.html">GM 与玩家命令参考</a>。</p>
+<p>许多示例位于普隆德拉，部分坐标重叠，例如道具查询与魔物查询都在 <code>156,179</code>。按文件逐项加载更方便定位。示例文件保留了不同时期的接口和写法，目录存在、命令能够初始化，都不能替代具体功能与依赖的运行验证。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="../index.html"><small>上一篇</small>rAthena 中文开发文档</a><a href="../script_commands.html"><small>下一篇</small>脚本命令参考手册</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">5 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#基础查询与信息显示">基础查询与信息显示</a></li><li class="ra-toc-level-2"><a href="#数组-函数-字符串与事件">数组、函数、字符串与事件</a></li><li class="ra-toc-level-2"><a href="#道具-商店与角色数据操作">道具、商店与角色数据操作</a></li><li class="ra-toc-level-2"><a href="#任务与副本">任务与副本</a></li><li class="ra-toc-level-2"><a href="#如何加载研究">如何加载研究</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

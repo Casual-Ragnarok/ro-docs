@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="eAthena 内部职业系统，随缘仙境 rAthena 中文开发文档。">
+<title>eAthena 内部职业系统 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html" aria-current="page">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="eathena-内部职业系统">eAthena 内部职业系统</h1>
+<p>原文：<a href="ea_job_system.txt">ea_job_system.txt</a><br />
+原作者：Skotlex<br />
+原文更新日期：2026-01-02</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#section">前言</a></li>
+<li><a href="#ea"><code>eA</code> 职业系统：</a></li>
+<li><a href="#eajl-ea"><code>EAJL</code> (<code>eA</code> 职业等级) 常量</a></li>
+<li><a href="#eaclass-roclass">该脚本命令eaclass、roclass：</a></li>
+<li><a href="#section-2">系统的奇怪之处：</a></li>
+</ul>
+<p><code>eA</code> 内部职业系统的参考描述（供使用
+在脚本中通过 eaclass 和 roclass 脚本命令）。</p>
+<p><a id="section"></a></p>
+<h2>前言</h2>
+<p>大多数脚本编写者都知道 <code>RO</code> 中使用的类值及其常量
+在 <code>src/map/script_constants.hpp.</code> 中指定每个类都有一个关联的编号
+供参考，因此当某人的班级是 9 时，这意味着他们是
+向导。然而，这个职业数字列表背后没有真正的顺序，并且
+它的分配背后没有逻辑。</p>
+<p>你可以将 3999 添加到职业以获得其重生 <code>ID</code>，但如果你尝试执行以下操作
+与获取 Baby 类 <code>ID</code> 相同，但在超级 Baby 类上失败。另外，
+没有办法从给定的第一类中计算出哪些类会
+成为他们的“进化”。也就是说，考虑到弓箭手的 <code>ID</code>，你不能只添加
+一个将返回“Hunter”的值，并且如果应用于
+其他班级。当他们添加了跆拳男孩（第一个）时，这并没有多大帮助
+类，其 <code>ID</code> 为 4046，很久以后他们添加了 <code>Ninja/Gunslinger</code> ，
+ID <code>25/24.</code> 你如何在这些混乱的情况下识别一流的
+重复进行非常丑陋的范围检查？</p>
+<p><a id="ea"></a></p>
+<h2><code>eA</code> 职业系统：</h2>
+<p>由于代码还需要对各种技能进行这种检查
+（特别想到的是灵魂链接者精神增益效果），另一个职业
+<code>ID</code> 系统被开发出来，试图使其更有意义并使其变得更有意义
+更容易检查特定职业相对于其余部分的位置。</p>
+<p>该方案包括每个职业都可以按照 3 标准进行细分：</p>
+<ul>
+<li>基职业：这确定职业属于哪个类树。所有职业都可以
+追溯到他们的根源。所有类的基职业必须是以下之一
+<code>following</code>：</li>
+</ul>
+<pre><code class="language-text">	EAJ_NOVICE	0x0
+	EAJ_SWORDMAN	0x1
+	EAJ_MAGE	0x2
+	EAJ_ARCHER	0x3
+	EAJ_ACOLYTE	0x4
+	EAJ_MERCHANT	0x5
+	EAJ_THIEF	0x6
+	EAJ_TAEKWON	0x7
+	EAJ_GUNSLINGER	0x8
+	EAJ_NINJA	0x9
+	EAJ_SUMMONER	0xA
+	EAJ_GANGSI	0xB
+</code></pre>
+<ul>
+<li><code>Branch</code>：所有类别均可分类为“1st Class”、“2-1 Class”、“2-2 Class”、
+然后上升到“三级”和“四级”：</li>
+</ul>
+<pre><code class="language-text">	EAJL_2_1	0x100
+	EAJL_2_2	0x200
+	EAJL_2		0x300
+	EAJL_THIRD	0x1000
+	EAJL_FOURTH	0x10000
+</code></pre>
+<ul>
+<li>第三类是类型。类可以是普通类，<code>rebirth/advanced</code>，
+或采用。</li>
+</ul>
+<pre><code class="language-text">	EAJL_UPPER	0x100000
+	EAJL_BABY	0x200000
+</code></pre>
+<p>因此，使用这三个类别，任何职业类都可以从
+其他人。我们以剑客为例。</p>
+<p>第一步是基础剑术，没有别的：</p>
+<pre><code class="language-text">	EAJ_SWORDMAN
+</code></pre>
+<p>如果收养剑士的话……</p>
+<p><code>EAJ_SWORDMAN</code>|<code>EAJL_BABY</code> -&gt; <code>EAJ_BABY_SWORDMAN</code></p>
+<p>下一步是成为 2-1 或 2-2 职业：</p>
+<p><code>EAJ_SWORDMAN</code>|<code>EAJL_2_1</code> -&gt; <code>EAJ_KNIGHT</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_2</code> -&gt; <code>EAJ_CRUSADER</code></p>
+<p>然后获取第三个职业版本：</p>
+<p><code>EAJ_SWORDMAN</code>|<code>EAJL_2_1</code>|<code>EAJL_THIRD</code> -&gt; <code>EAJ_RUNE_KNIGHT</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_2</code>|<code>EAJL_THIRD</code> -&gt; <code>EAJ_ROYAL_GUARD</code></p>
+<p>最后是第四个职业版本：</p>
+<p><code>EAJ_SWORDMAN</code>|<code>EAJL_2_1</code>|<code>EAJL_THIRD</code>|<code>EAJL_FOURTH</code> -&gt; <code>EAJ_DRAGON_KNIGHT</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_2</code>|<code>EAJL_THIRD</code>|<code>EAJL_FOURTH</code> -&gt; <code>EAJ_IMPERIAL_GUARD</code></p>
+<p>拿出剑客的重生版本：</p>
+<p><code>EAJ_SWORDMAN</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_SWORDMAN_HIGH</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_1</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_LORD_KNIGHT</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_2</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_PALADIN</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_1</code>|<code>EAJL_THIRD</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_RUNE_KNIGHT_T</code>
+<code>EAJ_SWORDMAN</code>|<code>EAJL_2_2</code>|<code>EAJL_THIRD</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_ROYAL_GUARD_T</code></p>
+<p>为什么我们使用按位 <code>OR</code> 操作数（'|'）而不是仅仅相加？因为
+<code>OR</code> 是防破坏的：</p>
+<p><code>EAJ_SWORDMAN_HIGH</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_SWORDMAN_HIGH</code></p>
+<p>如果我们使用加法，我们会得到完全不同的结果。</p>
+<p><a id="eajl-ea"></a></p>
+<h2><code>EAJL</code> (<code>eA</code> 职业等级) 常量</h2>
+<p>有一些常量可用于过滤并生成职业
+比较更容易。比较涉及 <code>eA</code> 职业 ID，而不是经典的职业
+ID，使用下一节中解释的 <code>eaclass()</code> 命令。</p>
+<pre><code class="language-text">	set @eac, eaclass();
+</code></pre>
+<p><code>EAJL_2_1</code>：
+检查该类是否为 2-1 类：</p>
+<pre><code class="language-text">	if (@eac&amp;EAJL_2_1)
+		mes &quot;Using the classic 2-1 job, huh?&quot;;
+</code></pre>
+<p><code>EAJL_2_2</code>：
+检查该类是否为 2-2 类：</p>
+<pre><code class="language-text">	if (@eac&amp;EAJL_2_2)
+		mes &quot;Oh, a 2-2 job!&quot;;
+</code></pre>
+<p><code>EAJL_2</code>：
+检查班级是否为二等。如果检查失败，你可以确定
+角色是一流的。</p>
+<pre><code class="language-text">	if (!(@eac&amp;EAJL_2))
+		mes &quot;Will you wait until Job 50 to change?&quot;;
+</code></pre>
+<p><code>EAJL_UPPER</code>：
+检查类是否为 <code>Rebirth/Advanced:</code></p>
+<pre><code class="language-text">	if(@eac&amp;EAJL_UPPER)
+		mes &quot;It must have taken you a LONG time...&quot;;
+</code></pre>
+<p><code>EAJL_BABY</code>：
+检查一个类是否是已采用的类。</p>
+<pre><code class="language-text">	if (@eac&amp;EAJL_BABY)
+		mes &quot;Don't you hate being weak?&quot;;
+</code></pre>
+<p><code>EAJL_THIRD</code>：
+检查某个类是否是第三个职业。</p>
+<pre><code class="language-text">	if(@eac&amp;EAJL_THIRD)
+		mes &quot;Wow, you've really grown!&quot;;
+</code></pre>
+<p><code>EAJL_FOURTH</code>：
+检查某个类是否是第四个职业。</p>
+<pre><code class="language-text">	if(@eac&amp;EAJL_FOURTH)
+		mes &quot;Wow, you've really grown!&quot;;
+</code></pre>
+<p><code>EAJ_UPPERMASK</code>：
+上部掩码可用于“剥离”a 的 <code>upper/baby</code> 特征
+班级，当你想知道某人是否属于某个班级时使用
+<code>rebirth/adopted</code> 状态。例如，以下代码将经过
+对于武僧、冠军和小武僧：</p>
+<pre><code class="language-text">	if ((@eac&amp;EAJ_UPPERMASK) == EAJ_MONK)
+		mes &quot;Aren't knuckles such a cool weapon?&quot;;
+</code></pre>
+<p>请注意，如果你使用 <code>EAJ_CHAMPION</code> 或 <code>EAJ_BABY_MONK</code> 代替 <code>EAJ_MONK</code>，
+检查永远不会通过，因为 <code>upper/baby</code> 状态已
+检查时从原来的职业中删除。</p>
+<p><code>EAJ_BASEMASK</code>：
+该掩码还去除了第二类属性。它可以用来检查
+与角色的基本职业相对应。例如，以下代码将
+进入商人（+小商人和高级商人）、铁匠铺
+（+婴儿铁匠和白匠）和炼金术士（+婴儿炼金术士和
++创作者）：</p>
+<pre><code class="language-text">	if ((@eac&amp;EAJ_BASEMASK) == EAJ_MERCHANT)
+		mes &quot;Why I can't have discount like you guys do?&quot;;
+</code></pre>
+<p>请注意，像以前一样，如果你尝试检查与任何其他
+阶级（高级商人、铁匠等）而不是基本商人，
+由于与前面解释的相同原因，检查总是会失败。</p>
+<p><code>EAJ_THIRDMASK</code>：
+这个面具剥夺了第三类属性。它将给出“正常”类别
+第三个职业，无论 <code>rebirth/adopted</code> 状态如何。  当用于非第三者时
+类角色，它将返回第二个职业，或者，如果也没有返回
+存在，第一个。</p>
+<pre><code class="language-text">	if ((@eac&amp;EAJ_THIRDMASK) == EAJ_WARLOCK_T)
+		mes &quot;You've gone through rebirth, I see.&quot;;
+</code></pre>
+<p><code>EAJ_FOURTHMASK</code>：
+这个面具剥夺了第四类属性。虽然目前还没有，
+建议用这个来检查。</p>
+<pre><code class="language-text">	if ((@eac&amp;EAJ_FOURTHMASK) == EAJ_DRAGON_KNIGHT)
+		mes &quot;Oh you are a Dragon Knight, I see.&quot;;
+</code></pre>
+<p><a id="eaclass-roclass"></a></p>
+<h2>该脚本命令eaclass、roclass：</h2>
+<p>你可以在脚本中使用这些脚本命令来进行相互转换
+<code>RO</code> 经典职业 id 和 <code>eA</code> 的职业系统。以下脚本代码
+演示如何使用这些脚本命令来猜测你的下一个职业
+将是：</p>
+<pre><code class="language-text">	set @eac, eaclass();
+	if (@eac&amp;EAJL_2)
+	{	// 二等
+		//如果是上位或婴儿，你就无法重生
+		if (@eac&amp;(EAJL_UPPER|EAJL_BABY)) {
+			mes &quot;You can't go anywhere, can you?&quot;;
+			close;
+		}
+		//请注意，如果我们删除 `EAJL_BABY` 检查，则以下内容
+		//检查也会失败，因为不存在“重生婴儿”这样的东西
+		//类。
+		set @newclass, roclass(@eac|EAJL_UPPER);
+		if (@newclass == -1) {
+			//你不讨厌 `SG` 和 `SL` 吗？
+			mes &quot;Haha, your class doesn't has a rebirth version yet!&quot;;
+			close;
+		}
+		mes &quot;Still dreaming of the day you become a &quot;+jobname(@newclass)+&quot;?&quot;;
+		close;
+	}
+	set @class1, roclass(@eac|EAJL_2_1);
+	set @class2, roclass(@eac|EAJL_2_2);
+	if (@class1 == -1) {
+		mes &quot;Looks like you are stuck forever on that class.&quot;;
+		close;
+	}
+	if (@class2 == -1) {
+		//不太正确，目前唯一没有两个的一等舱
+		//选择是新手 -&gt; 超级新手（参见下面的 s.novice 部分）
+		mes &quot;Looks like you have no choice but to be a &quot;+jobname(@class1)+&quot;.&quot;;
+		close;
+	}
+	mes &quot;Have you decided yet if you want to be a &quot;+jobname(@class1)+&quot; or a &quot;+jobname(@class2)+&quot;?&quot;;
+	close;
+</code></pre>
+<p><a id="section-2"></a></p>
+<h2>系统的奇怪之处：</h2>
+<p>关于吟游诗人和舞者：
+在 <code>eA</code> 的职业系统中，这两个类被认为是相同的，因为它们
+两者都是弓箭手的 2-2 职业。区分它们的唯一方法是
+使用我们所指的角色的性别。脚本命令
+<code>roclass()</code> 将自动使用已挂接玩家的性别（或
+'male' 如果没有这样的玩家)，但你也可以显式传递
+当没有附加玩家时，将性别添加到脚本命令中。</p>
+<p>关于新手和超级新手：
+这些的处理方式与你的预期略有不同。因为..为了
+例如，新手不应该是一级，但它被认为是
+作为该树系统中的一员：</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EAJ_NOVICE</code></td>
+<td>&gt; 新手</td>
+</tr>
+</tbody>
+</table>
+<p><code>EAJ_NOVICE</code>|<code>EAJL_2_1</code> -&gt; <code>EAJ_SUPER_NOVICE</code>
+<code>EAJ_NOVICE</code>|<code>EAJL_UPPER</code> -&gt; <code>EAJ_NOVICE_HIGH</code>
+<code>EAJ_NOVICE</code>|<code>EAJL_BABY</code> -&gt; <code>EAJ_BABY</code>
+<code>EAJ_NOVICE</code>|<code>EAJL_BABY</code>|<code>EAJL_2_1</code> -&gt; <code>EAJ_SUPER_BABY</code></p>
+<p>正如你所看到的，在这个职业系统上，超级新手被视为
+新手的 2-1 职业，新手职业与另一个新手的等级相同
+第一个职业。尽管这看起来像是一个障碍，但它使它变得非常容易
+添加一个检查以从任务中丢弃新手类型：</p>
+<pre><code class="language-text">	if ((eaclass()&amp;EAJ_BASEMASK) == EAJ_NOVICE)
+		//检测到新手班。
+</code></pre>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="effect_list.html"><small>上一篇</small>客户端特效编号表</a><a href="quest_variables.html"><small>下一篇</small>持久任务变量与位标志</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">6 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#section">前言</a></li><li class="ra-toc-level-2"><a href="#ea">eA 职业系统：</a></li><li class="ra-toc-level-2"><a href="#eajl-ea">EAJL (eA 职业等级) 常量</a></li><li class="ra-toc-level-2"><a href="#eaclass-roclass">该脚本命令eaclass、roclass：</a></li><li class="ra-toc-level-2"><a href="#section-2">系统的奇怪之处：</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

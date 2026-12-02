@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="状态数据库结构，随缘仙境 rAthena 中文开发文档。">
+<title>状态数据库结构 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html" aria-current="page">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">数据库结构</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="状态数据库结构">状态数据库结构</h1>
+<p>原文：<a href="status.txt">status.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20241109</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#status"><code>Status</code></a></li>
+<li><a href="#icon"><code>Icon</code></a></li>
+<li><a href="#durationlookup"><code>DurationLookup</code></a></li>
+<li><a href="#states"><code>States</code></a></li>
+<li><a href="#calcflags"><code>CalcFlags</code></a></li>
+<li><a href="#opt1"><code>Opt1</code></a></li>
+<li><a href="#opt2"><code>Opt2</code></a></li>
+<li><a href="#opt3"><code>Opt3</code></a></li>
+<li><a href="#options"><code>Options</code></a></li>
+<li><a href="#flags"><code>Flags</code></a></li>
+<li><a href="#minduration"><code>MinDuration</code></a></li>
+<li><a href="#minrate"><code>MinRate</code></a></li>
+<li><a href="#fail"><code>Fail</code></a></li>
+<li><a href="#endonstart"><code>EndOnStart</code></a></li>
+<li><a href="#endreturn"><code>EndReturn</code></a></li>
+<li><a href="#endonend"><code>EndOnEnd</code></a></li>
+<li><a href="#script"><code>Script</code></a></li>
+<li><a href="#notes"><code>Notes</code></a></li>
+</ul>
+<p><code>status.yml</code> 文件和结构的说明。</p>
+<p><a id="status"></a></p>
+<h2><code>Status</code></h2>
+<p>状态更改名称。</p>
+<p>请参阅 <code>src/map/script_constants.hpp</code> 了解 <code>SC_</code> 常量。</p>
+<p><a id="icon"></a></p>
+<h2><code>Icon</code></h2>
+<p>将在客户端显示的状态更改图标或客户端效果。</p>
+<p>请参阅 <code>src/map/script_constants.hpp</code> 了解 <code>EFST_</code> 常量。</p>
+<p><a id="durationlookup"></a></p>
+<h2><code>DurationLookup</code></h2>
+<p>用于 <code>skill_db</code>.yml 中的默认持续时间查找。查找用于某些道具加成作为默认持续时间。</p>
+<p>使用的持续时间是为 <code>DurationLookup</code> 中链接的技能定义的 Duration2。
+如果每个等级定义了不同的持续时间，则使用等级 7 进行查找。</p>
+<p><a id="states"></a></p>
+<h2><code>States</code></h2>
+<p>当 <code>SC</code> 处于活动状态时给出的指定状态。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>无特殊状态。 （默认）</td>
+</tr>
+<tr>
+<td><code>NoMove</code></td>
+<td>无法移动。</td>
+</tr>
+<tr>
+<td><code>NoMoveCond</code></td>
+<td><code>SCS_NOMOVE</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoPickItem</code></td>
+<td>无法选择道具。</td>
+</tr>
+<tr>
+<td><code>NoPickItemCond</code></td>
+<td><code>SCS_NOPICKITEM</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoDropItem</code></td>
+<td>无法删除道具。</td>
+</tr>
+<tr>
+<td><code>NoDropItemCond</code></td>
+<td><code>SCS_NODROPITEM</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoCast</code></td>
+<td>无法施放技能。</td>
+</tr>
+<tr>
+<td><code>NoCastCond</code></td>
+<td><code>SCS_NOCAST</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoChat</code></td>
+<td>无法聊天并打开聊天室。</td>
+</tr>
+<tr>
+<td><code>NoChatCond</code></td>
+<td><code>SCS_NOCHATCOND</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoEquipItem</code></td>
+<td>无法佩戴装备。</td>
+</tr>
+<tr>
+<td><code>NoEquipItemCond</code></td>
+<td><code>SCS_NOEQUIPITEM</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoUnEquipItem</code></td>
+<td>无法推迟装备。</td>
+</tr>
+<tr>
+<td><code>NoUnEquipItemCond</code></td>
+<td><code>SCS_NOUNEQUIPITEM</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoConsumeItem</code></td>
+<td>无法使用道具。</td>
+</tr>
+<tr>
+<td><code>NoConsumeItemCond</code></td>
+<td><code>SCS_NOCONSUMEITEM</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoAttack</code></td>
+<td>无法攻击。</td>
+</tr>
+<tr>
+<td><code>NoAttackCond</code></td>
+<td><code>SCS_NOATTACK</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoWarp</code></td>
+<td>不能传送。</td>
+</tr>
+<tr>
+<td><code>NoWarpCond</code></td>
+<td><code>SCS_NOWARP</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoDeathPenalty</code></td>
+<td>死亡时不会失去经验。</td>
+</tr>
+<tr>
+<td><code>NoDeathPenaltyCond</code></td>
+<td><code>SCS_NODEATHPENALTY</code> 的条件检查。</td>
+</tr>
+<tr>
+<td><code>NoInteract</code></td>
+<td>无法与客户端交互（<code>sit/stand</code> 或与 <code>NPC</code> 交谈）。</td>
+</tr>
+<tr>
+<td><code>NoInteractCond</code></td>
+<td><code>SCS_NOINTERACT</code> 的条件检查。</td>
+</tr>
+</tbody>
+</table>
+<p>具有后缀“Cond”的州表示该州在 <code>status.cpp</code>::<code>status_calc_state</code> 中具有硬编码条件</p>
+<p><a id="calcflags"></a></p>
+<h2><code>CalcFlags</code></h2>
+<p>指示需要执行哪个状态计算的标志。即使 <code>status_db</code>.yml 中的值发生更改，<code>SC</code> 也必须在源代码中定义相应的加成。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>啥也不计算。 （默认）</td>
+</tr>
+<tr>
+<td><code>Base</code></td>
+<td>基地状况</td>
+</tr>
+<tr>
+<td><code>MaxHp</code></td>
+<td>最大 <code>HP</code></td>
+</tr>
+<tr>
+<td><code>MaxSp</code></td>
+<td>最大 <code>SP</code></td>
+</tr>
+<tr>
+<td><code>Str</code></td>
+<td><code>STR</code></td>
+</tr>
+<tr>
+<td><code>Agi</code></td>
+<td><code>AGI</code></td>
+</tr>
+<tr>
+<td><code>Vit</code></td>
+<td><code>VIT</code></td>
+</tr>
+<tr>
+<td><code>Int</code></td>
+<td><code>INT</code></td>
+</tr>
+<tr>
+<td><code>Dex</code></td>
+<td><code>DEX</code></td>
+</tr>
+<tr>
+<td><code>Luk</code></td>
+<td><code>LUK</code></td>
+</tr>
+<tr>
+<td><code>Batk</code></td>
+<td>基础攻击</td>
+</tr>
+<tr>
+<td><code>Watk</code></td>
+<td>武器攻击</td>
+</tr>
+<tr>
+<td><code>Matk</code></td>
+<td>魔法攻击</td>
+</tr>
+<tr>
+<td><code>Hit</code></td>
+<td><code>Hit/accuracy</code> 率</td>
+</tr>
+<tr>
+<td><code>Flee</code></td>
+<td><code>Flee/dodge</code> 率</td>
+</tr>
+<tr>
+<td><code>Def</code></td>
+<td>装备防御力</td>
+</tr>
+<tr>
+<td><code>Def2</code></td>
+<td>防御力</td>
+</tr>
+<tr>
+<td><code>Mdef</code></td>
+<td>装备魔法防御力</td>
+</tr>
+<tr>
+<td><code>Mdef2</code></td>
+<td>魔法防御力</td>
+</tr>
+<tr>
+<td><code>Speed</code></td>
+<td>行走速度</td>
+</tr>
+<tr>
+<td><code>Aspd</code></td>
+<td>攻击速度</td>
+</tr>
+<tr>
+<td><code>Dspd</code></td>
+<td>伤害延迟速度</td>
+</tr>
+<tr>
+<td><code>Cri</code></td>
+<td>临界率</td>
+</tr>
+<tr>
+<td><code>Flee2</code></td>
+<td>完美闪避率</td>
+</tr>
+<tr>
+<td><code>Atk_Ele</code></td>
+<td>攻击属性</td>
+</tr>
+<tr>
+<td><code>Def_Ele</code></td>
+<td>防御力属性</td>
+</tr>
+<tr>
+<td><code>Mode</code></td>
+<td>模式</td>
+</tr>
+<tr>
+<td><code>Size</code></td>
+<td>尺寸</td>
+</tr>
+<tr>
+<td><code>Race</code></td>
+<td>种族</td>
+</tr>
+<tr>
+<td><code>Range</code></td>
+<td>范围</td>
+</tr>
+<tr>
+<td><code>Regen</code></td>
+<td>复兴公会员体力</td>
+</tr>
+<tr>
+<td><code>MaxAp</code></td>
+<td>最大 <code>AP</code></td>
+</tr>
+<tr>
+<td><code>Pow</code></td>
+<td><code>POW</code></td>
+</tr>
+<tr>
+<td><code>Sta</code></td>
+<td><code>STA</code></td>
+</tr>
+<tr>
+<td><code>Wis</code></td>
+<td><code>WIS</code></td>
+</tr>
+<tr>
+<td><code>Spl</code></td>
+<td><code>SPL</code></td>
+</tr>
+<tr>
+<td><code>Con</code></td>
+<td><code>CON</code></td>
+</tr>
+<tr>
+<td><code>Crt</code></td>
+<td><code>CRT</code></td>
+</tr>
+<tr>
+<td><code>Patk</code></td>
+<td>体力</td>
+</tr>
+<tr>
+<td><code>Smatk</code></td>
+<td>法术魔法攻击</td>
+</tr>
+<tr>
+<td><code>Res</code></td>
+<td>物理抗性</td>
+</tr>
+<tr>
+<td><code>Mres</code></td>
+<td>魔法抗性</td>
+</tr>
+<tr>
+<td><code>Hplus</code></td>
+<td>治愈加</td>
+</tr>
+<tr>
+<td><code>Crate</code></td>
+<td>临界率</td>
+</tr>
+<tr>
+<td><code>Dye</code></td>
+<td>染料</td>
+</tr>
+<tr>
+<td><code>All</code></td>
+<td>计算所有 <code>CalcFlags</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="opt1"></a></p>
+<h2><code>Opt1</code></h2>
+<p>状态激活时的特殊效果（Aegis：<code>BODYSTATE_</code>*）。该选项不可堆叠。这些效果也适用于它们的特殊行为。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>无效果（默认）</td>
+</tr>
+<tr>
+<td><code>Stone</code></td>
+<td>石咒效果</td>
+</tr>
+<tr>
+<td><code>StoneWait</code></td>
+<td>石咒孵化效果</td>
+</tr>
+<tr>
+<td><code>Freeze</code></td>
+<td>冻结效果</td>
+</tr>
+<tr>
+<td><code>Stun</code></td>
+<td>眩晕效果</td>
+</tr>
+<tr>
+<td><code>Sleep</code></td>
+<td>睡眠效果</td>
+</tr>
+<tr>
+<td><code>StoneWait</code></td>
+<td>真正应用石头之前的效果</td>
+</tr>
+<tr>
+<td><code>Burning</code></td>
+<td>燃烧效果</td>
+</tr>
+<tr>
+<td><code>Imprison</code></td>
+<td>禁锢效应</td>
+</tr>
+<tr>
+<td><code>Crystalize</code></td>
+<td>结晶效果</td>
+</tr>
+</tbody>
+</table>
+<p><a id="opt2"></a></p>
+<h2><code>Opt2</code></h2>
+<p>状态激活时的特殊 <code>option/client</code> 效果（Aegis：<code>HEALTHSTATE_</code>*）。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>无效果（默认）</td>
+</tr>
+<tr>
+<td><code>Poison</code></td>
+<td>定位效应</td>
+</tr>
+<tr>
+<td><code>Curse</code></td>
+<td>诅咒效果</td>
+</tr>
+<tr>
+<td><code>Silence</code></td>
+<td>静音效果</td>
+</tr>
+<tr>
+<td><code>SignumCrucis</code></td>
+<td>十字征效应</td>
+</tr>
+<tr>
+<td><code>Blind</code></td>
+<td>盲效应</td>
+</tr>
+<tr>
+<td><code>Angelus</code></td>
+<td>三钟效应</td>
+</tr>
+<tr>
+<td><code>Bleeding</code></td>
+<td>止血效果</td>
+</tr>
+<tr>
+<td><code>Dpoison</code></td>
+<td>重度中毒效果</td>
+</tr>
+<tr>
+<td><code>Fear</code></td>
+<td>恐惧效应</td>
+</tr>
+</tbody>
+</table>
+<p><a id="opt3"></a></p>
+<h2><code>Opt3</code></h2>
+<p>状态激活时的特殊 <code>option/client</code> 效果（Aegis：<code>SHOW_EFST_</code>*）</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Normal</code></td>
+<td>无效果（默认）</td>
+</tr>
+<tr>
+<td><code>Quicken</code></td>
+<td>加速效果</td>
+</tr>
+<tr>
+<td><code>OverThrust</code></td>
+<td>推覆效应</td>
+</tr>
+<tr>
+<td><code>EnergyCoat</code></td>
+<td>能量涂层效果</td>
+</tr>
+<tr>
+<td><code>ExplosionSpirits</code></td>
+<td>爆炸之灵效果</td>
+</tr>
+<tr>
+<td><code>SteelBody</code></td>
+<td>钢体效果</td>
+</tr>
+<tr>
+<td><code>BladeStop</code></td>
+<td>刀片停止效果</td>
+</tr>
+<tr>
+<td><code>AuraBlade</code></td>
+<td>光环之刃效果</td>
+</tr>
+<tr>
+<td><code>Berserk</code></td>
+<td>狂暴效应</td>
+</tr>
+<tr>
+<td><code>LightBlade</code></td>
+<td>光刃效果</td>
+</tr>
+<tr>
+<td><code>Moonlit</code></td>
+<td>月光效果</td>
+</tr>
+<tr>
+<td><code>Marionette</code></td>
+<td>木偶效应</td>
+</tr>
+<tr>
+<td><code>Assumptio</code></td>
+<td>假设效应</td>
+</tr>
+<tr>
+<td><code>Warm</code></td>
+<td>保暖效果</td>
+</tr>
+<tr>
+<td><code>Kaite</code></td>
+<td>凯特效应</td>
+</tr>
+<tr>
+<td><code>Bunsin</code></td>
+<td>文信效应</td>
+</tr>
+<tr>
+<td><code>SoulLink</code></td>
+<td>灵魂链接效果</td>
+</tr>
+<tr>
+<td><code>Undead</code></td>
+<td>不死族效果</td>
+</tr>
+<tr>
+<td><code>Contract</code></td>
+<td>合同效力</td>
+</tr>
+</tbody>
+</table>
+<p><a id="options"></a></p>
+<h2><code>Options</code></h2>
+<p>当状态处于活动状态时，特殊 <code>option/client</code> 效果状态。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nothing</code></td>
+<td>无效果（默认）</td>
+</tr>
+<tr>
+<td><code>Sight</code></td>
+<td>视线效果</td>
+</tr>
+<tr>
+<td><code>Hide</code></td>
+<td>隐藏效果</td>
+</tr>
+<tr>
+<td><code>Cloak</code></td>
+<td>隐形效果</td>
+</tr>
+<tr>
+<td><code>Falcon</code></td>
+<td>猎鹰效应</td>
+</tr>
+<tr>
+<td><code>Riding</code></td>
+<td>骑行效果</td>
+</tr>
+<tr>
+<td><code>Invisible</code></td>
+<td>隐形效果</td>
+</tr>
+<tr>
+<td><code>Orcish</code></td>
+<td>兽人效果，丑陋的面孔！</td>
+</tr>
+<tr>
+<td><code>Wedding</code></td>
+<td>婚礼服装</td>
+</tr>
+<tr>
+<td><code>Ruwach</code></td>
+<td>鲁瓦赫效应</td>
+</tr>
+<tr>
+<td><code>ChaseWalk</code></td>
+<td>追逐效应</td>
+</tr>
+<tr>
+<td><code>Flying</code></td>
+<td>飞行效果（星际角斗士联盟）</td>
+</tr>
+<tr>
+<td><code>Xmas</code></td>
+<td>圣诞服装</td>
+</tr>
+<tr>
+<td><code>Transform</code></td>
+<td>变形</td>
+</tr>
+<tr>
+<td><code>Summer</code></td>
+<td>夏季服装</td>
+</tr>
+<tr>
+<td><code>Dragon1</code></td>
+<td>龙</td>
+</tr>
+<tr>
+<td><code>Dragon2</code></td>
+<td>龙</td>
+</tr>
+<tr>
+<td><code>Dragon3</code></td>
+<td>龙</td>
+</tr>
+<tr>
+<td><code>Dragon4</code></td>
+<td>龙</td>
+</tr>
+<tr>
+<td><code>Dragon5</code></td>
+<td>龙</td>
+</tr>
+<tr>
+<td><code>Wug</code></td>
+<td>乌格</td>
+</tr>
+<tr>
+<td><code>WugRider</code></td>
+<td>骑着乌格</td>
+</tr>
+<tr>
+<td><code>Madogear</code></td>
+<td>玛多吉尔</td>
+</tr>
+<tr>
+<td><code>Hanbok</code></td>
+<td>韩服服装</td>
+</tr>
+<tr>
+<td><code>Oktoberfest</code></td>
+<td>慕尼黑啤酒节服装</td>
+</tr>
+</tbody>
+</table>
+<p><a id="flags"></a></p>
+<h2><code>Flags</code></h2>
+<p>特定状态更改事件的各种状态标志。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>没有特殊的标志。 （默认）</td>
+</tr>
+<tr>
+<td><code>BlEffect</code></td>
+<td>状态应具有 <code>BL_SCEFFECT</code> 作为相关效果，必须具有 <code>EFST</code>（显示在 <code>BL_PC</code>、<code>BL_HOM</code>、<code>BL_MER</code>、<code>BL_MOB</code>、<code>BL_ELEM</code>）。 <code>BL_PC</code> 是默认值。</td>
+</tr>
+<tr>
+<td><code>DisplayPc</code></td>
+<td>当玩家登录时显示状态效果。</td>
+</tr>
+<tr>
+<td><code>DisplayNpc</code></td>
+<td>在 <code>NPC</code> 上显示状态效果。</td>
+</tr>
+<tr>
+<td><code>Debuff</code></td>
+<td>状态被视为减益效果。与 <code>battle_config.debuff_on_logout</code> 结合使用。</td>
+</tr>
+<tr>
+<td><code>SetStand</code></td>
+<td>将玩家设置为站立状态。</td>
+</tr>
+<tr>
+<td><code>OverlapIgnoreLevel</code></td>
+<td>如果任何等级的状态已处于活动状态，则该状态将成功激活。</td>
+</tr>
+<tr>
+<td><code>FailedMado</code></td>
+<td>如果 Madogear 处于活动状态，则无法应用。</td>
+</tr>
+<tr>
+<td><code>MadoCancel</code></td>
+<td>取消安装 Madogear 时的状态。</td>
+</tr>
+<tr>
+<td><code>MadoEndCancel</code></td>
+<td>取消卸载 Madogear 时的状态。</td>
+</tr>
+<tr>
+<td><code>MobLoseTarget</code></td>
+<td>当在魔物上激活时，它将丢失目标。</td>
+</tr>
+<tr>
+<td><code>RestartOnMapWarp</code></td>
+<td>当传送到另一张地图时重新启动状态计时器。</td>
+</tr>
+<tr>
+<td><code>SpreadEffect</code></td>
+<td>当 <code>SC_DEADLYINFECT</code> 处于活动状态时，将状态传递到目标。</td>
+</tr>
+<tr>
+<td><code>SendVal1</code></td>
+<td>通知客户端状态更改 (val1)。</td>
+</tr>
+<tr>
+<td><code>SendVal2</code></td>
+<td>通知客户端状态更改 (val2)。</td>
+</tr>
+<tr>
+<td><code>SendVal3</code></td>
+<td>通知客户端状态更改 (val3)。</td>
+</tr>
+<tr>
+<td><code>NoClearbuff</code></td>
+<td>无法通过 <code>status_change_clear_buffs()</code>、'<code>sc_end</code> <code>SC_ALL</code>'、<code>status_change_clear(3)</code> 等删除。</td>
+</tr>
+<tr>
+<td><code>NoForcedEnd</code></td>
+<td>无法通过 <code>sc_end</code> 删除。</td>
+</tr>
+<tr>
+<td><code>NoRemoveOnDead</code></td>
+<td>当玩家死亡时无法删除。</td>
+</tr>
+<tr>
+<td><code>NoDispell</code></td>
+<td>无法通过 <code>SA_DISPELL</code> 删除。</td>
+</tr>
+<tr>
+<td><code>NoClearance</code></td>
+<td>无法通过 <code>AB_CLEARANCE</code> 删除。</td>
+</tr>
+<tr>
+<td><code>NoBanishingBuster</code></td>
+<td>无法通过 <code>RL_BANISHING_BUSTER</code> 删除。</td>
+</tr>
+<tr>
+<td><code>NoSave</code></td>
+<td>玩家注销时不会保存。</td>
+</tr>
+<tr>
+<td><code>NoSaveInfinite</code></td>
+<td>当玩家注销时（val4&gt;0或timer=<code>INVALID_TIMER</code>），无限持续时间状态不会被保存。</td>
+</tr>
+<tr>
+<td><code>NoWarning</code></td>
+<td>忽略 <code>status_change_start</code> 检查状态数据库中没有与其关联的定义功能的状态。</td>
+</tr>
+<tr>
+<td><code>RemoveOnDamaged</code></td>
+<td>收到伤害时删除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnRefresh</code></td>
+<td>已被 <code>RK_REFRESH</code> 删除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnLuxAnima</code></td>
+<td>已被 <code>RK_LUXANIMA</code> 删除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnMapWarp</code></td>
+<td>当传送到另一张地图时被移除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnChangeMap</code></td>
+<td>更改地图服务器时删除。</td>
+</tr>
+<tr>
+<td><code>RemoveChemicalProtect</code></td>
+<td>已被 <code>AM_CP_ARMOR/AM_CP_HELM/AM_CP_SHIELD/AM_CP_WEAPON.</code> 删除</td>
+</tr>
+<tr>
+<td><code>RemoveElementalOption</code></td>
+<td>通过元素精灵更改主站上的 <code>modes/quitting/EL_TIDAL_WEAPON/EL_WATER_SCREEN</code> 和元素精灵来删除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnUnequip</code></td>
+<td>取消装备任何类型的装备时删除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnUnequipWeapon</code></td>
+<td>卸下武器时移除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnUnequipArmor</code></td>
+<td>卸下盔甲时移除。</td>
+</tr>
+<tr>
+<td><code>RemoveOnHermode</code></td>
+<td>已被 <code>CG_HERMODE</code> 删除。</td>
+</tr>
+<tr>
+<td><code>StopAttacking</code></td>
+<td>使单位停止攻击。</td>
+</tr>
+<tr>
+<td><code>StopCasting</code></td>
+<td>使单位停止施放技能。</td>
+</tr>
+<tr>
+<td><code>StopWalking</code></td>
+<td>使单位停止行走。</td>
+</tr>
+<tr>
+<td><code>BossResist</code></td>
+<td>无法应用于 Boss 魔物（魔物具有模式 <code>MD_STATUS_IMMUNE</code>）。</td>
+</tr>
+<tr>
+<td><code>MvpResist</code></td>
+<td>无法应用于 <code>MvP</code>（魔物具有模式 <code>MD_MVP</code>）。</td>
+</tr>
+<tr>
+<td><code>SendOption</code></td>
+<td>发送 <code>STATE_CHANGE</code> 数据包。对于具有 Opt1、Opt2 或 Opt3 值的状态。</td>
+</tr>
+<tr>
+<td><code>SendLook</code></td>
+<td>发送 <code>STATE_CHANGE</code> 数据包。对于通过“选项”标志进行 <code>body/look</code> 更改的状态（仅适用于玩家）。</td>
+</tr>
+<tr>
+<td><code>OnTouch</code></td>
+<td>触发 OnTouch_ <code>NPC</code> 事件。对于具有隐形效果的状态。</td>
+</tr>
+<tr>
+<td><code>UnitMove</code></td>
+<td>当玩家移动位置并调用到位的技能单元时触发。</td>
+</tr>
+<tr>
+<td><code>NonPlayer</code></td>
+<td>发送 <code>NPC_SHOWEFST_UPDATE</code> 数据包。用于将效果发送到 <code>NPC/monsters.</code></td>
+</tr>
+<tr>
+<td><code>RequireWeapon</code></td>
+<td>状态需要装备武器。</td>
+</tr>
+<tr>
+<td><code>RequireNoWeapon</code></td>
+<td>状态要求不装备武器。</td>
+</tr>
+<tr>
+<td><code>RequireShield</code></td>
+<td>状态需要装备盾牌。</td>
+</tr>
+<tr>
+<td><code>SuperNoviceAngel</code></td>
+<td>超级新手天使给予的状态。</td>
+</tr>
+<tr>
+<td><code>TaekwonAngel</code></td>
+<td>跆拳天使给予的状态。</td>
+</tr>
+<tr>
+<td><code>RemoveFromHomOnWarp</code></td>
+<td>当传送或传送到另一张地图时，从生命体中删除状态。</td>
+</tr>
+<tr>
+<td><code>RemoveFromHomOnMapWarp</code></td>
+<td>当传送到另一张地图时，从生命体中删除状态。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="minduration"></a></p>
+<h2><code>MinDuration</code></h2>
+<p>状态阻力减少计算后的最短持续时间，以毫秒为单位。</p>
+<p><a id="minrate"></a></p>
+<h2><code>MinRate</code></h2>
+<p>状态抵抗减少计算后的最低成功率，为 <code>n/10000</code>。</p>
+<p><a id="fail"></a></p>
+<h2><code>Fail</code></h2>
+<p>导致状态无法激活的状态列表。</p>
+<p><a id="endonstart"></a></p>
+<h2><code>EndOnStart</code></h2>
+<p>如果状态激活则将结束的状态列表。</p>
+<p><a id="endreturn"></a></p>
+<h2><code>EndReturn</code></h2>
+<p>如果状态激活并且不会产生效果，则将结束的状态列表。</p>
+<p>此列表中检查的状态是在 <code>status_change_start</code>() 的开头完成的。如果此列表中至少有 1 状态
+被删除然后它将返回并且不检查其他任何内容。</p>
+<p><a id="endonend"></a></p>
+<h2><code>EndOnEnd</code></h2>
+<p>当状态变为非活动状态时将结束的状态列表。</p>
+<p><a id="script"></a></p>
+<h2><code>Script</code></h2>
+<p>开始状态更改时要执行的脚本。设置此项后，所有战斗相关状态都将重新计算，之后</p>
+<p>执行脚本。脚本化状态更改只能在玩家上启动。</p>
+<p><a id="notes"></a></p>
+<h2><code>Notes</code></h2>
+<p>默认情况下，状态为“增益效果”（未明确给出“减益效果”标志的状态），可通过 <code>map_quit</code> 与 <code>battle_config.debuff_on_logout</code> 组合删除。</p>
+<p><code>NoClearbuff</code> 标志可防止某些无法通过 <code>status_change_clear</code>、<code>status_change_clear_buffs</code>、<code>map_quit</code> 或其他方法删除的永久和非永久状态
+清算手段。
+函数 <code>status_change_clear_buffs</code> 由 <code>CG_TAROTCARD</code>、<code>RK_REFRESH</code>、<code>RK_LUXANIMA</code>、<code>CG_HERMODE</code>、<code>PA_GOSPEL</code> 和 <code>LG_INSPIRATION</code> 调用。</p>
+<pre><code class="language-text">CG_TAROTCARD and CG_HERMODE only remove buffs while PA_GOSPEL and LG_INSPIRATION remove buffs and debuffs.
+</code></pre>
+<pre><code class="language-text">RK_REFRESH and RK_LUXANIMA only remove statuses that have the Rem_On_Rerfresh or RemoveOnLuxAnima flag. Works just like SA_DISPELL, AB_CLEARANCE, RL_BANISHING_BUSTER that has the
+effect to remove buffs or debuffs.
+</code></pre>
+<p>---- 从源代码中删除了评论 ----</p>
+<ul>
+<li>Mado 免疫增加 AGI、风行、购物车提升等（上述其他）[Ind]</li>
+<li>购物车加速不会受到缓慢宽限的影响。假设如果玩家首先获得慢速宽限，则购物车提升会失败，因为购物车提升不会取消慢速宽限效果
+http://irowiki.org/wiki/Cart_Boost_%28Genetic%29（查看日期：2014-01-26）
+http://irowiki.org/wiki/Cart_Boost（查看日期：2014-01-26）</li>
+<li><code>kRO</code> 更新 2014-02-12：不能与白金改变和疯狂消除器堆叠（以及其他？）[Cydh]</li>
+<li><code>SC_BERSERK</code>、<code>SC_SATURDAYNIGHTFEVER</code> 和 <code>SC__BLOODYLUST</code> 都像狂暴一样，不会互相重叠。</li>
+<li><code>SC_STONE</code>、<code>SC_FREEZE</code>、<code>SC_DEEPSLEEP</code>、<code>SC_SLEEP</code>、<code>SC_STUN</code>、<code>SC_FREEZING</code> 和 <code>SC_CRYSTALIZE</code> 无法覆盖其他 opt1 状态更改。 [斯科特克斯]
+<code>TODO</code>：具有 <code>OPT1</code> 的 <code>SC</code>：<code>SC_STONE</code>、<code>SC_FREEZE</code>、<code>SC_STUN</code>、<code>SC_SLEEP</code>、<code>SC_BURNING</code>、<code>SC_WHITEIMPRISON</code>、<code>SC_CRYSTALIZE</code></li>
+<li>如果处于温暖状态，则免疫冰冻和冰冻状态。 [乔比]</li>
+<li>据 Vicious 报道，<code>SC_ONEHAND</code> 消除了 ASPD 药水效果。 [斯科特克斯]</li>
+<li><code>SC_ALL_RIDING</code>。已经装好了，直接卸吧。</li>
+<li><code>SC_GN_CARTBOOST</code> <code>andSC_CARTBOOST</code> 取消减少 AGI，但不再生效 [Skotlex]</li>
+</ul>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="skill_db.html"><small>上一篇</small>技能数据库结构</a><a href="model/index.html"><small>下一篇</small>数据库关系模型与源码类图</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">19 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#status">Status</a></li><li class="ra-toc-level-2"><a href="#icon">Icon</a></li><li class="ra-toc-level-2"><a href="#durationlookup">DurationLookup</a></li><li class="ra-toc-level-2"><a href="#states">States</a></li><li class="ra-toc-level-2"><a href="#calcflags">CalcFlags</a></li><li class="ra-toc-level-2"><a href="#opt1">Opt1</a></li><li class="ra-toc-level-2"><a href="#opt2">Opt2</a></li><li class="ra-toc-level-2"><a href="#opt3">Opt3</a></li><li class="ra-toc-level-2"><a href="#options">Options</a></li><li class="ra-toc-level-2"><a href="#flags">Flags</a></li><li class="ra-toc-level-2"><a href="#minduration">MinDuration</a></li><li class="ra-toc-level-2"><a href="#minrate">MinRate</a></li><li class="ra-toc-level-2"><a href="#fail">Fail</a></li><li class="ra-toc-level-2"><a href="#endonstart">EndOnStart</a></li><li class="ra-toc-level-2"><a href="#endreturn">EndReturn</a></li><li class="ra-toc-level-2"><a href="#endonend">EndOnEnd</a></li><li class="ra-toc-level-2"><a href="#script">Script</a></li><li class="ra-toc-level-2"><a href="#notes">Notes</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

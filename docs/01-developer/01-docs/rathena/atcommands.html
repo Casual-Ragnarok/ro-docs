@@ -1,0 +1,2038 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GM 与玩家命令参考，随缘仙境 rAthena 中文开发文档。">
+<title>GM 与玩家命令参考 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html" aria-current="page">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="gm-与玩家命令参考">GM 与玩家命令参考</h1>
+<p>原文：<a href="atcommands.txt">atcommands.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20171011</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<details>
+<summary>展开目录（229 项）</summary>
+<ul>
+<li><a href="#cmd-version"><code>version</code></a></li>
+<li><a href="#cmd-rates"><code>rates</code></a></li>
+<li><a href="#cmd-time"><code>time</code></a></li>
+<li><a href="#cmd-uptime"><code>uptime</code></a></li>
+<li><a href="#cmd-refresh"><code>refresh</code> / <code>refreshall</code></a></li>
+<li><a href="#cmd-showexp"><code>showexp</code></a></li>
+<li><a href="#cmd-showzeny"><code>showzeny</code></a></li>
+<li><a href="#cmd-showdelay"><code>showdelay</code></a></li>
+<li><a href="#cmd-noask"><code>noask</code></a></li>
+<li><a href="#cmd-noks"><code>noks</code></a></li>
+<li><a href="#cmd-font"><code>font</code></a></li>
+<li><a href="#cmd-agitstart"><code>agitstart</code> / <code>agitend</code></a></li>
+<li><a href="#cmd-agitstart2"><code>agitstart2</code> / <code>agitend2</code></a></li>
+<li><a href="#cmd-agitstart3"><code>agitstart3</code> / <code>agitend3</code></a></li>
+<li><a href="#cmd-pvpon"><code>pvpon</code> / <code>pvpoff</code></a></li>
+<li><a href="#cmd-gvgon"><code>gvgon</code> / <code>gvgoff</code></a></li>
+<li><a href="#cmd-skillon"><code>skillon</code> / <code>skilloff</code></a></li>
+<li><a href="#cmd-allowks"><code>allowks</code></a></li>
+<li><a href="#cmd-day"><code>day</code> / <code>night</code></a></li>
+<li><a href="#cmd-sound"><code>sound</code></a></li>
+<li><a href="#cmd-snow"><code>snow</code> / <code>clouds</code> / <code>clouds2</code> / <code>fog</code> / <code>fireworks</code> / <code>sakura</code> / <code>leaves</code></a></li>
+<li><a href="#cmd-clearweather"><code>clearweather</code></a></li>
+<li><a href="#cmd-mapflag"><code>mapflag</code></a></li>
+<li><a href="#cmd-addwarp"><code>addwarp</code></a></li>
+<li><a href="#cmd-addwarp-2"><code>addwarp</code></a></li>
+<li><a href="#cmd-effect"><code>effect</code></a></li>
+<li><a href="#cmd-misceffect"><code>misceffect</code></a></li>
+<li><a href="#cmd-displayskill"><code>displayskill</code></a></li>
+<li><a href="#cmd-option"><code>option</code></a></li>
+<li><a href="#cmd-displaystatus"><code>displaystatus</code></a></li>
+<li><a href="#cmd-send"><code>send</code></a></li>
+<li><a href="#cmd-mapinfo"><code>mapinfo</code></a></li>
+<li><a href="#cmd-gat"><code>gat</code></a></li>
+<li><a href="#cmd-showrate"><code>showrate</code></a></li>
+<li><a href="#cmd-mobinfo"><code>mobinfo</code></a></li>
+<li><a href="#cmd-mobinfo-2"><code>mobinfo</code></a></li>
+<li><a href="#cmd-iteminfo"><code>iteminfo</code></a></li>
+<li><a href="#cmd-iteminfo-2"><code>iteminfo</code></a></li>
+<li><a href="#cmd-whodrops"><code>whodrops</code></a></li>
+<li><a href="#cmd-autoloot"><code>autoloot</code></a></li>
+<li><a href="#cmd-alootid"><code>alootid</code> / <code>alootid</code></a></li>
+<li><a href="#cmd-autoloottype"><code>autoloottype</code> / <code>autoloottype</code></a></li>
+<li><a href="#cmd-mobsearch"><code>mobsearch</code></a></li>
+<li><a href="#cmd-idsearch"><code>idsearch</code></a></li>
+<li><a href="#cmd-showmobs"><code>showmobs</code></a></li>
+<li><a href="#cmd-whereis"><code>whereis</code></a></li>
+<li><a href="#cmd-skillid"><code>skillid</code></a></li>
+<li><a href="#cmd-skilltree"><code>skilltree</code></a></li>
+<li><a href="#cmd-questskill"><code>questskill</code> / <code>lostskill</code></a></li>
+<li><a href="#cmd-useskill"><code>useskill</code></a></li>
+<li><a href="#cmd-useskill-2"><code>useskill</code></a></li>
+<li><a href="#cmd-commands"><code>commands</code></a></li>
+<li><a href="#cmd-charcommands"><code>charcommands</code></a></li>
+<li><a href="#cmd-help"><code>help</code></a></li>
+<li><a href="#cmd-exp"><code>exp</code></a></li>
+<li><a href="#cmd-stats"><code>stats</code></a></li>
+<li><a href="#cmd-storagelist"><code>storagelist</code></a></li>
+<li><a href="#cmd-cartlist"><code>cartlist</code></a></li>
+<li><a href="#cmd-itemlist"><code>itemlist</code></a></li>
+<li><a href="#cmd-who"><code>who</code> / <code>who2</code> / <code>who3</code></a></li>
+<li><a href="#cmd-who-2"><code>who</code> / <code>who2</code> / <code>who3</code> / <code>whomap</code> / <code>whomap2</code> / <code>whomap3</code></a></li>
+<li><a href="#cmd-whomap"><code>whomap</code> / <code>whomap2</code> / <code>whomap3</code> / <code>whogm</code></a></li>
+<li><a href="#cmd-users"><code>users</code></a></li>
+<li><a href="#cmd-where"><code>where</code></a></li>
+<li><a href="#cmd-jailtime"><code>jailtime</code></a></li>
+<li><a href="#cmd-accinfo"><code>accinfo</code></a></li>
+<li><a href="#cmd-accinfo-2"><code>accinfo</code></a></li>
+<li><a href="#cmd-me"><code>me</code></a></li>
+<li><a href="#cmd-storage"><code>storage</code></a></li>
+<li><a href="#cmd-mail"><code>mail</code></a></li>
+<li><a href="#cmd-auction"><code>auction</code></a></li>
+<li><a href="#cmd-identify"><code>identify</code> / <code>identifyall</code></a></li>
+<li><a href="#cmd-identifyall"><code>identifyall</code> / <code>trade</code></a></li>
+<li><a href="#cmd-autotrade"><code>autotrade</code></a></li>
+<li><a href="#cmd-monster"><code>monster</code></a></li>
+<li><a href="#cmd-monstersmall"><code>monstersmall</code> / <code>monsterbig</code></a></li>
+<li><a href="#cmd-summon"><code>summon</code></a></li>
+<li><a href="#cmd-clone"><code>clone</code> / <code>slaveclone</code> / <code>evilclone</code></a></li>
+<li><a href="#cmd-clone-2"><code>clone</code> / <code>slaveclone</code> / <code>evilclone</code> / <code>item</code></a></li>
+<li><a href="#cmd-item2"><code>item2</code></a></li>
+<li><a href="#cmd-itembound"><code>itembound</code> / <code>itembound2</code></a></li>
+<li><a href="#cmd-delitem"><code>delitem</code></a></li>
+<li><a href="#cmd-produce"><code>produce</code></a></li>
+<li><a href="#cmd-produce-2"><code>produce</code></a></li>
+<li><a href="#cmd-refine"><code>refine</code></a></li>
+<li><a href="#cmd-grade"><code>grade</code></a></li>
+<li><a href="#cmd-repairall"><code>repairall</code></a></li>
+<li><a href="#cmd-dropall"><code>dropall</code></a></li>
+<li><a href="#cmd-dropall-2"><code>dropall</code> / <code>stockall</code></a></li>
+<li><a href="#cmd-stockall"><code>stockall</code> / <code>storeall</code></a></li>
+<li><a href="#cmd-itemreset"><code>itemreset</code></a></li>
+<li><a href="#cmd-clearstorage"><code>clearstorage</code> / <code>cleargstorage</code></a></li>
+<li><a href="#cmd-clearcart"><code>clearcart</code></a></li>
+<li><a href="#cmd-cleanarea"><code>cleanarea</code> / <code>cleanmap</code></a></li>
+<li><a href="#cmd-save"><code>save</code></a></li>
+<li><a href="#cmd-memo"><code>memo</code></a></li>
+<li><a href="#cmd-load"><code>load</code></a></li>
+<li><a href="#cmd-jump"><code>jump</code></a></li>
+<li><a href="#cmd-go"><code>go</code></a></li>
+<li><a href="#cmd-warp"><code>warp</code></a></li>
+<li><a href="#cmd-jumpto"><code>jumpto</code></a></li>
+<li><a href="#cmd-follow"><code>follow</code></a></li>
+<li><a href="#cmd-recall"><code>recall</code></a></li>
+<li><a href="#cmd-recallall"><code>recallall</code></a></li>
+<li><a href="#cmd-tonpc"><code>tonpc</code></a></li>
+<li><a href="#cmd-killer"><code>killer</code></a></li>
+<li><a href="#cmd-killable"><code>killable</code></a></li>
+<li><a href="#cmd-blvl"><code>blvl</code> / <code>jlvl</code></a></li>
+<li><a href="#cmd-str"><code>str</code> / <code>agi</code> / <code>vit</code> / <code>int</code> / <code>dex</code> / <code>luk</code></a></li>
+<li><a href="#cmd-allstats"><code>allstats</code></a></li>
+<li><a href="#cmd-allskill"><code>allskill</code></a></li>
+<li><a href="#cmd-stpoint"><code>stpoint</code> / <code>skpoint</code></a></li>
+<li><a href="#cmd-resetstat"><code>resetstat</code></a></li>
+<li><a href="#cmd-resetskill"><code>resetskill</code></a></li>
+<li><a href="#cmd-reset"><code>reset</code></a></li>
+<li><a href="#cmd-feelreset"><code>feelreset</code></a></li>
+<li><a href="#cmd-hatereset"><code>hatereset</code></a></li>
+<li><a href="#cmd-jobchange"><code>jobchange</code> / <code>jobchange</code></a></li>
+<li><a href="#cmd-speed"><code>speed</code></a></li>
+<li><a href="#cmd-spiritball"><code>spiritball</code></a></li>
+<li><a href="#cmd-soulball"><code>soulball</code></a></li>
+<li><a href="#cmd-mount"><code>mount</code> / <code>mount</code> / <code>mount2</code></a></li>
+<li><a href="#cmd-zeny"><code>zeny</code></a></li>
+<li><a href="#cmd-cash"><code>cash</code></a></li>
+<li><a href="#cmd-points"><code>points</code></a></li>
+<li><a href="#cmd-model"><code>model</code> / <code>hairstyle</code> / <code>haircolor</code> / <code>dye</code> / <code>bodystyle</code></a></li>
+<li><a href="#cmd-changelook"><code>changelook</code></a></li>
+<li><a href="#cmd-costume"><code>costume</code></a></li>
+<li><a href="#cmd-changedress"><code>changedress</code></a></li>
+<li><a href="#cmd-fakename"><code>fakename</code></a></li>
+<li><a href="#cmd-size"><code>size</code> / <code>sizeall</code></a></li>
+<li><a href="#cmd-duel"><code>duel</code> / <code>duel</code> / <code>invite</code> / <code>accept</code> / <code>reject</code> / <code>leave</code></a></li>
+<li><a href="#cmd-heal"><code>heal</code></a></li>
+<li><a href="#cmd-alive"><code>alive</code> / <code>raisemap</code> / <code>raise</code></a></li>
+<li><a href="#cmd-alive-2"><code>alive</code> / <code>raisemap</code> / <code>raise</code> / <code>disguise</code> / <code>undisguise</code> / <code>disguiseall</code> / <code>undisguiseall</code></a></li>
+<li><a href="#cmd-monsterignore"><code>monsterignore</code></a></li>
+<li><a href="#cmd-hide"><code>hide</code></a></li>
+<li><a href="#cmd-npctalk"><code>npctalk</code></a></li>
+<li><a href="#cmd-vip"><code>vip</code></a></li>
+<li><a href="#cmd-vip-2"><code>vip</code></a></li>
+<li><a href="#cmd-fullstrip"><code>fullstrip</code></a></li>
+<li><a href="#cmd-cart"><code>cart</code></a></li>
+<li><a href="#cmd-cloneequip"><code>cloneequip</code> / <code>cloneequip</code></a></li>
+<li><a href="#cmd-clonestat"><code>clonestat</code> / <code>clonestat</code></a></li>
+<li><a href="#cmd-limitedsale"><code>limitedsale</code></a></li>
+<li><a href="#cmd-camerainfo"><code>camerainfo</code></a></li>
+<li><a href="#cmd-enchantgradeui"><code>enchantgradeui</code></a></li>
+<li><a href="#cmd-setcard"><code>setcard</code></a></li>
+<li><a href="#cmd-resetcooltime"><code>resetcooltime</code></a></li>
+<li><a href="#cmd-langtype"><code>langtype</code></a></li>
+<li><a href="#cmd-email"><code>email</code></a></li>
+<li><a href="#cmd-email-2"><code>email</code></a></li>
+<li><a href="#cmd-changesex"><code>changesex</code></a></li>
+<li><a href="#cmd-changecharsex"><code>changecharsex</code></a></li>
+<li><a href="#cmd-marry"><code>marry</code> / <code>divorce</code></a></li>
+<li><a href="#cmd-adopt"><code>adopt</code></a></li>
+<li><a href="#cmd-refineui"><code>refineui</code></a></li>
+<li><a href="#cmd-stylist"><code>stylist</code></a></li>
+<li><a href="#cmd-request"><code>request</code></a></li>
+<li><a href="#cmd-gmotd"><code>gmotd</code></a></li>
+<li><a href="#cmd-broadcast"><code>broadcast</code></a></li>
+<li><a href="#cmd-localbroadcast"><code>localbroadcast</code></a></li>
+<li><a href="#cmd-broadcast-2"><code>broadcast</code> / <code>localbroadcast</code> / <code>kami</code> / <code>kamib</code> / <code>kamic</code> / <code>lkami</code></a></li>
+<li><a href="#cmd-kami"><code>kami</code> / <code>kamib</code> / <code>kamic</code> / <code>lkami</code></a></li>
+<li><a href="#cmd-kamic"><code>kamic</code> / <code>killmonster</code> / <code>killmonster2</code></a></li>
+<li><a href="#cmd-kill"><code>kill</code> / <code>nuke</code> / <code>doommap</code> / <code>doom</code></a></li>
+<li><a href="#cmd-kill-2"><code>kill</code> / <code>nuke</code> / <code>doommap</code> / <code>doom</code> / <code>mute</code> / <code>mutearea</code> / <code>unmute</code></a></li>
+<li><a href="#cmd-mutearea"><code>mutearea</code> / <code>jail</code> / <code>jailfor</code> / <code>unjail</code></a></li>
+<li><a href="#cmd-kick"><code>kick</code></a></li>
+<li><a href="#cmd-kickall"><code>kickall</code></a></li>
+<li><a href="#cmd-ban"><code>ban</code> / <code>unban</code></a></li>
+<li><a href="#cmd-ban-2"><code>ban</code></a></li>
+<li><a href="#cmd-block"><code>block</code> / <code>unblock</code></a></li>
+<li><a href="#cmd-charban"><code>charban</code> / <code>charunban</code></a></li>
+<li><a href="#cmd-charban-2"><code>charban</code></a></li>
+<li><a href="#cmd-mapexit"><code>mapexit</code></a></li>
+<li><a href="#cmd-reload"><code>reload</code> / <code>reloadatcommand</code> / <code>reloadbattleconf</code> / <code>reloadinstancedb</code> / <code>reloaditemdb</code> / <code>reloadmobdb</code> / <code>reloadmotd</code> / <code>reloadmsgconf</code> / <code>reloadpcdb</code> / <code>reloadquestdb</code> / <code>reloadscript</code> / <code>reloadskilldb</code> / <code>reloadstatusdb</code> / <code>reloadachievementdb</code> / <code>reloadattendancedb</code> / <code>reloadbarterdb</code></a></li>
+<li><a href="#cmd-set"><code>set</code></a></li>
+<li><a href="#cmd-setbattleflag"><code>setbattleflag</code></a></li>
+<li><a href="#cmd-adjgroup"><code>adjgroup</code></a></li>
+<li><a href="#cmd-addperm"><code>addperm</code> / <code>rmvperm</code></a></li>
+<li><a href="#cmd-npcmove"><code>npcmove</code></a></li>
+<li><a href="#cmd-hidenpc"><code>hidenpc</code> / <code>shownpc</code></a></li>
+<li><a href="#cmd-loadnpc"><code>loadnpc</code></a></li>
+<li><a href="#cmd-loadnpc-2"><code>loadnpc</code> / <code>unloadnpc</code></a></li>
+<li><a href="#cmd-unloadnpc"><code>unloadnpc</code> / <code>unloadnpcfile</code></a></li>
+<li><a href="#cmd-unloadnpcfile"><code>unloadnpcfile</code> / <code>reloadnpcfile</code></a></li>
+<li><a href="#cmd-reloadnpcfile"><code>reloadnpcfile</code></a></li>
+<li><a href="#cmd-party"><code>party</code></a></li>
+<li><a href="#cmd-partyoption"><code>partyoption</code></a></li>
+<li><a href="#cmd-changeleader"><code>changeleader</code></a></li>
+<li><a href="#cmd-partyrecall"><code>partyrecall</code></a></li>
+<li><a href="#cmd-partyspy"><code>partyspy</code></a></li>
+<li><a href="#cmd-partysharelvl"><code>partysharelvl</code></a></li>
+<li><a href="#cmd-guild"><code>guild</code></a></li>
+<li><a href="#cmd-breakguild"><code>breakguild</code></a></li>
+<li><a href="#cmd-changegm"><code>changegm</code></a></li>
+<li><a href="#cmd-guildstorage"><code>guildstorage</code></a></li>
+<li><a href="#cmd-glvl"><code>glvl</code></a></li>
+<li><a href="#cmd-disguiseguild"><code>disguiseguild</code> / <code>undisguiseguild</code></a></li>
+<li><a href="#cmd-sizeguild"><code>sizeguild</code></a></li>
+<li><a href="#cmd-guildrecall"><code>guildrecall</code></a></li>
+<li><a href="#cmd-guildspy"><code>guildspy</code></a></li>
+<li><a href="#cmd-makeegg"><code>makeegg</code></a></li>
+<li><a href="#cmd-hatch"><code>hatch</code></a></li>
+<li><a href="#cmd-pettalk"><code>pettalk</code></a></li>
+<li><a href="#cmd-petrename"><code>petrename</code></a></li>
+<li><a href="#cmd-petfriendly"><code>petfriendly</code></a></li>
+<li><a href="#cmd-pethungry"><code>pethungry</code></a></li>
+<li><a href="#cmd-makehomun"><code>makehomun</code></a></li>
+<li><a href="#cmd-homevolution"><code>homevolution</code> / <code>hommutate</code></a></li>
+<li><a href="#cmd-hominfo"><code>hominfo</code> / <code>homstats</code></a></li>
+<li><a href="#cmd-homshuffle"><code>homshuffle</code></a></li>
+<li><a href="#cmd-homtalk"><code>homtalk</code></a></li>
+<li><a href="#cmd-homlevel"><code>homlevel</code></a></li>
+<li><a href="#cmd-homfriendly"><code>homfriendly</code></a></li>
+<li><a href="#cmd-homhungry"><code>homhungry</code></a></li>
+<li><a href="#cmd-join"><code>join</code> / <code>channel</code></a></li>
+<li><a href="#cmd-channel"><code>channel</code></a></li>
+<li><a href="#cmd-channel-2"><code>channel</code></a></li>
+<li><a href="#cmd-channel-3"><code>channel</code></a></li>
+<li><a href="#cmd-channel-4"><code>channel</code> / <code>channel</code> / <code>channel</code></a></li>
+<li><a href="#cmd-fontcolor"><code>fontcolor</code></a></li>
+<li><a href="#cmd-channel-5"><code>channel</code></a></li>
+<li><a href="#cmd-channel-6"><code>channel</code></a></li>
+<li><a href="#cmd-channel-7"><code>channel</code> / <code>channel</code> / <code>channel</code> / <code>channel</code></a></li>
+<li><a href="#cmd-channel-8"><code>channel</code> / <code>channel</code></a></li>
+<li><a href="#cmd-setquest"><code>setquest</code> / <code>erasequest</code> / <code>completequest</code> / <code>checkquest</code></a></li>
+<li><a href="#cmd-clanspy"><code>clanspy</code></a></li>
+</ul>
+</details>
+<p>游戏内命令及其功能列表。</p>
+<p>该文件描述了游戏中命令的用法并假设
+<code>/conf/atcommand_athena.conf</code> 具有以下内容：
+<code>atcommand_symbol</code> : <code>@</code>
+<code>charcommand_symbol</code>：<code>#</code></p>
+<p>某些命令不能从控制台或脚本命令使用，以防止地图服务器崩溃。
+有关受限命令，请参阅 <code>atcommand.cpp</code>::<code>atcommand_basecommands</code>。如果有请告诉我们
+其他导致地图服务器崩溃的 atcommand 由控制台或脚本命令执行。</p>
+<p>要搜索命令，请在命令名称前写入 <code>@</code>（例如 <code>@commands</code>）。
+该文件的格式如下：
+1。系统命令
+2。数据库命令
+3。 玩家信息命令
+4。动作命令
+5。行政命令
+6。 队伍命令
+7。 公会命令
+8。 宠物命令
+9。 生命体命令
+10。通道命令
+11。 宗族命令</p>
+<table>
+<thead>
+<tr>
+<th>1。系统命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-version"></a></p>
+<h3><code>version</code></h3>
+<pre><code class="language-text">@version
+</code></pre>
+<p>显示服务器的 <code>SVN</code> 版本。</p>
+<p><a id="cmd-rates"></a></p>
+<h3><code>rates</code></h3>
+<pre><code class="language-text">@rates
+</code></pre>
+<p>显示服务器速率。</p>
+<p>输出示例：
+经验倍率：基础 1.00x / 职业 1.00x
+普通掉落倍率：通用1.00x / 治疗1.00x / 可用1.00x 装备 1.00x / 卡1.00x
+Boss 掉落倍率：普通 1.00x / 治疗 1.00x / 可用 1.00x 装备 1.00x / 卡 1.00x
+其他掉落倍率：<code>MvP</code> 1.00x / 卡式1.00x / 宝藏1.00x</p>
+<p><a id="cmd-time"></a></p>
+<h3><code>time</code></h3>
+<pre><code class="language-text">@time
+</code></pre>
+<p>显示本地服务器时间以及 <code>day/night</code> 信息。</p>
+<p><a id="cmd-uptime"></a></p>
+<h3><code>uptime</code></h3>
+<pre><code class="language-text">@uptime
+</code></pre>
+<p>显示自上次地图服务器重新启动以来服务器的正常运行时间。</p>
+<p>输出示例：
+服务器正常运行时间：3 天，8 小时，6 分钟，4 秒。</p>
+<p><a id="cmd-refresh"></a></p>
+<h3><code>refresh</code> / <code>refreshall</code></h3>
+<pre><code class="language-text">@refresh
+@refreshall
+</code></pre>
+<p>将客户端上的玩家位置与服务器上存储的位置进行同步。
+此外，<code>@refreshall</code> 将刷新所有在线玩家。</p>
+<p><a id="cmd-showexp"></a></p>
+<h3><code>showexp</code></h3>
+<pre><code class="language-text">@showexp
+</code></pre>
+<p>切换经验增益消息的显示。</p>
+<p><a id="cmd-showzeny"></a></p>
+<h3><code>showzeny</code></h3>
+<pre><code class="language-text">@showzeny
+</code></pre>
+<p>切换 Zeny 增益消息的显示。
+被魔物删除的 Zeny 的配置位于 <code>/conf/battle/monster.conf</code> 中：
+<code>zeny_from_mobs</code>：是的</p>
+<p><a id="cmd-showdelay"></a></p>
+<h3><code>showdelay</code></h3>
+<pre><code class="language-text">@showdelay
+</code></pre>
+<p>显示或隐藏红色“无法使用技能”消息。</p>
+<p>输出示例：
+[风暴阵风]无法使用技能。</p>
+<p><a id="cmd-noask"></a></p>
+<h3><code>noask</code></h3>
+<pre><code class="language-text">@noask
+</code></pre>
+<p>切换自动拒绝交易和邀请。</p>
+<p><a id="cmd-noks"></a></p>
+<h3><code>noks</code></h3>
+<pre><code class="language-text">@noks
+</code></pre>
+<p>切换杀戮窃取保护。</p>
+<p><a id="cmd-font"></a></p>
+<h3><code>font</code></h3>
+<pre><code class="language-text">@font &lt;type 0-9&gt;
+</code></pre>
+<p>设置客户端字体。</p>
+<p>可用类型：
+-- 0：默认
+-- 1: <code>RixLoveangel</code>
+-- 2: <code>RixSquirrel</code>
+-- 3：NHCgogo
+-- 4: <code>RixDiary</code>
+-- 5: <code>RixMiniHeart</code>
+-- 6: <code>RixFreshman</code>
+-- 7: <code>RixKid</code>
+-- 8: <code>RixMagic</code>
+-- 9: <code>RixJJangu</code></p>
+<p><a id="cmd-agitstart"></a></p>
+<h3><code>agitstart</code> / <code>agitend</code></h3>
+<pre><code class="language-text">@agitstart
+@agitend
+</code></pre>
+<p>通过调用带有以下命令的脚本来开始或结束帝国之战 [<code>FE</code>]
+<code>OnAgitStart/OnAgitEnd</code> 标签。</p>
+<p><a id="cmd-agitstart2"></a></p>
+<h3><code>agitstart2</code> / <code>agitend2</code></h3>
+<pre><code class="language-text">@agitstart2
+@agitend2
+</code></pre>
+<p>通过调用带有以下命令的脚本来开始或结束帝国之战 [<code>SE</code>]
+<code>OnAgitStart2/OnAgitEnd2</code> 标签。</p>
+<p><a id="cmd-agitstart3"></a></p>
+<h3><code>agitstart3</code> / <code>agitend3</code></h3>
+<pre><code class="language-text">@agitstart3
+@agitend3
+</code></pre>
+<p>通过调用带有以下命令的脚本来开始或结束帝国之战 [<code>TE</code>]
+<code>OnAgitStart3/OnAgitEnd3</code> 标签。</p>
+<p><a id="cmd-pvpon"></a></p>
+<h3><code>pvpon</code> / <code>pvpoff</code></h3>
+<pre><code class="language-text">@pvpon
+@pvpoff
+</code></pre>
+<p>在地图上启用或禁用 <code>PvP</code>（玩家与玩家）模式。</p>
+<p><a id="cmd-gvgon"></a></p>
+<h3><code>gvgon</code> / <code>gvgoff</code></h3>
+<pre><code class="language-text">@gvgon
+@gvgoff
+</code></pre>
+<p>在地图上启用或禁用 <code>GvG</code>（公会与公会）模式。</p>
+<p><a id="cmd-skillon"></a></p>
+<h3><code>skillon</code> / <code>skilloff</code></h3>
+<pre><code class="language-text">@skillon
+@skilloff
+</code></pre>
+<p>启用或禁用地图上的技能使用。</p>
+<p><a id="cmd-allowks"></a></p>
+<h3><code>allowks</code></h3>
+<pre><code class="language-text">@allowks
+</code></pre>
+<p>切换地图上的杀戮窃取保护。</p>
+<p><a id="cmd-day"></a></p>
+<h3><code>day</code> / <code>night</code></h3>
+<pre><code class="language-text">@day
+@night
+</code></pre>
+<p>将服务器设置为白天或夜间模式。</p>
+<p><a id="cmd-sound"></a></p>
+<h3><code>sound</code></h3>
+<pre><code class="language-text">@sound &lt;filename&gt;
+</code></pre>
+<p>播放指定的声音。</p>
+<p><a id="cmd-snow"></a></p>
+<h3><code>snow</code> / <code>clouds</code> / <code>clouds2</code> / <code>fog</code> / <code>fireworks</code> / <code>sakura</code> / <code>leaves</code></h3>
+<pre><code class="language-text">@snow
+@clouds
+@clouds2
+@fog
+@fireworks
+@sakura
+@leaves
+</code></pre>
+<p>切换地图上的天气效果。</p>
+<p><a id="cmd-clearweather"></a></p>
+<h3><code>clearweather</code></h3>
+<pre><code class="language-text">@clearweather
+</code></pre>
+<p>停止所有天气影响。可能需要更改地图或 <code>@refresh</code>
+以达到停止客户端的效果。</p>
+<p><a id="cmd-mapflag"></a></p>
+<h3><code>mapflag</code></h3>
+<pre><code class="language-text">@mapflag &lt;flag&gt; &lt;value 0-1&gt;
+</code></pre>
+<p>为当前地图设置地图标志（1 = 开，0 = 关）。</p>
+<p><a id="cmd-addwarp"></a></p>
+<h3><code>addwarp</code></h3>
+<pre><code class="language-text">@addwarp &lt;map&gt; &lt;x&gt; &lt;y&gt; &lt;npc name&gt;
+</code></pre>
+<p>在角色的当前坐标上创建一个传送传送门，该传送门将持续到下次重新启动。
+name 参数是强制性的，如果它已经存在，服务器将自动分配一个名称，
+并且只会在聊天窗口中显示一次。</p>
+<p>示例：</p>
+<p><a id="cmd-addwarp-2"></a></p>
+<h3><code>addwarp</code></h3>
+<pre><code class="language-text">@addwarp prontera 50 50 my_warp_sample
+</code></pre>
+<p><code>Output</code>：
+创建新传送 <code>NPC</code> <code>my_warp_sample</code>。</p>
+<p><a id="cmd-effect"></a></p>
+<h3><code>effect</code></h3>
+<pre><code class="language-text">@effect &lt;effect ID&gt;
+</code></pre>
+<p>在角色上或周围创建视觉效果。
+ID 列表和效果描述可以在 <code>/doc/effect_list.txt</code> 中找到。</p>
+<p><a id="cmd-misceffect"></a></p>
+<h3><code>misceffect</code></h3>
+<pre><code class="language-text">@misceffect &lt;effect ID&gt;
+</code></pre>
+<p>对角色产生一些视觉效果。
+可能的效果 ID：
+0 = 基本等级向上
+1 = 职业等级向上
+2 = 精炼失败
+3 = 精炼成功
+4 = 游戏结束
+5 = 药房成功
+6 = 药房失败
+7 = 基本等级 up（超级新手）
+8 = 职业等级 up（超级新手）
+9 = 基本等级向上（跆拳道）</p>
+<p><a id="cmd-displayskill"></a></p>
+<h3><code>displayskill</code></h3>
+<pre><code class="language-text">@displayskill &lt;skill ID&gt; {&lt;skill level&gt;}
+</code></pre>
+<p>显示技能的动画而不实际使用它（调试功能）。</p>
+<p><a id="cmd-option"></a></p>
+<h3><code>option</code></h3>
+<pre><code class="language-text">@option {&lt;param 1&gt; {&lt;param 2&gt; {&lt;param 3&gt;}}}
+</code></pre>
+<p>向已挂接角色添加视觉效果。
+如果未指定参数，将返回可用选项的列表。</p>
+<p><a id="cmd-displaystatus"></a></p>
+<h3><code>displaystatus</code></h3>
+<pre><code class="language-text">@displaystatus &lt;status type&gt; &lt;flag&gt; &lt;tick&gt; {&lt;val1&gt; {&lt;val2&gt; {&lt;val3&gt;}}}
+</code></pre>
+<p>显示状态更改而不真正应用它（调试功能）。</p>
+<p><a id="cmd-send"></a></p>
+<h3><code>send</code></h3>
+<pre><code class="language-text">@send &lt;Hex Number&gt; {&lt;value&gt;}
+</code></pre>
+<p>用于测试从客户端发送的数据包（调试功能）。
+<code>Value</code>: &lt;类型=B(默认),W,L&gt;<code>&lt;number&gt;</code> 或 <code>S&lt;length&gt;&lt;string&gt;</code></p>
+<p><a id="cmd-mapinfo"></a></p>
+<h3><code>mapinfo</code></h3>
+<pre><code class="language-text">@mapinfo {&lt;type 0-3&gt; {&lt;map&gt;}}
+</code></pre>
+<p>显示有关当前地图或指定地图的信息。</p>
+<p>可用类型：
+-- 0：一般信息和地图标志（始终显示）。
+-- 1: 玩家。
+-- 2: NPC。
+-- 3：聊天室。</p>
+<p>输出示例：
+------ 地图信息 ------
+地图名称: 普隆德拉 | 玩家在地图中：1 | NPC 在地图中：127 |地图中的聊天：0
+------ 地图标志 ------
+城镇地图
+自动交易启用
+<code>PvP</code> 标志：
+<code>GvG</code> 标志：
+传送标志：
+无经验处罚：开 |否 Zeny 处罚：开
+天气旗帜：显示夜间 |
+其他标志：<code>NoBranch</code> |重置 |
+其他标志：</p>
+<p><a id="cmd-gat"></a></p>
+<h3><code>gat</code></h3>
+<pre><code class="language-text">@gat
+</code></pre>
+<p>提供有关 <code>terrain/area</code> （调试函数）的信息。</p>
+<p>输出示例：
+prontera (x= 165, y= 202) 00 00 00 00 00
+prontera (x= 165, y= 201) 01 00 00 00 00
+prontera (x= 165, y= 200) 01 00 00 00 00
+prontera (x= 165, y= 199) 01 00 00 00 00
+prontera (x= 165, y= 198) 01 00 00 00 00</p>
+<p><a id="cmd-showrate"></a></p>
+<h3><code>showrate</code></h3>
+<pre><code class="language-text">@showrate
+</code></pre>
+<p>当 <code>VIP</code> 为启用时，每次玩家加载地图时都会显示费率信息。
+使用本命令禁用或启用该速率信息。</p>
+<table>
+<thead>
+<tr>
+<th>2。数据库命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-mobinfo"></a></p>
+<h3><code>mobinfo</code></h3>
+<pre><code class="language-text">@mobinfo &lt;mob name/ID&gt;
+</code></pre>
+<p>显示魔物信息（速率、属性、掉落、<code>MVP</code> 数据）。</p>
+<p>示例：</p>
+<p><a id="cmd-mobinfo-2"></a></p>
+<h3><code>mobinfo</code></h3>
+<pre><code class="language-text">@mobinfo Poring
+</code></pre>
+<p><code>Output</code>：
+魔物：“波林”/“波林”/“<code>PORING</code>”（1002）
+<code>Lv</code>: 1 <code>HP</code>:60 基础 <code>EXP</code>:27 职业 <code>EXP</code>:20 <code>HIT</code>:103 <code>FLEE</code>：183
+<code>DEF</code>:2 <code>MDEF</code>:5 <code>STR</code>:6 <code>AGI</code>:1 <code>VIT</code>:1 <code>INT</code>:1 <code>DEX</code>:6 <code>LUK</code>:5
+<code>ATK</code>:8~9 范围:1~10~12 尺寸:中种族:植物属性:水 (Lv:1)
+<code>Drops</code>：</p>
+<ul>
+<li>果冻 70.00% - 刀[4] 1.00% 等...</li>
+</ul>
+<p><a id="cmd-iteminfo"></a></p>
+<h3><code>iteminfo</code></h3>
+<pre><code class="language-text">@iteminfo &lt;item name/ID&gt;
+</code></pre>
+<p>显示道具信息（类型、价格、重量、掉落）。</p>
+<p>示例：</p>
+<p><a id="cmd-iteminfo-2"></a></p>
+<h3><code>iteminfo</code></h3>
+<pre><code class="language-text">@iteminfo Jellopy
+</code></pre>
+<p><code>Output</code>：
+道具: 'Jellopy'/'Jellopy'[0] (909) 类型：等 |额外效果：无
+<code>NPC</code> 买入：6z，卖出：3z |重量：1.0</p>
+<ul>
+<li>最大魔物下降变化：75.00%</li>
+</ul>
+<p><a id="cmd-whodrops"></a></p>
+<h3><code>whodrops</code></h3>
+<pre><code class="language-text">@whodrops &lt;item name/ID&gt;
+</code></pre>
+<p>显示删除指定道具的魔物列表。
+仅显示最高的掉落倍率。</p>
+<p><a id="cmd-autoloot"></a></p>
+<h3><code>autoloot</code></h3>
+<pre><code class="language-text">@autoloot {&lt;%&gt;}
+</code></pre>
+<p>启用或禁用从被杀死的魔物中自动掠夺道具。
+如果给出了百分比，则只有以该速率及以下速率掉落的道具才会被自动掠夺。</p>
+<p><a id="cmd-alootid"></a></p>
+<h3><code>alootid</code> / <code>alootid</code></h3>
+<pre><code class="language-text">@alootid &lt;+/- item name/ID&gt;
+@alootid reset
+</code></pre>
+<p>开始或停止自动掠夺指定的道具。
+输入“reset”将清除 autoloot 道具列表。
+默认情况下，10 道具可以一次性自动抢夺。</p>
+<p><a id="cmd-autoloottype"></a></p>
+<h3><code>autoloottype</code> / <code>autoloottype</code></h3>
+<pre><code class="language-text">@autoloottype &lt;+/- type name/ID&gt;
+@autoloottype reset
+</code></pre>
+<p>开始或停止自动掠夺指定的道具类型。
+类型列表：治疗= 0，可用= 2，等= 3，武器= 4，盔甲= 5，卡片= 6，petegg = 7，petarmor = 8，弹药= 10
+输入“reset”将清除 autoloot 道具列表。</p>
+<p><a id="cmd-mobsearch"></a></p>
+<h3><code>mobsearch</code></h3>
+<pre><code class="language-text">@mobsearch &lt;monster name&gt;
+</code></pre>
+<p>定位并显示当前地图上某个魔物的位置。</p>
+<p>输出示例：
+1[155:184] 波利
+2[154:188] 波利
+3[127:146] 波利</p>
+<p><a id="cmd-idsearch"></a></p>
+<h3><code>idsearch</code></h3>
+<pre><code class="language-text">@idsearch &lt;item name&gt;
+</code></pre>
+<p>按名称（或名称的一部分）查找道具。</p>
+<p><a id="cmd-showmobs"></a></p>
+<h3><code>showmobs</code></h3>
+<pre><code class="language-text">@showmobs &lt;monster name/ID&gt;
+</code></pre>
+<p>定位并显示小地图上某个魔物的位置。
+这显示为一个小的白色十字 (+)。</p>
+<p><a id="cmd-whereis"></a></p>
+<h3><code>whereis</code></h3>
+<pre><code class="language-text">@whereis
+</code></pre>
+<p>显示魔物通常生成的地图。
+这不包括脚本调用的魔物。</p>
+<p><a id="cmd-skillid"></a></p>
+<h3><code>skillid</code></h3>
+<pre><code class="language-text">@skillid &lt;skill name&gt;
+</code></pre>
+<p>按名称（或名称的一部分）查找技能。</p>
+<p><a id="cmd-skilltree"></a></p>
+<h3><code>skilltree</code></h3>
+<pre><code class="language-text">@skilltree &lt;skill ID&gt; &lt;target&gt;
+</code></pre>
+<p>列出在目标角色上获得指定技能的要求。</p>
+<p><a id="cmd-questskill"></a></p>
+<h3><code>questskill</code> / <code>lostskill</code></h3>
+<pre><code class="language-text">@questskill {&lt;skill ID&gt;}
+@lostskill {&lt;skill ID&gt;}
+</code></pre>
+<p>永久添加或删除指定的任务技能。
+如果未指定技能 <code>ID</code>，则将返回可用技能的列表。</p>
+<p><a id="cmd-useskill"></a></p>
+<h3><code>useskill</code></h3>
+<pre><code class="language-text">@useskill &lt;skill ID&gt; &lt;skill level&gt; &lt;target&gt;
+</code></pre>
+<p>施展指定技能。</p>
+<p>示例：</p>
+<p><a id="cmd-useskill-2"></a></p>
+<h3><code>useskill</code></h3>
+<pre><code class="language-text">@useskill 28 5 Char2
+</code></pre>
+<p>-&gt; 对玩家 Char2 施放等级 5 Heal</p>
+<table>
+<thead>
+<tr>
+<th>3。 玩家信息命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-commands"></a></p>
+<h3><code>commands</code></h3>
+<pre><code class="language-text">@commands
+</code></pre>
+<p>显示玩家可用的 @ 命令列表。</p>
+<p><a id="cmd-charcommands"></a></p>
+<h3><code>charcommands</code></h3>
+<pre><code class="language-text">@charcommands
+</code></pre>
+<p>显示玩家可用的 # 命令列表。</p>
+<p><a id="cmd-help"></a></p>
+<h3><code>help</code></h3>
+<pre><code class="language-text">@help &lt;command&gt;
+</code></pre>
+<p>显示指定命令的帮助消息。</p>
+<p><a id="cmd-exp"></a></p>
+<h3><code>exp</code></h3>
+<pre><code class="language-text">@exp
+</code></pre>
+<p>显示当前等级和 % 进度。</p>
+<p>输出示例：
+基本等级: 13 (3.323%) | 职业等级: 10 (0.000%)</p>
+<p><a id="cmd-stats"></a></p>
+<h3><code>stats</code></h3>
+<pre><code class="language-text">@stats
+</code></pre>
+<p>在聊天栏中显示已挂接玩家的统计信息。</p>
+<p><a id="cmd-storagelist"></a></p>
+<h3><code>storagelist</code></h3>
+<pre><code class="language-text">@storagelist &lt;player name&gt;
+</code></pre>
+<p>显示指定玩家的Kafra存储内容。</p>
+<p><a id="cmd-cartlist"></a></p>
+<h3><code>cartlist</code></h3>
+<pre><code class="language-text">@cartlist &lt;player name&gt;
+</code></pre>
+<p>显示指定玩家的购物车内容。</p>
+<p><a id="cmd-itemlist"></a></p>
+<h3><code>itemlist</code></h3>
+<pre><code class="language-text">@itemlist
+</code></pre>
+<p>显示已挂接玩家的背包内容。</p>
+<p><a id="cmd-who"></a></p>
+<h3><code>who</code> / <code>who2</code> / <code>who3</code></h3>
+<pre><code class="language-text">@who {&lt;filter&gt;}
+@who2 {&lt;filter&gt;}
+@who3 {&lt;filter&gt;}
+</code></pre>
+<p>返回在线字符的列表。
+如果给出了过滤器，则列表将仅限于包含过滤器字符串的名称。</p>
+<p><a id="cmd-who-2"></a></p>
+<h3><code>who</code> / <code>who2</code> / <code>who3</code> / <code>whomap</code> / <code>whomap2</code> / <code>whomap3</code></h3>
+<pre><code class="language-text">@who will also return character positions.
+@who2 will also return job classes.
+@who3 will also return parties/guilds.
+@whomap {&lt;map&gt;}
+@whomap2 {&lt;map&gt;}
+@whomap3 {&lt;map&gt;}
+</code></pre>
+<p>返回特定地图中的在线角色列表。
+如果给出了地图，则列表将限制为指定地图上的角色。</p>
+<p><a id="cmd-whomap"></a></p>
+<h3><code>whomap</code> / <code>whomap2</code> / <code>whomap3</code> / <code>whogm</code></h3>
+<pre><code class="language-text">@whomap will also return character positions.
+@whomap2 will also return job classes.
+@whomap3 will also return parties/guilds.
+@whogm {&lt;filter&gt;}
+</code></pre>
+<p>返回在线 GM 列表。
+如果给出了过滤器，则列表将仅限于包含过滤器字符串的名称。
+对于 <code>GM</code> 等级级别高于你的人，仅显示姓名。
+对于其余部分，本命令充当 <code>@who</code>+<code>@who2</code>+<code>@who3</code> 的组合。</p>
+<p><a id="cmd-users"></a></p>
+<h3><code>users</code></h3>
+<pre><code class="language-text">@users
+</code></pre>
+<p>显示每个地图的服务器上玩家的分布（每个地图上有玩家的百分比。）</p>
+<p>输出示例：
+<code>prontera</code>: 1 (50%)
+<code>prt_fild01</code>: 1 (50%)
+<code>all</code>：2</p>
+<p><a id="cmd-where"></a></p>
+<h3><code>where</code></h3>
+<pre><code class="language-text">@where &lt;player_name&gt;
+</code></pre>
+<p>在地图上找到玩家。 玩家必须在线。</p>
+<p><a id="cmd-jailtime"></a></p>
+<h3><code>jailtime</code></h3>
+<pre><code class="language-text">@jailtime
+</code></pre>
+<p>显示剩余的监禁时间。
+如果使用<code>@jail</code>，聊天窗口将显示“你已被无限期监禁”。</p>
+<p><a id="cmd-accinfo"></a></p>
+<h3><code>accinfo</code></h3>
+<pre><code class="language-text">@accinfo &lt;player name/account id&gt;
+</code></pre>
+<p>通过 <code>ID</code> 或角色名称搜索账号，并输出详细信息。
+仅会显示低于你的等级组的密码。
+要搜索部分名称，可以使用“%”作为通配符。</p>
+<p>示例：</p>
+<p><a id="cmd-accinfo-2"></a></p>
+<h3><code>accinfo</code></h3>
+<pre><code class="language-text">@accinfo Test%
+</code></pre>
+<p><code>Output</code>：
+-- 账号 2000001 --
+<code>User</code>：用户123 | <code>GM</code> 组：0 |状态：0
+<code>Password</code>：密码123
+账号电子邮件：a@a.com
+最后<code>IP</code>：127.0.0.1（未知）
+该用户已登录 27 次，最后一次是在 2012-11-24 17:29:07
+-- 角色详细信息 --
+[<code>Slot/CID:</code> <code>0/150001</code>] 测试 1 |高剑士 | 等级：<code>99/50</code> |关闭
+[<code>Slot/CID:</code> <code>1/150002</code>] 测试 2 |符文骑士| 等级：<code>150/50</code> |开</p>
+<table>
+<thead>
+<tr>
+<th>4。动作命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-me"></a></p>
+<h3><code>me</code></h3>
+<pre><code class="language-text">@me &lt;message&gt;
+</code></pre>
+<p>将文本显示为普通消息，格式为“<em>name <code>&lt;message&gt;</code></em>”，而不是“name: <code>&lt;message&gt;</code>”。</p>
+<p><a id="cmd-storage"></a></p>
+<h3><code>storage</code></h3>
+<pre><code class="language-text">@storage
+</code></pre>
+<p>打开你的 Kafra 存储。</p>
+<p><a id="cmd-mail"></a></p>
+<h3><code>mail</code></h3>
+<pre><code class="language-text">@mail
+</code></pre>
+<p>打开你的邮箱。</p>
+<p><a id="cmd-auction"></a></p>
+<h3><code>auction</code></h3>
+<pre><code class="language-text">@auction
+</code></pre>
+<p>打开拍卖窗口。</p>
+<p><a id="cmd-identify"></a></p>
+<h3><code>identify</code> / <code>identifyall</code></h3>
+<pre><code class="language-text">@identify
+@identifyall
+</code></pre>
+<p>如果背包中有任何未评估的道具，则打开“识别”窗口。</p>
+<p><a id="cmd-identifyall"></a></p>
+<h3><code>identifyall</code> / <code>trade</code></h3>
+<pre><code class="language-text">@identifyall will automatically identify all unappraised items in your inventory.
+@trade &lt;player name&gt;
+</code></pre>
+<p>打开具有指定玩家的交易窗口。</p>
+<p><a id="cmd-autotrade"></a></p>
+<h3><code>autotrade</code></h3>
+<pre><code class="language-text">@autotrade
+</code></pre>
+<p>允许你继续离线销售，然后注销。
+角色将继续售货，直到你再次登录该账号，
+所有道具均已售出，或者地图服务器关闭。</p>
+<p><a id="cmd-monster"></a></p>
+<h3><code>monster</code></h3>
+<pre><code class="language-text">@monster &lt;monster name/ID&gt; {&lt;amount&gt;}
+</code></pre>
+<p>/魔物 <code>&lt;monster name&gt;</code></p>
+<p><a id="cmd-monstersmall"></a></p>
+<h3><code>monstersmall</code> / <code>monsterbig</code></h3>
+<pre><code class="language-text">@monstersmall &lt;monster name/ID&gt; {&lt;amount&gt;}
+@monsterbig &lt;monster name/ID&gt; {&lt;amount&gt;}
+</code></pre>
+<p>生成指定的魔物。
+如果给出了一个数量，就会产生该数量。
+此外，可以调整魔物的大小。</p>
+<p><a id="cmd-summon"></a></p>
+<h3><code>summon</code></h3>
+<pre><code class="language-text">@summon &lt;monster name/ID&gt; {&lt;duration&gt;}
+</code></pre>
+<p>生成魔物将你视为主人。
+如果指定了持续时间，他们将一直陪伴你，直到持续时间结束。</p>
+<p><a id="cmd-clone"></a></p>
+<h3><code>clone</code> / <code>slaveclone</code> / <code>evilclone</code></h3>
+<pre><code class="language-text">@clone &lt;player name/ID&gt;
+@slaveclone &lt;player name/ID&gt;
+@evilclone &lt;player name/ID&gt;
+</code></pre>
+<p>生成指定玩家的克隆。</p>
+<p><a id="cmd-clone-2"></a></p>
+<h3><code>clone</code> / <code>slaveclone</code> / <code>evilclone</code> / <code>item</code></h3>
+<pre><code class="language-text">@clone will spawn a supportive clone.
+@slaveclone will spawn a supportive clone that follows the creator around.
+@evilclone will spawn an aggressive clone.
+@item &lt;item name/ID&gt;{:&lt;item name/ID&gt;:...} {&lt;amount&gt;}
+</code></pre>
+<p>/道具 <code>&lt;item name&gt;</code></p>
+<p>创建一个道具 （或多个道具）。</p>
+<p><a id="cmd-item2"></a></p>
+<h3><code>item2</code></h3>
+<pre><code class="language-text">@item2 &lt;item name/ID&gt; &lt;quantity&gt; &lt;identify_flag&gt; &lt;refine&gt; &lt;attribute&gt; &lt;card1&gt; &lt;card2&gt; &lt;card3&gt; &lt;card4&gt;
+</code></pre>
+<p>使用给定参数创建道具 （“卡”可以是任何道具）。
+<code>identify_flag</code>: 0 = 未鉴定, 1 = 已鉴定
+<code>attribute</code>：0 = 未损坏，1 = 损坏</p>
+<p><a id="cmd-itembound"></a></p>
+<h3><code>itembound</code> / <code>itembound2</code></h3>
+<pre><code class="language-text">@itembound &lt;item name/ID&gt;{:&lt;item name/ID&gt;:...} &lt;amount&gt; &lt;bound type&gt;
+@itembound2 &lt;item name/ID&gt; &lt;quantity&gt; &lt;identify_flag&gt; &lt;refine&gt; &lt;attribute&gt; &lt;card1&gt; &lt;card2&gt; &lt;card3&gt; &lt;card4&gt; &lt;bound type&gt;
+</code></pre>
+<p>创建一个绑定到角色的道具。
+道具不能被丢弃、出售、贩卖、拍卖或邮寄，并且在某些情况下不能被交易或存储。</p>
+<p>可用类型：
+-- 1: 账号
+-- 2: 公会
+-- 3: 队伍
+-- 4: 角色</p>
+<p><a id="cmd-delitem"></a></p>
+<h3><code>delitem</code></h3>
+<pre><code class="language-text">@delitem &lt;item name/ID&gt; &lt;amount&gt;
+</code></pre>
+<p>从玩家的背包中删除指定的道具。</p>
+<p><a id="cmd-produce"></a></p>
+<h3><code>produce</code></h3>
+<pre><code class="language-text">@produce &lt;equip name/ID&gt; &lt;element&gt; &lt;# of Very's&gt;
+</code></pre>
+<p>使用给定参数创建武器。</p>
+<p>示例：</p>
+<p><a id="cmd-produce-2"></a></p>
+<h3><code>produce</code></h3>
+<pre><code class="language-text">@produce 1602 1 2
+</code></pre>
+<p>-&gt; 制作一根名为“非常非常强的夏亚冰棒”的道具。</p>
+<p><a id="cmd-refine"></a></p>
+<h3><code>refine</code></h3>
+<pre><code class="language-text">@refine &lt;equip position&gt; &lt;+/- amount&gt;
+</code></pre>
+<p>将装备好的道具精炼指定数量。
+0：全部装备
+1：下头饰
+2：右手
+4：服装
+8：左侧配件
+16：防弹衣
+32：左手
+64：鞋子
+128：正确的配件
+256：顶级头饰
+512：中头饰
+65536：暗影盔甲
+131072：暗影武器
+262144：暗影护盾
+524288：影子鞋
+1048576：影子右侧配件
+2097152：影子左配件</p>
+<p><a id="cmd-grade"></a></p>
+<h3><code>grade</code></h3>
+<pre><code class="language-text">@grade &lt;equip position&gt; &lt;+/- amount&gt;
+</code></pre>
+<p>装备评级已装备道具指定数量。
+0：全部装备
+1：下头饰
+2：右手
+4：服装
+8：左侧配件
+16：防弹衣
+32：左手
+64：鞋子
+128：正确的配件
+256：顶级头饰
+512：中头饰</p>
+<p><a id="cmd-repairall"></a></p>
+<h3><code>repairall</code></h3>
+<pre><code class="language-text">@repairall
+</code></pre>
+<p>修复背包中所有损坏的道具。</p>
+<p><a id="cmd-dropall"></a></p>
+<h3><code>dropall</code></h3>
+<pre><code class="language-text">@dropall {&lt;item type&gt;}
+</code></pre>
+<p>根据道具类型删除所有道具。</p>
+<p>有效的道具类型：
+-1 = 全部道具 （默认）
+0 = 治疗道具
+2 = 可用道具
+3 = 等等道具
+4 = 盔甲
+5 = 武器
+6 = 卡
+7 = 宠物鸡蛋
+8 = 宠物盔甲
+10 = 弹药道具</p>
+<p>示例：
+放下背包中的所有武器...</p>
+<p><a id="cmd-dropall-2"></a></p>
+<h3><code>dropall</code> / <code>stockall</code></h3>
+<pre><code class="language-text">@dropall 5
+@stockall {&lt;item type&gt;}
+</code></pre>
+<p>根据道具类型，将所有道具从购物车转移到背包。</p>
+<p>有效的道具类型：
+-1 = 全部（默认）
+0 = 治疗
+2 = 可用
+3 = 等等
+4 = 盔甲
+5 = 武器
+6 = 卡
+7 = 宠物鸡蛋
+8 = 宠物盔甲
+10 = 弹药</p>
+<p>示例：
+要将所有武器从购物车转移到背包...</p>
+<p><a id="cmd-stockall"></a></p>
+<h3><code>stockall</code> / <code>storeall</code></h3>
+<pre><code class="language-text">@stockall 5
+@storeall
+</code></pre>
+<p>将所有背包和装备的道具直接放入你的 Kafra 存储中。</p>
+<p><a id="cmd-itemreset"></a></p>
+<h3><code>itemreset</code></h3>
+<pre><code class="language-text">@itemreset
+</code></pre>
+<p>删除所有背包道具 （未配备道具）。</p>
+<p><a id="cmd-clearstorage"></a></p>
+<h3><code>clearstorage</code> / <code>cleargstorage</code></h3>
+<pre><code class="language-text">@clearstorage
+@cleargstorage
+</code></pre>
+<p>删除存储中的所有道具 （或公会存储）。</p>
+<p><a id="cmd-clearcart"></a></p>
+<h3><code>clearcart</code></h3>
+<pre><code class="language-text">@clearcart
+</code></pre>
+<p>删除购物车中的所有道具，但不删除购物车。</p>
+<p><a id="cmd-cleanarea"></a></p>
+<h3><code>cleanarea</code> / <code>cleanmap</code></h3>
+<pre><code class="language-text">@cleanarea
+@cleanmap
+</code></pre>
+<p>删除视线范围内或整个地图上的楼层道具。</p>
+<p><a id="cmd-save"></a></p>
+<h3><code>save</code></h3>
+<pre><code class="language-text">@save
+</code></pre>
+<p>将你的保存点设置为当前地图坐标。</p>
+<p><a id="cmd-memo"></a></p>
+<h3><code>memo</code></h3>
+<pre><code class="language-text">@memo {&lt;position 0-2&gt;}
+</code></pre>
+<p>为“传送门”技能保存一个传送点。
+如果未指定数字，本命令将输出所有当前保存的位置。
+位置“void”表示空的传送点。</p>
+<p><a id="cmd-load"></a></p>
+<h3><code>load</code></h3>
+<pre><code class="language-text">@load
+</code></pre>
+<p>传送到你的保存点。</p>
+<p><a id="cmd-jump"></a></p>
+<h3><code>jump</code></h3>
+<pre><code class="language-text">@jump {&lt;x&gt; &lt;y&gt;}
+</code></pre>
+<p>传送到当前地图上的给定坐标。
+如果未输入坐标，则会选择随机位置。</p>
+<p><a id="cmd-go"></a></p>
+<h3><code>go</code></h3>
+<pre><code class="language-text">@go {&lt;location name/ID&gt;}
+</code></pre>
+<p>传送到主要城市中的预定位置。
+如果没有给出<code>ID</code>，所有可用的地图将显示在聊天窗口中。
+位置和坐标存储在 <code>/src/map/atcommand.cpp</code> 中。</p>
+<p><code>Restriction</code>：</p>
+<ul>
+<li>从控制台使用</li>
+</ul>
+<p><a id="cmd-warp"></a></p>
+<h3><code>warp</code></h3>
+<pre><code class="language-text">@warp &lt;map&gt; {&lt;x&gt; &lt;y&gt;}
+</code></pre>
+<p>/mm <code>&lt;map&gt;</code> {<code>&lt;x&gt;</code> <code>&lt;y&gt;</code>}
+/mapmove <code>&lt;map&gt;</code> {<code>&lt;x&gt;</code> <code>&lt;y&gt;</code>}</p>
+<p>传送到指定的地图。
+如果未输入坐标，则会选择随机位置。</p>
+<p><code>Restriction</code>：</p>
+<ul>
+<li>从控制台使用</li>
+</ul>
+<p><a id="cmd-jumpto"></a></p>
+<h3><code>jumpto</code></h3>
+<pre><code class="language-text">@jumpto &lt;player name/ID&gt;
+</code></pre>
+<p>/shift <code>&lt;player name&gt;</code></p>
+<p><a id="cmd-follow"></a></p>
+<h3><code>follow</code></h3>
+<pre><code class="language-text">@follow &lt;player name&gt;
+</code></pre>
+<p>传送到指定的玩家。
+此外，<code>@follow</code> 将跟踪玩家的移动直至关闭。</p>
+<p><a id="cmd-recall"></a></p>
+<h3><code>recall</code></h3>
+<pre><code class="language-text">@recall &lt;player name&gt;
+</code></pre>
+<p>/召唤<code>&lt;player name&gt;</code></p>
+<p><a id="cmd-recallall"></a></p>
+<h3><code>recallall</code></h3>
+<pre><code class="language-text">@recallall
+</code></pre>
+<p>将角色传送到你的位置。
+此外，<code>@recallall</code> 将调用整个服务器。</p>
+<p><a id="cmd-tonpc"></a></p>
+<h3><code>tonpc</code></h3>
+<pre><code class="language-text">@tonpc &lt;npc name&gt;
+</code></pre>
+<p>传送到指定的 NPC。</p>
+<p><a id="cmd-killer"></a></p>
+<h3><code>killer</code></h3>
+<pre><code class="language-text">@killer
+</code></pre>
+<p>允许你攻击 <code>PvP</code> 之外的其他玩家。</p>
+<p><a id="cmd-killable"></a></p>
+<h3><code>killable</code></h3>
+<pre><code class="language-text">@killable
+</code></pre>
+<p>允许其他玩家在 <code>PvP</code> 之外攻击你。</p>
+<p><a id="cmd-blvl"></a></p>
+<h3><code>blvl</code> / <code>jlvl</code></h3>
+<pre><code class="language-text">@blvl &lt;+/- amount&gt;
+@jlvl &lt;+/- amount&gt;
+</code></pre>
+<p>将基数或职业等级更改指定的量。</p>
+<p><code>Restriction</code>：</p>
+<ul>
+<li>从控制台使用</li>
+</ul>
+<p><a id="cmd-str"></a></p>
+<h3><code>str</code> / <code>agi</code> / <code>vit</code> / <code>int</code> / <code>dex</code> / <code>luk</code></h3>
+<pre><code class="language-text">@str &lt;+/- amount&gt;
+@agi &lt;+/- amount&gt;
+@vit &lt;+/- amount&gt;
+@int &lt;+/- amount&gt;
+@dex &lt;+/- amount&gt;
+@luk &lt;+/- amount&gt;
+</code></pre>
+<p>更改角色的指定属性。</p>
+<p><a id="cmd-allstats"></a></p>
+<h3><code>allstats</code></h3>
+<pre><code class="language-text">@allstats {&lt;+/- amount&gt;}
+</code></pre>
+<p>更改角色的所有属性。
+如果未给出金额，则将所有属性设置为最大值（默认为 99）。</p>
+<p><a id="cmd-allskill"></a></p>
+<h3><code>allskill</code></h3>
+<pre><code class="language-text">@allskill
+</code></pre>
+<p>为你的角色提供当前技能树中的所有技能。</p>
+<p><a id="cmd-stpoint"></a></p>
+<h3><code>stpoint</code> / <code>skpoint</code></h3>
+<pre><code class="language-text">@stpoint &lt;+/- amount&gt;
+@skpoint &lt;+/- amount&gt;
+</code></pre>
+<p>将未使用状态或技能点更改指定数量。</p>
+<p><a id="cmd-resetstat"></a></p>
+<h3><code>resetstat</code></h3>
+<pre><code class="language-text">@resetstat
+</code></pre>
+<p>/重置状态</p>
+<p><a id="cmd-resetskill"></a></p>
+<h3><code>resetskill</code></h3>
+<pre><code class="language-text">@resetskill
+</code></pre>
+<p>/重置技能</p>
+<p><a id="cmd-reset"></a></p>
+<h3><code>reset</code></h3>
+<pre><code class="language-text">@reset
+</code></pre>
+<p>重置属性 (<code>@streset</code>)、技能 (<code>@skreset</code>) 或两者 (<code>@reset</code>)。</p>
+<p><a id="cmd-feelreset"></a></p>
+<h3><code>feelreset</code></h3>
+<pre><code class="language-text">@feelreset
+</code></pre>
+<p>重置星际角斗士的标记地图。
+仅适用于星角斗士和星帝职业。</p>
+<p><a id="cmd-hatereset"></a></p>
+<h3><code>hatereset</code></h3>
+<pre><code class="language-text">@hatereset
+</code></pre>
+<p>重置星际角斗士的标记魔物。
+仅适用于星角斗士和星帝职业。</p>
+<p><a id="cmd-jobchange"></a></p>
+<h3><code>jobchange</code> / <code>jobchange</code></h3>
+<pre><code class="language-text">@jobchange &lt;job name&gt;
+@jobchange &lt;job ID&gt; {&lt;upper&gt;}
+</code></pre>
+<p>更改你的职业。
+可以使用职业 <code>ID</code> 指定“上限”值，以生成其正常 (0)、高级 (1) 或婴儿 (2) 版本。
+如果未给出职业，则将返回所有可用职业的列表。
+请注意，职业 22（婚礼）、26（夏季）、27（圣诞节）和 28（韩服）无法通过 <code>@job</code> 使用。</p>
+<p><code>Restriction</code>：</p>
+<ul>
+<li>从控制台使用</li>
+</ul>
+<p><a id="cmd-speed"></a></p>
+<h3><code>speed</code></h3>
+<pre><code class="language-text">@speed &lt;0-1000&gt;
+</code></pre>
+<p>设置角色行走和攻击的速度。
+默认值为 150 （0 最快，1000 最慢）。</p>
+<p><a id="cmd-spiritball"></a></p>
+<h3><code>spiritball</code></h3>
+<pre><code class="language-text">@spiritball &lt;0-100&gt;
+</code></pre>
+<p>召唤指定数量的灵球在你周围。</p>
+<p><a id="cmd-soulball"></a></p>
+<h3><code>soulball</code></h3>
+<pre><code class="language-text">@soulball &lt;0-20&gt;
+</code></pre>
+<p>召唤指定数量的灵魂球体围绕在你周围。</p>
+<p><a id="cmd-mount"></a></p>
+<h3><code>mount</code> / <code>mount</code> / <code>mount2</code></h3>
+<pre><code class="language-text">@mount {&lt;dragon color 1-5&gt;}
+@mount {&lt;madogear type 0-2&gt;}
+@mount2
+</code></pre>
+<p>切换 <code>mounting/unmounting</code> 和职业挂载 (<code>@mount</code>) 或现金挂载 (<code>@mount2</code>)。</p>
+<p><a id="cmd-zeny"></a></p>
+<h3><code>zeny</code></h3>
+<pre><code class="language-text">@zeny &lt;+/- amount&gt;
+</code></pre>
+<p>将 Zeny 更改指定的量。</p>
+<p><a id="cmd-cash"></a></p>
+<h3><code>cash</code></h3>
+<pre><code class="language-text">@cash &lt;+/- amount&gt;
+</code></pre>
+<p>将现金积分更改指定金额。</p>
+<p><a id="cmd-points"></a></p>
+<h3><code>points</code></h3>
+<pre><code class="language-text">@points &lt;+/- amount&gt;
+</code></pre>
+<p>将 Kafra 积分更改指定数量。</p>
+<p><a id="cmd-model"></a></p>
+<h3><code>model</code> / <code>hairstyle</code> / <code>haircolor</code> / <code>dye</code> / <code>bodystyle</code></h3>
+<pre><code class="language-text">@model &lt;hair style&gt; &lt;hair color&gt; &lt;cloth color&gt;
+@hairstyle &lt;default: 0-27&gt;
+@haircolor &lt;default: 0-8&gt;
+@dye &lt;default: 0-4&gt;
+@bodystyle &lt;job ID&gt;
+</code></pre>
+<p>根据给定参数更改外观。
+<code>min/max</code> 值在 <code>/conf/battle/client.conf</code> 中设置。</p>
+<p><a id="cmd-changelook"></a></p>
+<h3><code>changelook</code></h3>
+<pre><code class="language-text">@changelook {position} &lt;view ID&gt;
+</code></pre>
+<p>将玩家的外观更改为指定视图 <code>ID</code>。
+如果未给出位置，则本命令默认为头饰。
+1：顶部
+2：中
+3：底部
+4：武器
+5：盾牌
+6：鞋子
+7：长袍</p>
+<p><a id="cmd-costume"></a></p>
+<h3><code>costume</code></h3>
+<pre><code class="language-text">@costume {&lt;costume name&gt;}
+</code></pre>
+<p>将玩家的可见外观更改为所选服装的外观。</p>
+<p>可用服装：
+婚礼，
+圣诞节，
+夏天，
+韩服,
+慕尼黑啤酒节</p>
+<p>键入不带服装名称的命令将显示可用的服装。如果
+玩家穿着服装，它将被移除。</p>
+<p><a id="cmd-changedress"></a></p>
+<h3><code>changedress</code></h3>
+<pre><code class="language-text">@changedress
+</code></pre>
+<p>移除所有角色服装。</p>
+<p><a id="cmd-fakename"></a></p>
+<h3><code>fakename</code></h3>
+<pre><code class="language-text">@fakename {&lt;text string&gt;}
+</code></pre>
+<p>暂时将名称更改为指定字符串（持续到玩家注销）。
+如果未给出字符串，则将重新应用角色的真实姓名。</p>
+<p><a id="cmd-size"></a></p>
+<h3><code>size</code> / <code>sizeall</code></h3>
+<pre><code class="language-text">@size &lt;0-2&gt;
+@sizeall &lt;0-2&gt;
+</code></pre>
+<p>更改尺寸（0 = 正常、1 = 小号、2 = 大号）。
+此外，<code>@sizeall</code> 将更改所有在线玩家的大小。</p>
+<p><a id="cmd-duel"></a></p>
+<h3><code>duel</code> / <code>duel</code> / <code>invite</code> / <code>accept</code> / <code>reject</code> / <code>leave</code></h3>
+<pre><code class="language-text">@duel {&lt;duel participant count&gt;}
+@duel {&lt;player name&gt;}
+@invite &lt;player name&gt;
+@accept
+@reject
+@leave
+</code></pre>
+<p>决斗组织命令。
+指定参与者计数时，可接受的值为 2 ~ 65535。
+一些选项可以在 <code>/conf/battle/misc.conf</code> 中找到。</p>
+<p><a id="cmd-heal"></a></p>
+<h3><code>heal</code></h3>
+<pre><code class="language-text">@heal {&lt;hp&gt; {&lt;sp&gt;}}
+</code></pre>
+<p>治疗指定数量的 <code>HP</code> 和 <code>SP</code>。
+如果没有给出参数，角色将被完全治愈。</p>
+<p><a id="cmd-alive"></a></p>
+<h3><code>alive</code> / <code>raisemap</code> / <code>raise</code></h3>
+<pre><code class="language-text">@alive
+@raisemap
+@raise
+</code></pre>
+<p>复活命令。</p>
+<p><a id="cmd-alive-2"></a></p>
+<h3><code>alive</code> / <code>raisemap</code> / <code>raise</code> / <code>disguise</code> / <code>undisguise</code> / <code>disguiseall</code> / <code>undisguiseall</code></h3>
+<pre><code class="language-text">@alive will revive the attached player.
+@raisemap will revive all players on the map.
+@raise will revive all players on the server.
+@disguise &lt;monster/npc name/ID&gt;
+@undisguise
+@disguiseall &lt;monster/npc name/ID&gt;
+@undisguiseall
+</code></pre>
+<p>将玩家伪装或取消伪装为 <code>monster/NPC</code> 外观。
+此外，<code>@disguiseall</code>/<code>@undisguiseall</code> 将伪装所有在线玩家。</p>
+<p><a id="cmd-monsterignore"></a></p>
+<h3><code>monsterignore</code></h3>
+<pre><code class="language-text">@monsterignore
+</code></pre>
+<p>使你免受攻击（<code>monsters/players/skills</code> 不能 <code>target/hit</code> 你）。</p>
+<p><a id="cmd-hide"></a></p>
+<h3><code>hide</code></h3>
+<pre><code class="language-text">@hide
+</code></pre>
+<p>/隐藏</p>
+<p>切换 <code>GM</code> 隐藏（角色和魔物完全不可见）。</p>
+<p><a id="cmd-npctalk"></a></p>
+<h3><code>npctalk</code></h3>
+<pre><code class="language-text">@npctalk &lt;npc name&gt; &lt;message&gt;
+</code></pre>
+<p>命令其他 NPC 说什么。
+在 <code>NPC</code> 的头部上方显示消息（如 <code>npctalk</code> 脚本命令）。</p>
+<p><a id="cmd-vip"></a></p>
+<h3><code>vip</code></h3>
+<pre><code class="language-text">@vip &lt;+/- time&gt; &lt;player name&gt;
+</code></pre>
+<p>在有限时间内将玩家设置为 <code>VIP</code> 模式。
+时间可以减少，如果现在 <code>VIP</code> 模式被删除
+时间属性: <code>y/a</code>, m, <code>d/j</code>, h, mn, s</p>
+<p>示例：</p>
+<p><a id="cmd-vip-2"></a></p>
+<h3><code>vip</code></h3>
+<pre><code class="language-text">@vip +2h mychar
+</code></pre>
+<p>-&gt; 将 mychar 的账号设置为 <code>VIP</code>，持续 2 小时。</p>
+<p><a id="cmd-fullstrip"></a></p>
+<h3><code>fullstrip</code></h3>
+<pre><code class="language-text">@fullstrip &lt;player name&gt;
+</code></pre>
+<p>从玩家中取消装备所有道具。</p>
+<p><a id="cmd-cart"></a></p>
+<h3><code>cart</code></h3>
+<pre><code class="language-text">@cart &lt;cart ID&gt;
+</code></pre>
+<p>向玩家提供或删除购物车，并根据 <code>ID</code> 更改购物车皮肤：
+0：删除购物车
+1-5：普通推车
+6-9：新购物车（适用于 <code>PACKETVER</code> &gt;= 20120201）</p>
+<p><a id="cmd-cloneequip"></a></p>
+<h3><code>cloneequip</code> / <code>cloneequip</code></h3>
+<pre><code class="language-text">@cloneequip &lt;char_id&gt;
+@cloneequip &quot;&lt;char name&gt;&quot;
+</code></pre>
+<p>“克隆”其他玩家的装备然后装备它们。</p>
+<p><a id="cmd-clonestat"></a></p>
+<h3><code>clonestat</code> / <code>clonestat</code></h3>
+<pre><code class="language-text">@clonestat &lt;char_id&gt;
+@clonestat &quot;&lt;char name&gt;&quot;
+</code></pre>
+<p>“克隆”其他玩家的属性。</p>
+<p><a id="cmd-limitedsale"></a></p>
+<h3><code>limitedsale</code></h3>
+<pre><code class="language-text">@limitedsale
+</code></pre>
+<p>打开限量销售窗口。</p>
+<p><a id="cmd-camerainfo"></a></p>
+<h3><code>camerainfo</code></h3>
+<pre><code class="language-text">@camerainfo {&lt;range&gt; &lt;rotation&gt; &lt;latitude&gt;}
+</code></pre>
+<p><code>Displays/hides</code> 来自客户端的相机信息。
+如果给出了 args，则设置相机位置。</p>
+<p><a id="cmd-enchantgradeui"></a></p>
+<h3><code>enchantgradeui</code></h3>
+<pre><code class="language-text">@enchantgradeui
+</code></pre>
+<p>打开装备评级 <code>UI</code>。</p>
+<p><a id="cmd-setcard"></a></p>
+<h3><code>setcard</code></h3>
+<pre><code class="language-text">@setcard &lt;equip position&gt; &lt;slot&gt; &lt;card_id&gt;
+</code></pre>
+<p>将卡或附魔添加到装备的特定插槽中。</p>
+<p><code>&lt;equip position&gt;</code>：
+1：下头饰
+2：右手
+4：服装
+8：左侧配件
+16：防弹衣
+32：左手
+64：鞋子
+128：正确的配件
+256：顶级头饰
+512：中头饰</p>
+<p><code>&lt;slot&gt;</code> 编号：0-3。
+<code>&lt;card_id&gt;</code>：实际上可以是任何现有的卡牌或附魔道具。输入 0 将其删除。</p>
+<p><a id="cmd-resetcooltime"></a></p>
+<h3><code>resetcooltime</code></h3>
+<pre><code class="language-text">@resetcooltime
+</code></pre>
+<p>/重置冷却时间</p>
+<p>重置玩家的所有技能的冷却时间，如果处于活动状态，还会重置生命体或佣兵的技能。</p>
+<table>
+<thead>
+<tr>
+<th>5。行政命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-langtype"></a></p>
+<h3><code>langtype</code></h3>
+<pre><code class="language-text">@langtype &lt;language&gt;
+</code></pre>
+<p>更改附加到玩家的账号 (<code>#langtype</code>) 的语言。
+如果未给出参数，则显示可用语言的列表。
+所有语言均在 <code>/src/common/msg_conf.hpp</code> 中定义。</p>
+<p><a id="cmd-email"></a></p>
+<h3><code>email</code></h3>
+<pre><code class="language-text">@email &lt;current@email.tld&gt; &lt;new@email.tld&gt;
+</code></pre>
+<p>更改玩家的账号附加的电子邮件地址。
+注意：本命令不会验证电子邮件地址本身，而是检查电子邮件的结构 (xxx@xxx)。</p>
+<p>示例：</p>
+<p><a id="cmd-email-2"></a></p>
+<h3><code>email</code></h3>
+<pre><code class="language-text">@email a@b.com b@b.com
+</code></pre>
+<p><code>Output</code>：
+失败消息：电子邮件无效。如果你有默认电子邮件，请输入 a@a.com。
+成功消息：信息通过角色服务器发送到登录服务器。</p>
+<p><a id="cmd-changesex"></a></p>
+<h3><code>changesex</code></h3>
+<pre><code class="language-text">@changesex
+</code></pre>
+<p>更改附加到玩家的账号的性别。</p>
+<p><a id="cmd-changecharsex"></a></p>
+<h3><code>changecharsex</code></h3>
+<pre><code class="language-text">@changecharsex
+</code></pre>
+<p>更改附加到玩家的角色的性别。</p>
+<p><a id="cmd-marry"></a></p>
+<h3><code>marry</code> / <code>divorce</code></h3>
+<pre><code class="language-text">@marry &lt;player 1&gt; &lt;player 2&gt;
+@divorce &lt;player&gt;
+</code></pre>
+<p>与两个玩家结婚或离婚。</p>
+<p><a id="cmd-adopt"></a></p>
+<h3><code>adopt</code></h3>
+<pre><code class="language-text">@adopt &lt;player&gt;
+</code></pre>
+<p>采用指定的玩家和已挂接角色作为父级之一。</p>
+<p><a id="cmd-refineui"></a></p>
+<h3><code>refineui</code></h3>
+<pre><code class="language-text">@refineui
+</code></pre>
+<p>打开精炼用户界面。</p>
+<p>注意：本命令需要数据包版本 2016-10-12 或更高版本。</p>
+<p><a id="cmd-stylist"></a></p>
+<h3><code>stylist</code></h3>
+<pre><code class="language-text">@stylist
+</code></pre>
+<p>打开造型师用户界面。</p>
+<p>注意：本命令需要数据包版本 2015-11-04 或更高版本。</p>
+<p><a id="cmd-request"></a></p>
+<h3><code>request</code></h3>
+<pre><code class="language-text">@request &lt;message&gt;
+</code></pre>
+<p>向所有连接的 GM 发送消息（通过 <code>GM</code> 耳语系统）。</p>
+<p><a id="cmd-gmotd"></a></p>
+<h3><code>gmotd</code></h3>
+<pre><code class="language-text">@gmotd
+</code></pre>
+<p>向所有玩家显示 motd 文件。</p>
+<p><a id="cmd-broadcast"></a></p>
+<h3><code>broadcast</code></h3>
+<pre><code class="language-text">@broadcast &lt;message&gt;
+</code></pre>
+<p>/b <code>&lt;message&gt;</code>
+/nb <code>&lt;message&gt;</code></p>
+<p><a id="cmd-localbroadcast"></a></p>
+<h3><code>localbroadcast</code></h3>
+<pre><code class="language-text">@localbroadcast &lt;message&gt;
+</code></pre>
+<p>/磅<code>&lt;message&gt;</code>
+/nlb <code>&lt;message&gt;</code></p>
+<p>以黄色文本宣布一条消息。
+除 /nb 和 /nlb 之外，消息将以已挂接角色的名称作为前缀。</p>
+<p><a id="cmd-broadcast-2"></a></p>
+<h3><code>broadcast</code> / <code>localbroadcast</code> / <code>kami</code> / <code>kamib</code> / <code>kamic</code> / <code>lkami</code></h3>
+<pre><code class="language-text">@broadcast will be shown to the entire server.
+@localbroadcast will be shown on the player's map only.
+@kami &lt;message&gt;
+@kamib &lt;message&gt;
+@kamic &lt;color&gt; &lt;message&gt;
+@lkami &lt;message&gt;
+</code></pre>
+<p>宣布一条没有名称前缀的消息。</p>
+<p><a id="cmd-kami"></a></p>
+<h3><code>kami</code> / <code>kamib</code> / <code>kamic</code> / <code>lkami</code></h3>
+<pre><code class="language-text">@kami will broadcast in yellow text.
+@kamib will broadcast in blue text.
+@kamic will broadcast in the specified color (a hexadecimal value).
+@lkami will broadcast on the attached character's current map.
+</code></pre>
+<p>示例：</p>
+<p><a id="cmd-kamic"></a></p>
+<h3><code>kamic</code> / <code>killmonster</code> / <code>killmonster2</code></h3>
+<pre><code class="language-text">@kamic FF0000 This message is in red.
+@killmonster
+@killmonster2
+</code></pre>
+<p>杀死地图上所有魔物。
+此外，<code>@killmonster2</code> 将阻止魔物掉落道具（除了被掠夺的道具）。</p>
+<p><a id="cmd-kill"></a></p>
+<h3><code>kill</code> / <code>nuke</code> / <code>doommap</code> / <code>doom</code></h3>
+<pre><code class="language-text">@kill
+@nuke &lt;player name&gt;
+@doommap
+@doom
+</code></pre>
+<p>杀死命令。</p>
+<p><a id="cmd-kill-2"></a></p>
+<h3><code>kill</code> / <code>nuke</code> / <code>doommap</code> / <code>doom</code> / <code>mute</code> / <code>mutearea</code> / <code>unmute</code></h3>
+<pre><code class="language-text">@kill will kill the attached player.
+@nuke will kill the specified player and deal area splash damage.
+@doommap will kill all players on the map.
+@doom will kill all players on the server.
+@mute &lt;time&gt; &lt;player name&gt;
+@mutearea &lt;time&gt;
+@unmute &lt;player name&gt;
+</code></pre>
+<p>将玩家静音或取消静音（防止说话、使用技能和命令）。</p>
+<p><a id="cmd-mutearea"></a></p>
+<h3><code>mutearea</code> / <code>jail</code> / <code>jailfor</code> / <code>unjail</code></h3>
+<pre><code class="language-text">@mutearea will mute every player on screen for the specified time.
+@jail &lt;player name&gt;
+@jailfor &lt;time&gt; &lt;player name&gt;
+@unjail &lt;player name&gt;
+</code></pre>
+<p>将指定的角色发送到监狱。
+如果未指定时间（jailfor），则玩家将被无限期监禁。</p>
+<p><a id="cmd-kick"></a></p>
+<h3><code>kick</code></h3>
+<pre><code class="language-text">@kick &lt;player name/ID&gt;
+</code></pre>
+<p>从服务器中踢出玩家。</p>
+<p><code>Restriction</code>：</p>
+<ul>
+<li>由 autotrader 从 <code>atcommand</code> 或 <code>useatcmd</code> 使用</li>
+</ul>
+<p><a id="cmd-kickall"></a></p>
+<h3><code>kickall</code></h3>
+<pre><code class="language-text">@kickall
+</code></pre>
+<p>/killall</p>
+<p>断开一个用户或所有用户与服务器的连接。</p>
+<p><a id="cmd-ban"></a></p>
+<h3><code>ban</code> / <code>unban</code></h3>
+<pre><code class="language-text">@ban &lt;+/- time&gt; &lt;player name&gt;
+@unban &lt;player name&gt;
+</code></pre>
+<p>在有限时间内禁止或取消禁止玩家账号。
+时间属性: <code>y/a</code>, m, <code>d/j</code>, h, mn, s</p>
+<p>示例：</p>
+<p><a id="cmd-ban-2"></a></p>
+<h3><code>ban</code></h3>
+<pre><code class="language-text">@ban +2d Char2
+</code></pre>
+<p>-&gt; 禁止 Char2 的账号 2 天。</p>
+<p><a id="cmd-block"></a></p>
+<h3><code>block</code> / <code>unblock</code></h3>
+<pre><code class="language-text">@block &lt;player name&gt;
+@unblock &lt;player name&gt;
+</code></pre>
+<p>无限期地阻止或取消阻止玩家登录。</p>
+<p><a id="cmd-charban"></a></p>
+<h3><code>charban</code> / <code>charunban</code></h3>
+<pre><code class="language-text">@charban &lt;+/- time&gt; &lt;player name&gt;
+@charunban &lt;player name&gt;
+</code></pre>
+<p>在有限时间内禁止或取消禁止玩家。
+（与 <code>@ban</code> 非常相似，但仅适用于 1 角色）
+时间属性: <code>y/a</code>, m, <code>d/j</code>, h, mn, s</p>
+<p>示例：</p>
+<p><a id="cmd-charban-2"></a></p>
+<h3><code>charban</code></h3>
+<pre><code class="language-text">@charban +2d Char2
+</code></pre>
+<p>-&gt; 禁止 Char2 2 天。</p>
+<p><a id="cmd-mapexit"></a></p>
+<h3><code>mapexit</code></h3>
+<pre><code class="language-text">@mapexit
+</code></pre>
+<p>向地图服务器发送退出信号，保存所有数据并导致正常关闭。
+这还将向客户端发送数据包，导致它们关闭。</p>
+<p><a id="cmd-reload"></a></p>
+<h3><code>reload</code> / <code>reloadatcommand</code> / <code>reloadbattleconf</code> / <code>reloadinstancedb</code> / <code>reloaditemdb</code> / <code>reloadmobdb</code> / <code>reloadmotd</code> / <code>reloadmsgconf</code> / <code>reloadpcdb</code> / <code>reloadquestdb</code> / <code>reloadscript</code> / <code>reloadskilldb</code> / <code>reloadstatusdb</code> / <code>reloadachievementdb</code> / <code>reloadattendancedb</code> / <code>reloadbarterdb</code></h3>
+<pre><code class="language-text">@reload &lt;type&gt;
+@reloadatcommand
+@reloadbattleconf
+@reloadinstancedb
+@reloaditemdb
+@reloadmobdb
+@reloadmotd
+@reloadmsgconf
+@reloadpcdb
+@reloadquestdb
+@reloadscript
+@reloadskilldb
+@reloadstatusdb
+@reloadachievementdb
+@reloadattendancedb
+@reloadbarterdb
+</code></pre>
+<p>重新加载数据库或配置文件。</p>
+<p><code>Databases</code>：
+--instancedb：实例数据库
+-- itemdb: 道具数据库
+-- mobdb: 魔物数据库
+-- questdb: 任务数据库
+-- 脚本：<code>NPC</code> 脚本和易货数据库
+-- Skilldb：技能数据库
+-- AchievementDB：成就数据库
+-- attenddb：考勤数据库
+-- barterdb：易货数据库</p>
+<p>配置文件：
+-- atcommand：at命令设置
+-- Battleconf：战斗设置（可能需要重新登录）
+-- motd：每日消息
+-- msgconf：消息配置
+-- pcdb: 玩家设置
+-- statusdb：状态设置</p>
+<p>受影响的文件：
+-- 命令：<code>atcommands.yml</code>, <code>groups.conf</code>
+-- Battleconf: <code>battle_athena</code>.conf, <code>battle_conf</code>.txt
+-- 实例数据库：<code>instance_db</code>.yml
+-- itemdb: <code>item_db</code>.yml, <code>item_group_db</code>.yml, <code>item_noequip</code>.txt, <code>item_combos</code>.yml, <code>item_randomopt_db</code>.yml, <code>item_randomopt_group</code>.yml
+-- mobdb: <code>mob_db</code>.yml, <code>mob_item_ratio</code>.yml, <code>mob_chat_db</code>.yml, <code>mob_avail</code>.yml, <code>mob_summon</code>.yml, <code>pet_db</code>.yml, <code>homunculus_db</code>.txt, <code>homun_skill_tree</code>.txt, <code>exp_homun</code>.yml、<code>mercenary_db</code>.yml、<code>elemental_db</code>.yml
+-- 模型：<code>motd.txt</code>
+-- 消息配置：<code>atcommands.yml</code>
+-- pcdb：<code>statpoint.yml</code>、<code>job_exp</code>.yml、<code>skill_tree</code>.yml、<code>attr_fix</code>.yml、<code>job_stats</code>.yml、<code>job_basepoints</code>.yml、<code>level_penalty</code>.yml
+-- questdb: <code>quest_db</code>.yml
+-- 脚本：/NPC/<em><code>.txt</code>、/NPC/</em><code>.conf</code>、/<code>npc/barters.yml</code>
+-- Skilldb: <code>skill_db</code>.yml, <code>skill_nocast_db</code>.txt, <code>skill_changematerial_db</code>.txt, <code>skill_damage_db</code>.txt, <code>abra_db</code>.yml, <code>create_arrow_db</code>.yml, <code>produce_db</code>.txt, <code>spellbook_db</code>.yml, <code>magicmushroom_db</code>.yml
+-- statusdb: <code>attr_fix</code>.yml, <code>size_fix</code>.yml, <code>refine.yml</code>
+--成就数据库：<code>achievement_db</code>.yml
+--出勤数据库：<code>attendance.yml</code>
+-- barterdb: /<code>npc/barters.yml</code></p>
+<p><code>Restriction</code>：</p>
+<ul>
+<li>从 <code>atcommand</code> 或 <code>useatcmd</code> 使用。对于 <code>@reload</code> 和 <code>@reloadscript</code></li>
+</ul>
+<p><a id="cmd-set"></a></p>
+<h3><code>set</code></h3>
+<pre><code class="language-text">@set &lt;variable&gt; {&lt;value&gt;}
+</code></pre>
+<p>将玩家或账号变量更改为指定值。
+如果没有给出值，将显示变量的当前值。
+请注意，键入字符串变量的值时可以带或不带双引号。</p>
+<p><a id="cmd-setbattleflag"></a></p>
+<h3><code>setbattleflag</code></h3>
+<pre><code class="language-text">@setbattleflag &lt;flag&gt; &lt;value&gt; {&lt;reload&gt;}
+</code></pre>
+<p>更改 <code>battle_config</code> 标志而不重新启动服务器。
+如果为重新加载指定了值，则服务器将尝试重新加载魔物数据库
+如果正在更改的配置与 <code>EXP/drop</code> 相关。</p>
+<p><a id="cmd-adjgroup"></a></p>
+<h3><code>adjgroup</code></h3>
+<pre><code class="language-text">@adjgroup &lt;group ID&gt;
+</code></pre>
+<p>暂时更改角色的组（持续到玩家注销）。
+这些组在 <code>/conf/groups.conf</code> 中定义。</p>
+<p><a id="cmd-addperm"></a></p>
+<h3><code>addperm</code> / <code>rmvperm</code></h3>
+<pre><code class="language-text">@addperm {&lt;permission name&gt;}
+@rmvperm {&lt;permission name&gt;}
+</code></pre>
+<p>暂时更改角色的权限（持续到玩家注销为止）。
+如果未授予权限，将返回可用权限的列表。</p>
+<p><a id="cmd-npcmove"></a></p>
+<h3><code>npcmove</code></h3>
+<pre><code class="language-text">@npcmove &lt;x&gt; &lt;y&gt; &lt;npc name&gt;
+</code></pre>
+<p>将 <code>NPC</code> 移动到其地图上的指定坐标。</p>
+<p><a id="cmd-hidenpc"></a></p>
+<h3><code>hidenpc</code> / <code>shownpc</code></h3>
+<pre><code class="language-text">@hidenpc &lt;npc name&gt;
+@shownpc &lt;npc name&gt;
+</code></pre>
+<p>切换 <code>NPC</code> 的外观的可见性。</p>
+<p><a id="cmd-loadnpc"></a></p>
+<h3><code>loadnpc</code></h3>
+<pre><code class="language-text">@loadnpc &lt;path&gt;
+</code></pre>
+<p>按路径加载 <code>NPC</code> 脚本。</p>
+<p>示例：</p>
+<p><a id="cmd-loadnpc-2"></a></p>
+<h3><code>loadnpc</code> / <code>unloadnpc</code></h3>
+<pre><code class="language-text">@loadnpc npc/custom/jobmaster.txt
+@unloadnpc &lt;npc name&gt;
+</code></pre>
+<p>卸载 <code>NPC</code>。</p>
+<p>示例：</p>
+<p><a id="cmd-unloadnpc"></a></p>
+<h3><code>unloadnpc</code> / <code>unloadnpcfile</code></h3>
+<pre><code class="language-text">@unloadnpc Job Master
+@unloadnpcfile &lt;path&gt;
+</code></pre>
+<p>卸载文件中的所有 NPC。</p>
+<p>示例：</p>
+<p><a id="cmd-unloadnpcfile"></a></p>
+<h3><code>unloadnpcfile</code> / <code>reloadnpcfile</code></h3>
+<pre><code class="language-text">@unloadnpcfile npc/custom/jobmaster.txt
+@reloadnpcfile &lt;path&gt;
+</code></pre>
+<p>卸载并加载 <code>NPC</code>。
+与 <code>@unloadnpcfile</code> 和 <code>@loadnpc</code> 相同，但作为一个命令运行。</p>
+<p>示例：</p>
+<p><a id="cmd-reloadnpcfile"></a></p>
+<h3><code>reloadnpcfile</code></h3>
+<pre><code class="language-text">@reloadnpcfile npc/custom/jobmaster.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>6。 队伍命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-party"></a></p>
+<h3><code>party</code></h3>
+<pre><code class="language-text">@party &lt;party_name&gt;
+</code></pre>
+<p>组织新的队伍，以已挂接角色为领导者。</p>
+<p><a id="cmd-partyoption"></a></p>
+<h3><code>partyoption</code></h3>
+<pre><code class="language-text">@partyoption &lt;pickup share: yes/no&gt; &lt;item distribution: yes/no&gt;
+</code></pre>
+<p>更改队伍经验共享和道具共享选项。</p>
+<p><a id="cmd-changeleader"></a></p>
+<h3><code>changeleader</code></h3>
+<pre><code class="language-text">@changeleader &lt;party_member_name&gt;
+</code></pre>
+<p>将队伍的领导者更改为其他成员。
+你必须是队伍领导者才能使用本命令。</p>
+<p><a id="cmd-partyrecall"></a></p>
+<h3><code>partyrecall</code></h3>
+<pre><code class="language-text">@partyrecall &lt;party name&gt;
+</code></pre>
+<p>将队伍的所有在线角色传送到你的位置。</p>
+<p><a id="cmd-partyspy"></a></p>
+<h3><code>partyspy</code></h3>
+<pre><code class="language-text">@partyspy &lt;party name&gt;
+</code></pre>
+<p>允许你监视任何队伍的队伍聊天。
+该队伍中至少有一名成员必须在线。
+<code>NOTE</code>：需要配置地图服务器才能启用间谍活动以使用本命令（<code>enable_spy</code>：是）</p>
+<p><a id="cmd-partysharelvl"></a></p>
+<h3><code>partysharelvl</code></h3>
+<pre><code class="language-text">@partysharelvl &lt;value&gt;
+</code></pre>
+<p>临时调整队伍共享等级范围（持续到角色服务器重新启动）。
+永久值由 <code>/conf/inter_athena.conf</code> 中的 <code>party_share_level</code> 定义。</p>
+<table>
+<thead>
+<tr>
+<th>7。 公会命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-guild"></a></p>
+<h3><code>guild</code></h3>
+<pre><code class="language-text">@guild &lt;guild name&gt;
+</code></pre>
+<p>创建一个新的公会，并以已挂接角色作为公会会长。</p>
+<p><a id="cmd-breakguild"></a></p>
+<h3><code>breakguild</code></h3>
+<pre><code class="language-text">@breakguild
+</code></pre>
+<p>破坏已挂接角色的公会。
+你必须是公会会长才能使用本命令。</p>
+<p><a id="cmd-changegm"></a></p>
+<h3><code>changegm</code></h3>
+<pre><code class="language-text">@changegm &lt;guild_member_name&gt;
+</code></pre>
+<p>将公会的公会会长更改为其他成员。
+你必须是公会会长才能使用本命令。</p>
+<p><a id="cmd-guildstorage"></a></p>
+<h3><code>guildstorage</code></h3>
+<pre><code class="language-text">@guildstorage
+</code></pre>
+<p>打开你的公会存储。</p>
+<p><a id="cmd-glvl"></a></p>
+<h3><code>glvl</code></h3>
+<pre><code class="language-text">@glvl &lt;+/- amount&gt;
+</code></pre>
+<p>将公会等级更改指定的量。</p>
+<p><a id="cmd-disguiseguild"></a></p>
+<h3><code>disguiseguild</code> / <code>undisguiseguild</code></h3>
+<pre><code class="language-text">@disguiseguild &lt;monster/npc name/ID&gt; &lt;guild name/ID&gt;
+@undisguiseguild
+</code></pre>
+<p>伪装或取消伪装公会的所有在线角色。</p>
+<p><a id="cmd-sizeguild"></a></p>
+<h3><code>sizeguild</code></h3>
+<pre><code class="language-text">@sizeguild &lt;size&gt; &lt;guild name&gt;
+</code></pre>
+<p>更改公会的所有在线角色的大小。</p>
+<p><a id="cmd-guildrecall"></a></p>
+<h3><code>guildrecall</code></h3>
+<pre><code class="language-text">@guildrecall &lt;guild name&gt;
+</code></pre>
+<p>将公会的所有在线角色传送到你的位置。</p>
+<p><a id="cmd-guildspy"></a></p>
+<h3><code>guildspy</code></h3>
+<pre><code class="language-text">@guildspy &lt;guild name&gt;
+</code></pre>
+<p>允许你监视任何公会的公会聊天。
+该公会中至少有一名成员必须在线。
+<code>NOTE</code>：需要配置地图服务器才能启用间谍活动以使用本命令（<code>enable_spy</code>：是）</p>
+<table>
+<thead>
+<tr>
+<th>8。 宠物命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-makeegg"></a></p>
+<h3><code>makeegg</code></h3>
+<pre><code class="language-text">@makeegg &lt;egg ID&gt;
+</code></pre>
+<p>根据给定的 <code>ID</code> 创建一个宠物 Egg。</p>
+<p><a id="cmd-hatch"></a></p>
+<h3><code>hatch</code></h3>
+<pre><code class="language-text">@hatch
+</code></pre>
+<p>打开孵化窗口（如使用宠物孵化器）。</p>
+<p><a id="cmd-pettalk"></a></p>
+<h3><code>pettalk</code></h3>
+<pre><code class="language-text">@pettalk &lt;message&gt;
+</code></pre>
+<p>命令玩家的宠物会说什么。</p>
+<p><a id="cmd-petrename"></a></p>
+<h3><code>petrename</code></h3>
+<pre><code class="language-text">@petrename
+</code></pre>
+<p>如果你尚未重命名宠物，则可以在宠物窗口中执行此操作。
+如果你已重命名宠物，本命令将允许你使用
+再次窗口上的重命名选项。</p>
+<p><a id="cmd-petfriendly"></a></p>
+<h3><code>petfriendly</code></h3>
+<pre><code class="language-text">@petfriendly &lt;0-1000&gt;
+</code></pre>
+<p>设置你的宠物的亲密度等级，其中 1000 为“忠诚”。</p>
+<p><a id="cmd-pethungry"></a></p>
+<h3><code>pethungry</code></h3>
+<pre><code class="language-text">@pethungry &lt;0-100&gt;
+</code></pre>
+<p>设置宠物的饥饿度等级，其中 100 被“塞满”。</p>
+<table>
+<thead>
+<tr>
+<th>9。 生命体命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-makehomun"></a></p>
+<h3><code>makehomun</code></h3>
+<pre><code class="language-text">@makehomun &lt;Homunculus ID&gt;
+</code></pre>
+<p>创建指定的生命体。</p>
+<p><a id="cmd-homevolution"></a></p>
+<h3><code>homevolution</code> / <code>hommutate</code></h3>
+<pre><code class="language-text">@homevolution
+@hommutate {&lt;Homunculus ID&gt;}
+</code></pre>
+<p>如果可能的话，进化或变异你的生命体。
+如果没有为 <code>@hommutate</code> 指定生命体 <code>ID</code>，则选择随机 <code>ID</code>。
+如果不起作用，则会显示 /swt 情绪。</p>
+<p><a id="cmd-hominfo"></a></p>
+<h3><code>hominfo</code> / <code>homstats</code></h3>
+<pre><code class="language-text">@hominfo
+@homstats
+</code></pre>
+<p>以不同格式显示生命体统计信息。</p>
+<p>输出示例 [<code>@hominfo</code>]：
+生命体属性：
+<code>HP</code>：<code>153/153</code> - <code>SP</code>：<code>54/54</code>
+<code>ATK</code>: 59 - <code>MATK</code>: 69~69
+<code>Hungry</code>：29 - 亲密程度：5
+<code>Stats</code>: STR 24 / AGI 25 / VIT 18 / INT 40 / DEX 31 / LUK 14</p>
+<p>输出示例 [<code>@homstats</code>]：
+生命体成长属性（Lv 1 Lif）：
+最大 <code>HP</code>: 153 (151~160)
+最大 <code>SP</code>: 54 (50~60)
+STR: 20 (18~22)
+AGI: 22 (21~24)
+VIT: 16 (16~20)
+INT: 40 (39~45)
+DEX: 29 (25~34)
+LUK: 14 (13~15)</p>
+<p><a id="cmd-homshuffle"></a></p>
+<h3><code>homshuffle</code></h3>
+<pre><code class="language-text">@homshuffle
+</code></pre>
+<p>重新计算生命体属性，就好像生命体是从等级 1 重新调平的。</p>
+<p><a id="cmd-homtalk"></a></p>
+<h3><code>homtalk</code></h3>
+<pre><code class="language-text">@homtalk &lt;message&gt;
+</code></pre>
+<p>命令玩家的生命体会说什么。</p>
+<p><a id="cmd-homlevel"></a></p>
+<h3><code>homlevel</code></h3>
+<pre><code class="language-text">@homlevel &lt;+/- amount&gt;
+</code></pre>
+<p>将生命体等级更改指定的量。</p>
+<p><a id="cmd-homfriendly"></a></p>
+<h3><code>homfriendly</code></h3>
+<pre><code class="language-text">@homfriendly &lt;0-1000&gt;
+</code></pre>
+<p>设置你的生命体的亲密度等级，其中 1000 为“忠诚”。</p>
+<p><a id="cmd-homhungry"></a></p>
+<h3><code>homhungry</code></h3>
+<pre><code class="language-text">@homhungry &lt;0-100&gt;
+</code></pre>
+<p>设置生命体的饥饿度等级，其中 100 被“塞满”。</p>
+<table>
+<thead>
+<tr>
+<th>10。通道命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-join"></a></p>
+<h3><code>join</code> / <code>channel</code></h3>
+<pre><code class="language-text">@join &lt;#channel_name&gt; {&lt;password&gt;}
+@channel join &lt;#channel_name&gt; {&lt;password&gt;}
+</code></pre>
+<p>加入指定频道。</p>
+<p><a id="cmd-channel"></a></p>
+<h3><code>channel</code></h3>
+<pre><code class="language-text">@channel leave &lt;#channel_name&gt;
+</code></pre>
+<p>离开指定频道。</p>
+<p><a id="cmd-channel-2"></a></p>
+<h3><code>channel</code></h3>
+<pre><code class="language-text">@channel create &lt;#channel_name&gt; &lt;channel_password&gt;
+</code></pre>
+<p>创建一个新通道。
+<code>allow_user_channel_creation</code> 必须是 <code>/conf/channels.conf</code> 中的启用。</p>
+<p><a id="cmd-channel-3"></a></p>
+<h3><code>channel</code></h3>
+<pre><code class="language-text">@channel delete &lt;#channel_name&gt;
+</code></pre>
+<p>销毁指定通道。</p>
+<p><a id="cmd-channel-4"></a></p>
+<h3><code>channel</code> / <code>channel</code> / <code>channel</code></h3>
+<pre><code class="language-text">@channel list
+@channel list mine
+@channel list colors
+</code></pre>
+<p>'list' 显示所有公共频道的列表。
+“列出我的”显示你已加入的频道列表。
+“列表颜色”显示自定义通道的所有可用颜色的列表。</p>
+<p><a id="cmd-fontcolor"></a></p>
+<h3><code>fontcolor</code></h3>
+<pre><code class="language-text">@fontcolor &lt;color_name&gt;
+</code></pre>
+<p>仅设置调用脚本的角色的频道聊天字体颜色。
+键入 <code>Normal</code> 将文本恢复为正常通道颜色。
+如果未给出参数，则显示可用颜色的列表。
+选项 <code>ColorOverride</code> 必须是启用才能生效。</p>
+<p><a id="cmd-channel-5"></a></p>
+<h3><code>channel</code></h3>
+<pre><code class="language-text">@channel setcolor &lt;#channel_name&gt; &lt;color_name&gt;
+</code></pre>
+<p>更改指定通道的文本颜色。
+你必须是频道的所有者或拥有 <code>channel_admin</code> 权限。
+所有颜色均在 <code>/conf/channels.conf</code> 中定义。</p>
+<p><a id="cmd-channel-6"></a></p>
+<h3><code>channel</code></h3>
+<pre><code class="language-text">@channel setopt &lt;#channel_name&gt; &lt;option&gt; &lt;value&gt;
+</code></pre>
+<p>为指定通道设置选项和值。
+你必须是频道的所有者或拥有 <code>channel_admin</code> 权限。</p>
+<p>可用选项：
+-- <code>JoinAnnounce &lt;1|0&gt;</code> ：当新的玩家进入时切换频道公告。
+-- <code>MessageDelay &lt;0-10&gt;</code> ：设置发送到通道的消息的延迟（以秒为单位）。
+-- <code>ColorOverride &lt;1|0&gt;</code> ：切换玩家的权限以通过 <code>@fontcolor</code> 更改其颜色。</p>
+<p><a id="cmd-channel-7"></a></p>
+<h3><code>channel</code> / <code>channel</code> / <code>channel</code> / <code>channel</code></h3>
+<pre><code class="language-text">@channel ban &lt;#channel_name&gt; &lt;player&gt;
+@channel unban &lt;#channel_name&gt; &lt;player&gt;
+@channel unbanall &lt;#channel_name&gt;
+@channel banlist &lt;#channel_name&gt;
+</code></pre>
+<p>从指定频道禁止或取消禁止玩家。
+'unbanall' 清除该频道的所有禁令。
+'banlist' 显示频道中禁止的所有玩家的列表。</p>
+<p><a id="cmd-channel-8"></a></p>
+<h3><code>channel</code> / <code>channel</code></h3>
+<pre><code class="language-text">@channel bindto &lt;#channel_name&gt;
+@channel unbind
+</code></pre>
+<p>将你的全局聊天与指定频道绑定或解除绑定，将所有全局消息发送到指定频道。</p>
+<p><a id="cmd-setquest"></a></p>
+<h3><code>setquest</code> / <code>erasequest</code> / <code>completequest</code> / <code>checkquest</code></h3>
+<pre><code class="language-text">@setquest &lt;quest ID&gt;
+@erasequest &lt;quest ID&gt;
+@completequest &lt;quest ID&gt;
+@checkquest &lt;quest ID&gt;
+</code></pre>
+<p><code>Changes/checks</code> 指定任务 <code>ID</code> 的状态。</p>
+<table>
+<thead>
+<tr>
+<th>11。 宗族命令</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-clanspy"></a></p>
+<h3><code>clanspy</code></h3>
+<pre><code class="language-text">@clanspy &lt;clan name&gt;
+</code></pre>
+<p>允许你监视任何宗族的宗族聊天。
+该宗族中至少有一名成员必须在线。
+<code>NOTE</code>：需要配置地图服务器才能启用间谍活动以使用本命令（<code>enable_spy</code>：是）</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="script_commands.html"><small>上一篇</small>脚本命令参考手册</a><a href="mapflags.html"><small>下一篇</small>地图标志参考</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">229 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-3"><a href="#cmd-version">version</a></li><li class="ra-toc-level-3"><a href="#cmd-rates">rates</a></li><li class="ra-toc-level-3"><a href="#cmd-time">time</a></li><li class="ra-toc-level-3"><a href="#cmd-uptime">uptime</a></li><li class="ra-toc-level-3"><a href="#cmd-refresh">refresh / refreshall</a></li><li class="ra-toc-level-3"><a href="#cmd-showexp">showexp</a></li><li class="ra-toc-level-3"><a href="#cmd-showzeny">showzeny</a></li><li class="ra-toc-level-3"><a href="#cmd-showdelay">showdelay</a></li><li class="ra-toc-level-3"><a href="#cmd-noask">noask</a></li><li class="ra-toc-level-3"><a href="#cmd-noks">noks</a></li><li class="ra-toc-level-3"><a href="#cmd-font">font</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart">agitstart / agitend</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart2">agitstart2 / agitend2</a></li><li class="ra-toc-level-3"><a href="#cmd-agitstart3">agitstart3 / agitend3</a></li><li class="ra-toc-level-3"><a href="#cmd-pvpon">pvpon / pvpoff</a></li><li class="ra-toc-level-3"><a href="#cmd-gvgon">gvgon / gvgoff</a></li><li class="ra-toc-level-3"><a href="#cmd-skillon">skillon / skilloff</a></li><li class="ra-toc-level-3"><a href="#cmd-allowks">allowks</a></li><li class="ra-toc-level-3"><a href="#cmd-day">day / night</a></li><li class="ra-toc-level-3"><a href="#cmd-sound">sound</a></li><li class="ra-toc-level-3"><a href="#cmd-snow">snow / clouds / clouds2 / fog / fireworks / sakura / leaves</a></li><li class="ra-toc-level-3"><a href="#cmd-clearweather">clearweather</a></li><li class="ra-toc-level-3"><a href="#cmd-mapflag">mapflag</a></li><li class="ra-toc-level-3"><a href="#cmd-addwarp">addwarp</a></li><li class="ra-toc-level-3"><a href="#cmd-addwarp-2">addwarp</a></li><li class="ra-toc-level-3"><a href="#cmd-effect">effect</a></li><li class="ra-toc-level-3"><a href="#cmd-misceffect">misceffect</a></li><li class="ra-toc-level-3"><a href="#cmd-displayskill">displayskill</a></li><li class="ra-toc-level-3"><a href="#cmd-option">option</a></li><li class="ra-toc-level-3"><a href="#cmd-displaystatus">displaystatus</a></li><li class="ra-toc-level-3"><a href="#cmd-send">send</a></li><li class="ra-toc-level-3"><a href="#cmd-mapinfo">mapinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-gat">gat</a></li><li class="ra-toc-level-3"><a href="#cmd-showrate">showrate</a></li><li class="ra-toc-level-3"><a href="#cmd-mobinfo">mobinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-mobinfo-2">mobinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-iteminfo">iteminfo</a></li><li class="ra-toc-level-3"><a href="#cmd-iteminfo-2">iteminfo</a></li><li class="ra-toc-level-3"><a href="#cmd-whodrops">whodrops</a></li><li class="ra-toc-level-3"><a href="#cmd-autoloot">autoloot</a></li><li class="ra-toc-level-3"><a href="#cmd-alootid">alootid / alootid</a></li><li class="ra-toc-level-3"><a href="#cmd-autoloottype">autoloottype / autoloottype</a></li><li class="ra-toc-level-3"><a href="#cmd-mobsearch">mobsearch</a></li><li class="ra-toc-level-3"><a href="#cmd-idsearch">idsearch</a></li><li class="ra-toc-level-3"><a href="#cmd-showmobs">showmobs</a></li><li class="ra-toc-level-3"><a href="#cmd-whereis">whereis</a></li><li class="ra-toc-level-3"><a href="#cmd-skillid">skillid</a></li><li class="ra-toc-level-3"><a href="#cmd-skilltree">skilltree</a></li><li class="ra-toc-level-3"><a href="#cmd-questskill">questskill / lostskill</a></li><li class="ra-toc-level-3"><a href="#cmd-useskill">useskill</a></li><li class="ra-toc-level-3"><a href="#cmd-useskill-2">useskill</a></li><li class="ra-toc-level-3"><a href="#cmd-commands">commands</a></li><li class="ra-toc-level-3"><a href="#cmd-charcommands">charcommands</a></li><li class="ra-toc-level-3"><a href="#cmd-help">help</a></li><li class="ra-toc-level-3"><a href="#cmd-exp">exp</a></li><li class="ra-toc-level-3"><a href="#cmd-stats">stats</a></li><li class="ra-toc-level-3"><a href="#cmd-storagelist">storagelist</a></li><li class="ra-toc-level-3"><a href="#cmd-cartlist">cartlist</a></li><li class="ra-toc-level-3"><a href="#cmd-itemlist">itemlist</a></li><li class="ra-toc-level-3"><a href="#cmd-who">who / who2 / who3</a></li><li class="ra-toc-level-3"><a href="#cmd-who-2">who / who2 / who3 / whomap / whomap2 / whomap3</a></li><li class="ra-toc-level-3"><a href="#cmd-whomap">whomap / whomap2 / whomap3 / whogm</a></li><li class="ra-toc-level-3"><a href="#cmd-users">users</a></li><li class="ra-toc-level-3"><a href="#cmd-where">where</a></li><li class="ra-toc-level-3"><a href="#cmd-jailtime">jailtime</a></li><li class="ra-toc-level-3"><a href="#cmd-accinfo">accinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-accinfo-2">accinfo</a></li><li class="ra-toc-level-3"><a href="#cmd-me">me</a></li><li class="ra-toc-level-3"><a href="#cmd-storage">storage</a></li><li class="ra-toc-level-3"><a href="#cmd-mail">mail</a></li><li class="ra-toc-level-3"><a href="#cmd-auction">auction</a></li><li class="ra-toc-level-3"><a href="#cmd-identify">identify / identifyall</a></li><li class="ra-toc-level-3"><a href="#cmd-identifyall">identifyall / trade</a></li><li class="ra-toc-level-3"><a href="#cmd-autotrade">autotrade</a></li><li class="ra-toc-level-3"><a href="#cmd-monster">monster</a></li><li class="ra-toc-level-3"><a href="#cmd-monstersmall">monstersmall / monsterbig</a></li><li class="ra-toc-level-3"><a href="#cmd-summon">summon</a></li><li class="ra-toc-level-3"><a href="#cmd-clone">clone / slaveclone / evilclone</a></li><li class="ra-toc-level-3"><a href="#cmd-clone-2">clone / slaveclone / evilclone / item</a></li><li class="ra-toc-level-3"><a href="#cmd-item2">item2</a></li><li class="ra-toc-level-3"><a href="#cmd-itembound">itembound / itembound2</a></li><li class="ra-toc-level-3"><a href="#cmd-delitem">delitem</a></li><li class="ra-toc-level-3"><a href="#cmd-produce">produce</a></li><li class="ra-toc-level-3"><a href="#cmd-produce-2">produce</a></li><li class="ra-toc-level-3"><a href="#cmd-refine">refine</a></li><li class="ra-toc-level-3"><a href="#cmd-grade">grade</a></li><li class="ra-toc-level-3"><a href="#cmd-repairall">repairall</a></li><li class="ra-toc-level-3"><a href="#cmd-dropall">dropall</a></li><li class="ra-toc-level-3"><a href="#cmd-dropall-2">dropall / stockall</a></li><li class="ra-toc-level-3"><a href="#cmd-stockall">stockall / storeall</a></li><li class="ra-toc-level-3"><a href="#cmd-itemreset">itemreset</a></li><li class="ra-toc-level-3"><a href="#cmd-clearstorage">clearstorage / cleargstorage</a></li><li class="ra-toc-level-3"><a href="#cmd-clearcart">clearcart</a></li><li class="ra-toc-level-3"><a href="#cmd-cleanarea">cleanarea / cleanmap</a></li><li class="ra-toc-level-3"><a href="#cmd-save">save</a></li><li class="ra-toc-level-3"><a href="#cmd-memo">memo</a></li><li class="ra-toc-level-3"><a href="#cmd-load">load</a></li><li class="ra-toc-level-3"><a href="#cmd-jump">jump</a></li><li class="ra-toc-level-3"><a href="#cmd-go">go</a></li><li class="ra-toc-level-3"><a href="#cmd-warp">warp</a></li><li class="ra-toc-level-3"><a href="#cmd-jumpto">jumpto</a></li><li class="ra-toc-level-3"><a href="#cmd-follow">follow</a></li><li class="ra-toc-level-3"><a href="#cmd-recall">recall</a></li><li class="ra-toc-level-3"><a href="#cmd-recallall">recallall</a></li><li class="ra-toc-level-3"><a href="#cmd-tonpc">tonpc</a></li><li class="ra-toc-level-3"><a href="#cmd-killer">killer</a></li><li class="ra-toc-level-3"><a href="#cmd-killable">killable</a></li><li class="ra-toc-level-3"><a href="#cmd-blvl">blvl / jlvl</a></li><li class="ra-toc-level-3"><a href="#cmd-str">str / agi / vit / int / dex / luk</a></li><li class="ra-toc-level-3"><a href="#cmd-allstats">allstats</a></li><li class="ra-toc-level-3"><a href="#cmd-allskill">allskill</a></li><li class="ra-toc-level-3"><a href="#cmd-stpoint">stpoint / skpoint</a></li><li class="ra-toc-level-3"><a href="#cmd-resetstat">resetstat</a></li><li class="ra-toc-level-3"><a href="#cmd-resetskill">resetskill</a></li><li class="ra-toc-level-3"><a href="#cmd-reset">reset</a></li><li class="ra-toc-level-3"><a href="#cmd-feelreset">feelreset</a></li><li class="ra-toc-level-3"><a href="#cmd-hatereset">hatereset</a></li><li class="ra-toc-level-3"><a href="#cmd-jobchange">jobchange / jobchange</a></li><li class="ra-toc-level-3"><a href="#cmd-speed">speed</a></li><li class="ra-toc-level-3"><a href="#cmd-spiritball">spiritball</a></li><li class="ra-toc-level-3"><a href="#cmd-soulball">soulball</a></li><li class="ra-toc-level-3"><a href="#cmd-mount">mount / mount / mount2</a></li><li class="ra-toc-level-3"><a href="#cmd-zeny">zeny</a></li><li class="ra-toc-level-3"><a href="#cmd-cash">cash</a></li><li class="ra-toc-level-3"><a href="#cmd-points">points</a></li><li class="ra-toc-level-3"><a href="#cmd-model">model / hairstyle / haircolor / dye / bodystyle</a></li><li class="ra-toc-level-3"><a href="#cmd-changelook">changelook</a></li><li class="ra-toc-level-3"><a href="#cmd-costume">costume</a></li><li class="ra-toc-level-3"><a href="#cmd-changedress">changedress</a></li><li class="ra-toc-level-3"><a href="#cmd-fakename">fakename</a></li><li class="ra-toc-level-3"><a href="#cmd-size">size / sizeall</a></li><li class="ra-toc-level-3"><a href="#cmd-duel">duel / duel / invite / accept / reject / leave</a></li><li class="ra-toc-level-3"><a href="#cmd-heal">heal</a></li><li class="ra-toc-level-3"><a href="#cmd-alive">alive / raisemap / raise</a></li><li class="ra-toc-level-3"><a href="#cmd-alive-2">alive / raisemap / raise / disguise / undisguise / disguiseall / undisguiseall</a></li><li class="ra-toc-level-3"><a href="#cmd-monsterignore">monsterignore</a></li><li class="ra-toc-level-3"><a href="#cmd-hide">hide</a></li><li class="ra-toc-level-3"><a href="#cmd-npctalk">npctalk</a></li><li class="ra-toc-level-3"><a href="#cmd-vip">vip</a></li><li class="ra-toc-level-3"><a href="#cmd-vip-2">vip</a></li><li class="ra-toc-level-3"><a href="#cmd-fullstrip">fullstrip</a></li><li class="ra-toc-level-3"><a href="#cmd-cart">cart</a></li><li class="ra-toc-level-3"><a href="#cmd-cloneequip">cloneequip / cloneequip</a></li><li class="ra-toc-level-3"><a href="#cmd-clonestat">clonestat / clonestat</a></li><li class="ra-toc-level-3"><a href="#cmd-limitedsale">limitedsale</a></li><li class="ra-toc-level-3"><a href="#cmd-camerainfo">camerainfo</a></li><li class="ra-toc-level-3"><a href="#cmd-enchantgradeui">enchantgradeui</a></li><li class="ra-toc-level-3"><a href="#cmd-setcard">setcard</a></li><li class="ra-toc-level-3"><a href="#cmd-resetcooltime">resetcooltime</a></li><li class="ra-toc-level-3"><a href="#cmd-langtype">langtype</a></li><li class="ra-toc-level-3"><a href="#cmd-email">email</a></li><li class="ra-toc-level-3"><a href="#cmd-email-2">email</a></li><li class="ra-toc-level-3"><a href="#cmd-changesex">changesex</a></li><li class="ra-toc-level-3"><a href="#cmd-changecharsex">changecharsex</a></li><li class="ra-toc-level-3"><a href="#cmd-marry">marry / divorce</a></li><li class="ra-toc-level-3"><a href="#cmd-adopt">adopt</a></li><li class="ra-toc-level-3"><a href="#cmd-refineui">refineui</a></li><li class="ra-toc-level-3"><a href="#cmd-stylist">stylist</a></li><li class="ra-toc-level-3"><a href="#cmd-request">request</a></li><li class="ra-toc-level-3"><a href="#cmd-gmotd">gmotd</a></li><li class="ra-toc-level-3"><a href="#cmd-broadcast">broadcast</a></li><li class="ra-toc-level-3"><a href="#cmd-localbroadcast">localbroadcast</a></li><li class="ra-toc-level-3"><a href="#cmd-broadcast-2">broadcast / localbroadcast / kami / kamib / kamic / lkami</a></li><li class="ra-toc-level-3"><a href="#cmd-kami">kami / kamib / kamic / lkami</a></li><li class="ra-toc-level-3"><a href="#cmd-kamic">kamic / killmonster / killmonster2</a></li><li class="ra-toc-level-3"><a href="#cmd-kill">kill / nuke / doommap / doom</a></li><li class="ra-toc-level-3"><a href="#cmd-kill-2">kill / nuke / doommap / doom / mute / mutearea / unmute</a></li><li class="ra-toc-level-3"><a href="#cmd-mutearea">mutearea / jail / jailfor / unjail</a></li><li class="ra-toc-level-3"><a href="#cmd-kick">kick</a></li><li class="ra-toc-level-3"><a href="#cmd-kickall">kickall</a></li><li class="ra-toc-level-3"><a href="#cmd-ban">ban / unban</a></li><li class="ra-toc-level-3"><a href="#cmd-ban-2">ban</a></li><li class="ra-toc-level-3"><a href="#cmd-block">block / unblock</a></li><li class="ra-toc-level-3"><a href="#cmd-charban">charban / charunban</a></li><li class="ra-toc-level-3"><a href="#cmd-charban-2">charban</a></li><li class="ra-toc-level-3"><a href="#cmd-mapexit">mapexit</a></li><li class="ra-toc-level-3"><a href="#cmd-reload">reload / reloadatcommand / reloadbattleconf / reloadinstancedb / reloaditemdb / reloadmobdb / reloadmotd / reloadmsgconf / reloadpcdb / reloadquestdb / reloadscript / reloadskilldb / reloadstatusdb / reloadachievementdb / reloadattendancedb / reloadbarterdb</a></li><li class="ra-toc-level-3"><a href="#cmd-set">set</a></li><li class="ra-toc-level-3"><a href="#cmd-setbattleflag">setbattleflag</a></li><li class="ra-toc-level-3"><a href="#cmd-adjgroup">adjgroup</a></li><li class="ra-toc-level-3"><a href="#cmd-addperm">addperm / rmvperm</a></li><li class="ra-toc-level-3"><a href="#cmd-npcmove">npcmove</a></li><li class="ra-toc-level-3"><a href="#cmd-hidenpc">hidenpc / shownpc</a></li><li class="ra-toc-level-3"><a href="#cmd-loadnpc">loadnpc</a></li><li class="ra-toc-level-3"><a href="#cmd-loadnpc-2">loadnpc / unloadnpc</a></li><li class="ra-toc-level-3"><a href="#cmd-unloadnpc">unloadnpc / unloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-unloadnpcfile">unloadnpcfile / reloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-reloadnpcfile">reloadnpcfile</a></li><li class="ra-toc-level-3"><a href="#cmd-party">party</a></li><li class="ra-toc-level-3"><a href="#cmd-partyoption">partyoption</a></li><li class="ra-toc-level-3"><a href="#cmd-changeleader">changeleader</a></li><li class="ra-toc-level-3"><a href="#cmd-partyrecall">partyrecall</a></li><li class="ra-toc-level-3"><a href="#cmd-partyspy">partyspy</a></li><li class="ra-toc-level-3"><a href="#cmd-partysharelvl">partysharelvl</a></li><li class="ra-toc-level-3"><a href="#cmd-guild">guild</a></li><li class="ra-toc-level-3"><a href="#cmd-breakguild">breakguild</a></li><li class="ra-toc-level-3"><a href="#cmd-changegm">changegm</a></li><li class="ra-toc-level-3"><a href="#cmd-guildstorage">guildstorage</a></li><li class="ra-toc-level-3"><a href="#cmd-glvl">glvl</a></li><li class="ra-toc-level-3"><a href="#cmd-disguiseguild">disguiseguild / undisguiseguild</a></li><li class="ra-toc-level-3"><a href="#cmd-sizeguild">sizeguild</a></li><li class="ra-toc-level-3"><a href="#cmd-guildrecall">guildrecall</a></li><li class="ra-toc-level-3"><a href="#cmd-guildspy">guildspy</a></li><li class="ra-toc-level-3"><a href="#cmd-makeegg">makeegg</a></li><li class="ra-toc-level-3"><a href="#cmd-hatch">hatch</a></li><li class="ra-toc-level-3"><a href="#cmd-pettalk">pettalk</a></li><li class="ra-toc-level-3"><a href="#cmd-petrename">petrename</a></li><li class="ra-toc-level-3"><a href="#cmd-petfriendly">petfriendly</a></li><li class="ra-toc-level-3"><a href="#cmd-pethungry">pethungry</a></li><li class="ra-toc-level-3"><a href="#cmd-makehomun">makehomun</a></li><li class="ra-toc-level-3"><a href="#cmd-homevolution">homevolution / hommutate</a></li><li class="ra-toc-level-3"><a href="#cmd-hominfo">hominfo / homstats</a></li><li class="ra-toc-level-3"><a href="#cmd-homshuffle">homshuffle</a></li><li class="ra-toc-level-3"><a href="#cmd-homtalk">homtalk</a></li><li class="ra-toc-level-3"><a href="#cmd-homlevel">homlevel</a></li><li class="ra-toc-level-3"><a href="#cmd-homfriendly">homfriendly</a></li><li class="ra-toc-level-3"><a href="#cmd-homhungry">homhungry</a></li><li class="ra-toc-level-3"><a href="#cmd-join">join / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-2">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-3">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-4">channel / channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-fontcolor">fontcolor</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-5">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-6">channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-7">channel / channel / channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-channel-8">channel / channel</a></li><li class="ra-toc-level-3"><a href="#cmd-setquest">setquest / erasequest / completequest / checkquest</a></li><li class="ra-toc-level-3"><a href="#cmd-clanspy">clanspy</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

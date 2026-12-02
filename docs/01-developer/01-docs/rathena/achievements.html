@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="成就数据库结构，随缘仙境 rAthena 中文开发文档。">
+<title>成就数据库结构 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html" aria-current="page">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">数据库结构</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="成就数据库结构">成就数据库结构</h1>
+<p>原文：<a href="achievements.md">achievements.md</a><br />
+原作者：rAthena Dev Team</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#id">身份证号</a></li>
+<li><a href="#group">集团</a></li>
+<li><a href="#valid-groups">有效组别</a></li>
+<li><a href="#name">名称</a></li>
+<li><a href="#targets">目标</a></li>
+<li><a href="#condition">条件</a></li>
+<li><a href="#map">地图</a></li>
+<li><a href="#dependents">家属</a></li>
+<li><a href="#rewards">奖励</a></li>
+<li><a href="#score">分数</a></li>
+<li><a href="#example">示例</a></li>
+</ul>
+<p><a id="id"></a></p>
+<h3>身份证号</h3>
+<p>独特成就<code>ID</code>。</p>
+<p><a id="group"></a></p>
+<h3>集团</h3>
+<p>成就组类型。
+每种成就类型都调用特定的目标检查。</p>
+<p><a id="valid-groups"></a></p>
+<h4>有效组别</h4>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>可用于通过脚本给出的自定义成就，无需触发事件。</td>
+</tr>
+<tr>
+<td><code>Add_Friend</code></td>
+<td>当玩家添加好友时触发。</td>
+</tr>
+<tr>
+<td><code>Adventure</code></td>
+<td>不会自动触发。这些由 <code>achievementcomplete</code> 脚本命令触发。</td>
+</tr>
+<tr>
+<td><code>Baby</code></td>
+<td>当玩家变成婴儿职业时触发。</td>
+</tr>
+<tr>
+<td><code>Battle</code></td>
+<td>当玩家杀死魔物时触发。</td>
+</tr>
+<tr>
+<td><code>Chatting</code></td>
+<td>Aegis 在与 <code>NPC</code> 交谈时使用此功能。这些由 <code>achievementupdate</code> 脚本命令触发。</td>
+</tr>
+<tr>
+<td><code>Chatting_Count</code></td>
+<td>当玩家打开聊天室并且其他人加入时触发。</td>
+</tr>
+<tr>
+<td><code>Chatting_Create</code></td>
+<td>当玩家创建聊天室时触发。</td>
+</tr>
+<tr>
+<td><code>Chatting_Dying</code></td>
+<td>当玩家创建聊天室并在其打开时死亡时触发。</td>
+</tr>
+<tr>
+<td><code>Eat</code></td>
+<td>未知（原文未说明）。</td>
+</tr>
+<tr>
+<td><code>Get_Item</code></td>
+<td>当玩家获得具有特定销售价值的道具时触发。</td>
+</tr>
+<tr>
+<td><code>Get_Zeny</code></td>
+<td>当玩家一次获得特定数量的 Zeny 时触发。</td>
+</tr>
+<tr>
+<td><code>Goal_Achieve</code></td>
+<td>当玩家的成就排名上升到等级时触发。</td>
+</tr>
+<tr>
+<td><code>Goal_Level</code></td>
+<td>当玩家的基本等级或职业等级更改时触发。</td>
+</tr>
+<tr>
+<td><code>Goal_Status</code></td>
+<td>当玩家的基本属性发生变化时触发。</td>
+</tr>
+<tr>
+<td><code>Job_Change</code></td>
+<td>当玩家的职业更改时触发。</td>
+</tr>
+<tr>
+<td><code>Marry</code></td>
+<td>当两个玩家结婚时触发。</td>
+</tr>
+<tr>
+<td><code>Party</code></td>
+<td>当玩家创建队伍时触发。</td>
+</tr>
+<tr>
+<td><code>Enchant_Fail</code></td>
+<td>当玩家无法精炼和装备时触发。</td>
+</tr>
+<tr>
+<td><code>Enchant_Success</code></td>
+<td>当玩家成功优化装备时触发。</td>
+</tr>
+<tr>
+<td><code>Spend_Zeny</code></td>
+<td>当玩家在供应商上花费任意数量的 Zeny 时触发。</td>
+</tr>
+<tr>
+<td><code>Taming</code></td>
+<td>当玩家驯服魔物时触发。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="name"></a></p>
+<h3>名称</h3>
+<p>成就名称。通过 <code>RODEX</code> 发送奖励时使用。</p>
+<p><a id="targets"></a></p>
+<h3>目标</h3>
+<p>成就所需的魔物名称和计数值的列表。目标计数也可用于
+保持计数器但与魔物杀戮无关的成就。上限为 <code>MAX_ACHIEVEMENT_OBJECTIVES</code>。参见
+下面的例子：</p>
+<p>玩家需要击杀 <code>5</code> 只蝎子和 <code>10</code> 只波利。</p>
+<pre><code class="language-text">  Targets:
+    - Id: 0
+      Mob: SCORPION
+      Count: 5
+    - Id: 1
+      Mob: PORING
+      Count: 10
+</code></pre>
+<p>玩家必须具有 100 或更多 <code>ARG0</code> 值。使用计数目标值对于增加的成就很有用
+以增量递增，并且不检查总数 (<code>UI_Type</code> = 1)。 <code>IE</code>：在 <code>achievement_list</code>.lub 文件中，<code>UI_Type</code> 0 显示为
+非增量，而 1 显示成就的完成进度条。</p>
+<pre><code class="language-text">Condition: &quot; ARG0 &gt;= 100 &quot;
+  Targets:
+    - Id: 0 // 数组索引值
+      Count: 100
+</code></pre>
+<p><a id="condition"></a></p>
+<h3>条件</h3>
+<p>必须满足条件声明才能将成就视为完成。接受脚本常量，玩家
+变量和 <code>ARGX</code> （其中 X 是参数向量值）。 <code>ARGX</code> 值从服务器发送到成就
+特殊事件的脚本引擎。请参阅下面的示例：</p>
+<p>当添加好友时，此函数将发送 1 参数 (<code>ARG0</code>)，其值为 i + 1。</p>
+<pre><code class="language-text">achievement_update_objective(f_sd, AG_ADD_FRIEND, 1, i + 1);
+</code></pre>
+<p>装备成功精炼时，向检查函数传入两个参数：<code>ARG0</code> 为武器等级，<code>ARG1</code> 为精炼等级。</p>
+<pre><code class="language-text">achievement_update_objective(sd, AG_REFINE_SUCCESS, 2, sd-&gt;inventory_data[i]-&gt;wlv, sd-&gt;inventory.u.items_inventory[i].refine);
+</code></pre>
+<p><a id="map"></a></p>
+<h3>地图</h3>
+<p>用于聊天组的地图名称，该组根据玩家的地图递增计数器。</p>
+<blockquote>
+<p><code>NOTICE</code>：此选项当前为禁用，直到官方行为得到确认。</p>
+</blockquote>
+<p><a id="dependents"></a></p>
+<h3>家属</h3>
+<p>在该成就被视为完成之前需要完成的成就 ID 列表。请参阅下面的示例：</p>
+<p>玩家必须首先完成成就 10001 和 10002。</p>
+<pre><code class="language-text">Dependents:
+  10001: true
+  10002: true
+</code></pre>
+<p>与导入一起使用，依赖的成就可以是禁用。 玩家现在只需要完成成就
+10001。</p>
+<pre><code class="language-text">Dependents:
+  10002: false
+</code></pre>
+<p><a id="rewards"></a></p>
+<h3>奖励</h3>
+<p>完成后给予的奖励列表。所有字段都是可选的。</p>
+<pre><code class="language-text">Item: Item Name
+Amount:
+  Amount of Item (Default: 1)
+Script: Bonus Script
+TitleId: Title ID
+</code></pre>
+<p><a id="score"></a></p>
+<h3>分数</h3>
+<p>完成时给出的成就点。</p>
+<p><a id="example"></a></p>
+<h3>示例</h3>
+<pre><code class="language-text"> - Id: 99
+   Group: Baby
+   Name: Example Achieve
+   Targets:
+     - Id: 0
+       Mob: XM_CELINE_KIMI
+       Count: 1
+   Condition: &quot; BaseLevel &gt;= 99 &quot;
+   Map: prontera
+   Dependents:
+     - Id: 100
+   Rewards:
+     Item: Shabby_Purse
+     Amount: 10
+     Script: &quot; specialeffect2 EF_BLESSING; sc_start SC_BLESSING,30000,10; &quot;
+     TitleId: 1000
+   Score: 10
+</code></pre>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="woe_time_explanation.html"><small>上一篇</small>WoE 攻城战时间配置说明</a><a href="captcha_db.html"><small>下一篇</small>验证码数据库结构</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">12 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#id">身份证号</a></li><li class="ra-toc-level-3"><a href="#group">集团</a></li><li class="ra-toc-level-4"><a href="#valid-groups">有效组别</a></li><li class="ra-toc-level-3"><a href="#name">名称</a></li><li class="ra-toc-level-3"><a href="#targets">目标</a></li><li class="ra-toc-level-3"><a href="#condition">条件</a></li><li class="ra-toc-level-3"><a href="#map">地图</a></li><li class="ra-toc-level-3"><a href="#dependents">家属</a></li><li class="ra-toc-level-3"><a href="#rewards">奖励</a></li><li class="ra-toc-level-3"><a href="#score">分数</a></li><li class="ra-toc-level-3"><a href="#example">示例</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="魔物数据库结构，随缘仙境 rAthena 中文开发文档。">
+<title>魔物数据库结构 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html" aria-current="page">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">数据库结构</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="魔物数据库结构">魔物数据库结构</h1>
+<p>原文：<a href="mob_db.txt">mob_db.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20201006</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#id"><code>ID</code></a></li>
+<li><a href="#spritename"><code>SpriteName</code></a></li>
+<li><a href="#name"><code>Name</code></a></li>
+<li><a href="#japanesename"><code>JapaneseName</code></a></li>
+<li><a href="#level"><code>Level</code></a></li>
+<li><a href="#hp"><code>Hp</code></a></li>
+<li><a href="#sp"><code>Sp</code></a></li>
+<li><a href="#baseexp"><code>BaseExp</code></a></li>
+<li><a href="#jobexp"><code>JobExp</code></a></li>
+<li><a href="#mvpexp"><code>MvpExp</code></a></li>
+<li><a href="#attack"><code>Attack</code></a></li>
+<li><a href="#attack2"><code>Attack2</code></a></li>
+<li><a href="#defense"><code>Defense</code></a></li>
+<li><a href="#magicdefense"><code>MagicDefense</code></a></li>
+<li><a href="#resistance"><code>Resistance</code></a></li>
+<li><a href="#magicresistance"><code>MagicResistance</code></a></li>
+<li><a href="#str"><code>Str</code></a></li>
+<li><a href="#agi"><code>Agi</code></a></li>
+<li><a href="#vit"><code>Vit</code></a></li>
+<li><a href="#int"><code>Int</code></a></li>
+<li><a href="#dex"><code>Dex</code></a></li>
+<li><a href="#luk"><code>Luk</code></a></li>
+<li><a href="#attackrange"><code>AttackRange</code></a></li>
+<li><a href="#skillrange"><code>SkillRange</code></a></li>
+<li><a href="#chaserange"><code>ChaseRange</code></a></li>
+<li><a href="#size"><code>Size</code></a></li>
+<li><a href="#race"><code>Race</code></a></li>
+<li><a href="#racegroups"><code>RaceGroups</code></a></li>
+<li><a href="#element"><code>Element</code></a></li>
+<li><a href="#elementlevel"><code>ElementLevel</code></a></li>
+<li><a href="#walkspeed"><code>WalkSpeed</code></a></li>
+<li><a href="#attackdelay"><code>AttackDelay</code></a></li>
+<li><a href="#attackmotion"><code>AttackMotion</code></a></li>
+<li><a href="#clientattackmotion"><code>ClientAttackMotion</code></a></li>
+<li><a href="#example"><code>Example</code></a></li>
+<li><a href="#damagemotion"><code>DamageMotion</code></a></li>
+<li><a href="#damagetaken"><code>DamageTaken</code></a></li>
+<li><a href="#groupid"><code>GroupId</code></a></li>
+<li><a href="#title"><code>Title</code></a></li>
+<li><a href="#ai"><code>Ai</code></a></li>
+<li><a href="#class"><code>Class</code></a></li>
+<li><a href="#modes"><code>Modes</code></a></li>
+<li><a href="#mvpdrops"><code>MvpDrops</code></a></li>
+<li><a href="#drops"><code>Drops</code></a></li>
+</ul>
+<p><code>mob_db</code>.yml 文件和结构的说明。</p>
+<p><a id="id"></a></p>
+<h2><code>ID</code></h2>
+<p>魔物的 <code>ID</code>。</p>
+<p><a id="spritename"></a></p>
+<h2><code>SpriteName</code></h2>
+<p>魔物的外观名称（<code>.act</code> 和 <code>.spr</code>）</p>
+<p><a id="name"></a></p>
+<h2><code>Name</code></h2>
+<p>魔物的名称，当你使用 <code>--en--</code> 时将使用该名称。</p>
+<p><a id="japanesename"></a></p>
+<h2><code>JapaneseName</code></h2>
+<p>魔物的名称，当你使用 <code>--ja--</code> 时将使用该名称。如果未定义，则默认为名称。</p>
+<p><a id="level"></a></p>
+<h2><code>Level</code></h2>
+<p>魔物的等级。</p>
+<p><a id="hp"></a></p>
+<h2><code>Hp</code></h2>
+<p>魔物的 <code>HP</code>。</p>
+<p><a id="sp"></a></p>
+<h2><code>Sp</code></h2>
+<p>魔物的 <code>SP</code>。</p>
+<p><a id="baseexp"></a></p>
+<h2><code>BaseExp</code></h2>
+<p>魔物的基本经验点。</p>
+<p><a id="jobexp"></a></p>
+<h2><code>JobExp</code></h2>
+<p>魔物的职业经验点。</p>
+<p><a id="mvpexp"></a></p>
+<h2><code>MvpExp</code></h2>
+<p>魔物给予玩家的 <code>MVP</code> 经验值，在击败它时获得 <code>MVP</code> 奖励。该 exp 是魔物给出的 exp 的百分比。</p>
+<p><a id="attack"></a></p>
+<h2><code>Attack</code></h2>
+<p>魔物的最小攻击（RE 模式前）</p>
+<p>魔物的基本攻击。 （RE 模式）</p>
+<p><a id="attack2"></a></p>
+<h2><code>Attack2</code></h2>
+<p>魔物的最大攻击力。如果未定义，Attack 的值将用作绝对攻击。 （RE 模式前）</p>
+<p>魔物的基本魔法攻击。 （RE 模式）</p>
+<p><a id="defense"></a></p>
+<h2><code>Defense</code></h2>
+<p>魔物的物理防御力，减少近战和远程物理 <code>attack/skill.</code></p>
+<p><a id="magicdefense"></a></p>
+<h2><code>MagicDefense</code></h2>
+<p>魔物的魔法防御力，减少魔法技能。</p>
+<p><a id="resistance"></a></p>
+<h2><code>Resistance</code></h2>
+<p>物理抗性魔物，减少近战和远程物理<code>attack/skill.</code></p>
+<p><a id="magicresistance"></a></p>
+<h2><code>MagicResistance</code></h2>
+<p>魔物的魔法抗性，降低魔法技能。</p>
+<p><a id="str"></a></p>
+<h2><code>Str</code></h2>
+<p>魔物的强度。影响 <code>ATK</code>。</p>
+<p><a id="agi"></a></p>
+<h2><code>Agi</code></h2>
+<p>魔物的敏捷性。影响 <code>FLEE</code>。</p>
+<p><a id="vit"></a></p>
+<h2><code>Vit</code></h2>
+<p>魔物的活力。添加额外的 <code>DEF</code>。</p>
+<p><a id="int"></a></p>
+<h2><code>Int</code></h2>
+<p>魔物的情报。添加额外的 <code>MATK</code>。</p>
+<p><a id="dex"></a></p>
+<h2><code>Dex</code></h2>
+<p>魔物的灵巧性。影响 <code>HIT</code> 速率。</p>
+<p><a id="luk"></a></p>
+<h2><code>Luk</code></h2>
+<p>魔物的运气。影响完美 <code>dodge/Lucky</code> <code>flee/Perfect</code> <code>flee/Lucky</code> 闪避率。</p>
+<p><a id="attackrange"></a></p>
+<h2><code>AttackRange</code></h2>
+<p>魔物攻击的范围。如果设置为1或2，则会设置为近战攻击。如果设置为3或更大，它将被设置为远程攻击。</p>
+<p><a id="skillrange"></a></p>
+<h2><code>SkillRange</code></h2>
+<p>最大技能范围。</p>
+<p><a id="chaserange"></a></p>
+<h2><code>ChaseRange</code></h2>
+<p>魔物的视线限制。如果设置为 1000 或更高，魔物将在整个地图上跟随你。</p>
+<p><a id="size"></a></p>
+<h2><code>Size</code></h2>
+<p>魔物的大小。</p>
+<p>小（默认）
+中等
+大号</p>
+<p><a id="race"></a></p>
+<h2><code>Race</code></h2>
+<p>魔物的种族。</p>
+<p>无形式（默认）
+亡灵
+野蛮
+植物
+昆虫
+鱼
+恶魔
+亚人
+天使
+龙</p>
+<p>人形不一样，也不包含玩家。</p>
+<p><a id="racegroups"></a></p>
+<h2><code>RaceGroups</code></h2>
+<p>特殊加成的辅助种族组。</p>
+<p><code>Goblin</code></p>
+<p><code>Kobold</code></p>
+<p><code>Orc</code></p>
+<p><code>Golem</code></p>
+<p><code>Guardian</code></p>
+<p><code>Ninja</code></p>
+<p><code>Gvg</code></p>
+<p><code>Battlefield</code></p>
+<p><code>Treasure</code></p>
+<p><code>Biolab</code></p>
+<p><code>Manuk</code></p>
+<p><code>Splendide</code></p>
+<p><code>Scaraba</code></p>
+<p><code>Ogh_Atk_Def</code></p>
+<p><code>Ogh_Hidden</code></p>
+<p><code>Bio5_Swordman_Thief</code></p>
+<p><code>Bio5_Acolyte_Merchant</code></p>
+<p><code>Bio5_Mage_Archer</code></p>
+<p><code>Bio5_Mvp</code></p>
+<p><code>Clocktower</code></p>
+<p><code>Thanatos</code></p>
+<p><code>Faceworm</code></p>
+<p><code>Hearthunter</code></p>
+<p><code>Rockridge</code></p>
+<p><code>Werner_Lab</code></p>
+<p><code>Temple_Demon</code></p>
+<p><code>Illusion_Vampire</code></p>
+<p><a id="element"></a></p>
+<h2><code>Element</code></h2>
+<p>魔物的属性。</p>
+<p>中性（默认）
+水
+地球
+火
+风
+毒药
+圣
+黑暗
+幽灵
+亡灵</p>
+<p><a id="elementlevel"></a></p>
+<h2><code>ElementLevel</code></h2>
+<p>属性等级的魔物。</p>
+<p><a id="walkspeed"></a></p>
+<h2><code>WalkSpeed</code></h2>
+<p>魔物的行走速度。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20</code></td>
+<td>最快 (<code>MIN_WALK_SPEED</code></td>
+</tr>
+<tr>
+<td><code>150</code></td>
+<td>正常 (<code>DEFAULT_WALK_SPEED</code>)</td>
+</tr>
+<tr>
+<td><code>1000</code></td>
+<td>最慢 (<code>MAX_WALK_SPEED</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><a id="attackdelay"></a></p>
+<h2><code>AttackDelay</code></h2>
+<p>魔物的攻击延迟，也称为 <code>ASPD</code>。低值意味着更快的攻击速度，但不要让它太低，否则当玩家被其中几个魔物围攻时，它会滞后。</p>
+<p><a id="attackmotion"></a></p>
+<h2><code>AttackMotion</code></h2>
+<p>攻击动画动作。低值意味着魔物的攻击将显示在较高的 <code>FPS</code> 中（也使其更短）。 （感谢 Wallex）</p>
+<p><a id="clientattackmotion"></a></p>
+<h2><code>ClientAttackMotion</code></h2>
+<p>从正常攻击开始到客户端显示伤害帧的时间。同时，你也会在客户端上被阻止。</p>
+<p>仅当你使用 <code>synchronize_damage</code> 功能 (<code>battle/battle.conf</code>) 时才需要此值。</p>
+<p>如果你创建了自定义外观，则需要将此值设置为 *<code>.act</code> 文件中伤害帧的时序。
+在 Act Editor 中，你可以通过将帧声音设置为“ATK”来设置伤害帧。如果你没有定义伤害框架，它将默认为倒数第二个框架
+框架。另请记住，动作编辑器显示的速度略有不准确。 Act Editor 中的每 25 毫秒实际上是 24 毫秒。</p>
+<p><a id="example"></a></p>
+<h2><code>Example</code></h2>
+<p>Drops 的动画速度为每帧 24 毫秒，第 13 帧（帧 #12）是伤害帧。这意味着伤害在 12 帧之后显示。</p>
+<p>这就是为什么 Drops 的 <code>ClientAttackMotion</code> 为 24*12 = 288。</p>
+<p><a id="damagemotion"></a></p>
+<h2><code>DamageMotion</code></h2>
+<p>受击动画时长，与 aMotion 的作用类似，但用于显示受击动作。同一数值也决定魔物或玩家受击后要等多久才能再次移动，即受击硬直。霸体（Endure）相当于 dMotion = 0。</p>
+<p><a id="damagetaken"></a></p>
+<h2><code>DamageTaken</code></h2>
+<p>魔物从玩家接收伤害的速率。</p>
+<p><a id="groupid"></a></p>
+<h2><code>GroupId</code></h2>
+<p>组 <code>ID</code> 应用在魔物上。如果 <code>battle_config</code>.<code>show_mob_info</code> 不是启用，则它仅适用于魔物。</p>
+<p><a id="title"></a></p>
+<h2><code>Title</code></h2>
+<p>标题应用于魔物。如果 <code>battle_config</code>.<code>show_mob_info</code> 不是启用，则它仅适用于魔物。</p>
+<p><a id="ai"></a></p>
+<h2><code>Ai</code></h2>
+<p>Aegis 魔物类型行为。完整的解释可以在 <code>doc/mob_db_mode_list.txt</code> 中找到。</p>
+<p><a id="class"></a></p>
+<h2><code>Class</code></h2>
+<p>Aegis 魔物类类型行为。完整的解释可以在 <code>doc/mob_db_mode_list.txt</code> 中找到。</p>
+<p><a id="modes"></a></p>
+<h2><code>Modes</code></h2>
+<p>未由 <code>AI</code> 或魔物的类定义的行为。完整的解释可以在 <code>doc/mob_db_mode_list.txt</code> 中找到。</p>
+<p><a id="mvpdrops"></a></p>
+<h2><code>MvpDrops</code></h2>
+<p><code>MVP</code> 掉落的道具列表。最多 3 道具 (<code>MAX_MVP_DROP</code>)。这些道具都不能被 <code>TF_STEAL</code> 窃取。</p>
+<ul>
+<li>道具 - 道具名称。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rate</code></td>
+<td>掉落倍率的道具、<code>n/10000.</code></td>
+</tr>
+<tr>
+<td><code>RandomOptionGroup</code></td>
+<td>随机词条组在删除时应用于道具。 （可选）</td>
+</tr>
+</tbody>
+</table>
+<p>索引索引用于覆盖道具。 （可选）</p>
+<p><a id="drops"></a></p>
+<h2><code>Drops</code></h2>
+<p>魔物掉落的道具列表。最多 10 道具 (<code>MAX_MOB_DROP</code>)。</p>
+<ul>
+<li>道具道具名称。
+对道具、<code>n/10000.</code> 进行评分掉落倍率
+<code>StealProtected</code> 如果道具与 <code>TF_STEAL</code> 屏蔽。 （默认值：假）
+<code>RandomOptionGroup</code> 随机词条组在删除时应用于道具。 （可选）
+索引索引用于覆盖道具。 （可选）</li>
+</ul>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="item_group.html"><small>上一篇</small>道具组数据库结构</a><a href="mob_avail.html"><small>下一篇</small>魔物外观替换数据库</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">45 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#id">ID</a></li><li class="ra-toc-level-2"><a href="#spritename">SpriteName</a></li><li class="ra-toc-level-2"><a href="#name">Name</a></li><li class="ra-toc-level-2"><a href="#japanesename">JapaneseName</a></li><li class="ra-toc-level-2"><a href="#level">Level</a></li><li class="ra-toc-level-2"><a href="#hp">Hp</a></li><li class="ra-toc-level-2"><a href="#sp">Sp</a></li><li class="ra-toc-level-2"><a href="#baseexp">BaseExp</a></li><li class="ra-toc-level-2"><a href="#jobexp">JobExp</a></li><li class="ra-toc-level-2"><a href="#mvpexp">MvpExp</a></li><li class="ra-toc-level-2"><a href="#attack">Attack</a></li><li class="ra-toc-level-2"><a href="#attack2">Attack2</a></li><li class="ra-toc-level-2"><a href="#defense">Defense</a></li><li class="ra-toc-level-2"><a href="#magicdefense">MagicDefense</a></li><li class="ra-toc-level-2"><a href="#resistance">Resistance</a></li><li class="ra-toc-level-2"><a href="#magicresistance">MagicResistance</a></li><li class="ra-toc-level-2"><a href="#str">Str</a></li><li class="ra-toc-level-2"><a href="#agi">Agi</a></li><li class="ra-toc-level-2"><a href="#vit">Vit</a></li><li class="ra-toc-level-2"><a href="#int">Int</a></li><li class="ra-toc-level-2"><a href="#dex">Dex</a></li><li class="ra-toc-level-2"><a href="#luk">Luk</a></li><li class="ra-toc-level-2"><a href="#attackrange">AttackRange</a></li><li class="ra-toc-level-2"><a href="#skillrange">SkillRange</a></li><li class="ra-toc-level-2"><a href="#chaserange">ChaseRange</a></li><li class="ra-toc-level-2"><a href="#size">Size</a></li><li class="ra-toc-level-2"><a href="#race">Race</a></li><li class="ra-toc-level-2"><a href="#racegroups">RaceGroups</a></li><li class="ra-toc-level-2"><a href="#element">Element</a></li><li class="ra-toc-level-2"><a href="#elementlevel">ElementLevel</a></li><li class="ra-toc-level-2"><a href="#walkspeed">WalkSpeed</a></li><li class="ra-toc-level-2"><a href="#attackdelay">AttackDelay</a></li><li class="ra-toc-level-2"><a href="#attackmotion">AttackMotion</a></li><li class="ra-toc-level-2"><a href="#clientattackmotion">ClientAttackMotion</a></li><li class="ra-toc-level-2"><a href="#example">Example</a></li><li class="ra-toc-level-2"><a href="#damagemotion">DamageMotion</a></li><li class="ra-toc-level-2"><a href="#damagetaken">DamageTaken</a></li><li class="ra-toc-level-2"><a href="#groupid">GroupId</a></li><li class="ra-toc-level-2"><a href="#title">Title</a></li><li class="ra-toc-level-2"><a href="#ai">Ai</a></li><li class="ra-toc-level-2"><a href="#class">Class</a></li><li class="ra-toc-level-2"><a href="#modes">Modes</a></li><li class="ra-toc-level-2"><a href="#mvpdrops">MvpDrops</a></li><li class="ra-toc-level-2"><a href="#drops">Drops</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

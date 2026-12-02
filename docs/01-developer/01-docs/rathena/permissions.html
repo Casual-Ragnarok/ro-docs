@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="玩家组权限参考，随缘仙境 rAthena 中文开发文档。">
+<title>玩家组权限参考 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html" aria-current="page">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="玩家组权限参考">玩家组权限参考</h1>
+<p>原文：<a href="permissions.txt">permissions.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20240414</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#cmd-permission_name"><code>permission_name</code></a></li>
+<li><a href="#cmd-can_trade"><code>can_trade</code></a></li>
+<li><a href="#cmd-can_party"><code>can_party</code></a></li>
+<li><a href="#cmd-attendance"><code>attendance</code></a></li>
+<li><a href="#cmd-all_skill"><code>all_skill</code></a></li>
+<li><a href="#cmd-all_equipment"><code>all_equipment</code></a></li>
+<li><a href="#cmd-skill_unconditional"><code>skill_unconditional</code></a></li>
+<li><a href="#cmd-join_chat"><code>join_chat</code></a></li>
+<li><a href="#cmd-kick_chat"><code>kick_chat</code></a></li>
+<li><a href="#cmd-view_hpmeter"><code>view_hpmeter</code></a></li>
+<li><a href="#cmd-view_equipment"><code>view_equipment</code></a></li>
+<li><a href="#cmd-hack_info"><code>hack_info</code></a></li>
+<li><a href="#cmd-disable_pvm"><code>disable_pvm</code></a></li>
+<li><a href="#cmd-disable_pvp"><code>disable_pvp</code></a></li>
+<li><a href="#cmd-can_trade_bounded"><code>can_trade_bounded</code></a></li>
+<li><a href="#cmd-item_unconditional"><code>item_unconditional</code></a></li>
+<li><a href="#cmd-trade_unconditional"><code>trade_unconditional</code></a></li>
+<li><a href="#cmd-all_commands"><code>all_commands</code></a></li>
+<li><a href="#cmd-disable_commands_when_dead"><code>disable_commands_when_dead</code></a></li>
+<li><a href="#cmd-hide_session"><code>hide_session</code></a></li>
+<li><a href="#cmd-who_display_aid"><code>who_display_aid</code></a></li>
+<li><a href="#cmd-any_warp"><code>any_warp</code></a></li>
+<li><a href="#cmd-mapmove"><code>mapmove</code> / <code>receive_requests</code></a></li>
+<li><a href="#cmd-show_bossmobs"><code>show_bossmobs</code></a></li>
+<li><a href="#cmd-channel_admin"><code>channel_admin</code></a></li>
+<li><a href="#cmd-use_check"><code>use_check</code></a></li>
+<li><a href="#cmd-use_changemaptype"><code>use_changemaptype</code></a></li>
+<li><a href="#cmd-command_enable"><code>command_enable</code></a></li>
+<li><a href="#cmd-bypass_stat_onclone"><code>bypass_stat_onclone</code></a></li>
+<li><a href="#cmd-bypass_max_stat"><code>bypass_max_stat</code></a></li>
+<li><a href="#cmd-macro_detect"><code>macro_detect</code></a></li>
+<li><a href="#cmd-macro_register"><code>macro_register</code></a></li>
+</ul>
+<p>可用权限及其功能列表。</p>
+<p>该文件描述了玩家组权限的功能，
+在“权限”括号下的 <code>/conf/groups.conf</code> 中配置。</p>
+<p><code>/conf/groups.conf</code> 中使用的权限名称位于星号“*”之后，
+而脚本和 src 中使用的常量名称位于括号 <code>()</code> 之间
+采用以下格式：</p>
+<p><a id="cmd-permission_name"></a></p>
+<h3><code>permission_name</code></h3>
+<pre><code class="language-text">*permission_name (PC_PERM_CONSTANT_NAME)
+</code></pre>
+<p>要搜索权限，请在其名称前写上“*”。
+该文件的格式如下：
+1。基本权限
+2。扩展权限
+3。命令相关</p>
+<table>
+<thead>
+<tr>
+<th>1。基本权限</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-can_trade"></a></p>
+<h3><code>can_trade</code></h3>
+<pre><code class="language-text">*can_trade (PC_PERM_TRADE)
+</code></pre>
+<p>允许玩家分发道具，例如通过交易、丢弃、
+自动售货、仓储、邮件等</p>
+<p><a id="cmd-can_party"></a></p>
+<h3><code>can_party</code></h3>
+<pre><code class="language-text">*can_party (PC_PERM_PARTY)
+</code></pre>
+<p>允许玩家创建并加入队伍。</p>
+<p><a id="cmd-attendance"></a></p>
+<h3><code>attendance</code></h3>
+<pre><code class="language-text">*attendance (PC_PERM_ATTENDANCE)
+</code></pre>
+<p>允许玩家使用每日考勤系统。</p>
+<table>
+<thead>
+<tr>
+<th>2。扩展权限</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-all_skill"></a></p>
+<h3><code>all_skill</code></h3>
+<pre><code class="language-text">*all_skill (PC_PERM_ALL_SKILL)
+</code></pre>
+<p>授予玩家玩家技能树中的所有可用技能。</p>
+<p><a id="cmd-all_equipment"></a></p>
+<h3><code>all_equipment</code></h3>
+<pre><code class="language-text">*all_equipment (PC_PERM_USE_ALL_EQUIPMENT)
+</code></pre>
+<p>允许玩家装备任何道具，无论要求如何（类、等级、
+等）。请注意，如果外观不存在，这可能会导致客户端错误。</p>
+<p><a id="cmd-skill_unconditional"></a></p>
+<h3><code>skill_unconditional</code></h3>
+<pre><code class="language-text">*skill_unconditional (PC_PERM_SKILL_UNCONDITIONAL)
+</code></pre>
+<p>允许玩家使用任何技能，无论所需条件如何（<code>SP</code>，
+道具等）。</p>
+<p><a id="cmd-join_chat"></a></p>
+<h3><code>join_chat</code></h3>
+<pre><code class="language-text">*join_chat (PC_PERM_JOIN_ALL_CHAT)
+</code></pre>
+<p>允许玩家加入受密码保护的聊天室。</p>
+<p><a id="cmd-kick_chat"></a></p>
+<h3><code>kick_chat</code></h3>
+<pre><code class="language-text">*kick_chat (PC_PERM_NO_CHAT_KICK)
+</code></pre>
+<p>防止玩家被踢出聊天室。</p>
+<p><a id="cmd-view_hpmeter"></a></p>
+<h3><code>view_hpmeter</code></h3>
+<pre><code class="language-text">*view_hpmeter (PC_PERM_VIEW_HPMETER)
+</code></pre>
+<p>允许玩家查看每个玩家的 <code>HP</code> 条。</p>
+<p><a id="cmd-view_equipment"></a></p>
+<h3><code>view_equipment</code></h3>
+<pre><code class="language-text">*view_equipment (PC_PERM_VIEW_EQUIPMENT)
+</code></pre>
+<p>允许玩家查看每个玩家的装备，无论如何
+玩家的设置。</p>
+<p><a id="cmd-hack_info"></a></p>
+<h3><code>hack_info</code></h3>
+<pre><code class="language-text">*hack_info (PC_PERM_RECEIVE_HACK_INFO)
+</code></pre>
+<p>允许玩家接收有关尝试破解的玩家的所有信息，
+恶搞名字等</p>
+<p><a id="cmd-disable_pvm"></a></p>
+<h3><code>disable_pvm</code></h3>
+<pre><code class="language-text">*disable_pvm (PC_PERM_DISABLE_PVM)
+</code></pre>
+<p>防止玩家攻击魔物。</p>
+<p><a id="cmd-disable_pvp"></a></p>
+<h3><code>disable_pvp</code></h3>
+<pre><code class="language-text">*disable_pvp (PC_PERM_DISABLE_PVP)
+</code></pre>
+<p>防止玩家攻击其他玩家。</p>
+<p><a id="cmd-can_trade_bounded"></a></p>
+<h3><code>can_trade_bounded</code></h3>
+<pre><code class="language-text">*can_trade_bounded (PC_PERM_TRADE_BOUNDED)
+</code></pre>
+<p>允许玩家使用有限的道具执行正常的道具操作（丢弃、出售、
+贸易等）。</p>
+<p><a id="cmd-item_unconditional"></a></p>
+<h3><code>item_unconditional</code></h3>
+<pre><code class="language-text">*item_unconditional (PC_PERM_ITEM_UNCONDITIONAL)
+</code></pre>
+<p>允许玩家消耗任何消耗品道具，无论要求如何
+（绕过noitemconspiration mapflag，道具的班级、性别、状态变化，
+道具延迟等）。</p>
+<p><a id="cmd-trade_unconditional"></a></p>
+<h3><code>trade_unconditional</code></h3>
+<pre><code class="language-text">*trade_unconditional (PC_PERM_TRADE_UNCONDITIONAL)
+</code></pre>
+<p>允许玩家忽略道具的交易条件（掉落、交易、出售、购物车、<code>storage/gstorage</code>、邮寄和拍卖）。</p>
+<table>
+<thead>
+<tr>
+<th>3。命令相关</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-all_commands"></a></p>
+<h3><code>all_commands</code></h3>
+<pre><code class="language-text">*all_commands (PC_PERM_USE_ALL_COMMANDS)
+</code></pre>
+<p>允许使用所有 at 命令和 char 命令。</p>
+<p><a id="cmd-disable_commands_when_dead"></a></p>
+<h3><code>disable_commands_when_dead</code></h3>
+<pre><code class="language-text">*disable_commands_when_dead (PC_PERM_DISABLE_CMD_DEAD)
+</code></pre>
+<p>当玩家失效时，禁用 atcommands 的使用。</p>
+<p><a id="cmd-hide_session"></a></p>
+<h3><code>hide_session</code></h3>
+<pre><code class="language-text">*hide_session (PC_PERM_HIDE_SESSION)
+</code></pre>
+<p>隐藏玩家会话，使其不被 at 命令显示（<code>@who</code>、<code>@whomap</code>、
+等）。</p>
+<p><a id="cmd-who_display_aid"></a></p>
+<h3><code>who_display_aid</code></h3>
+<pre><code class="language-text">*who_display_aid (PC_PERM_WHO_DISPLAY_AID)
+</code></pre>
+<p>显示 <code>@who</code> 命令中的所有 GM 和 <code>character/account</code> ID。</p>
+<p><a id="cmd-any_warp"></a></p>
+<h3><code>any_warp</code></h3>
+<pre><code class="language-text">*any_warp (PC_PERM_WARP_ANYWHERE)
+</code></pre>
+<p>允许玩家绕过 'nowarp'、'nowarpto'、'noteleport' 和 'nomemo'
+修改角色的地图或坐标的命令中的地图标志（<code>@memo</code>，</p>
+<p><a id="cmd-mapmove"></a></p>
+<h3><code>mapmove</code> / <code>receive_requests</code></h3>
+<pre><code class="language-text">@mapmove, @go, @jump, etc.).
+*receive_requests (PC_PERM_RECEIVE_REQUESTS)
+</code></pre>
+<p>允许玩家通过 <code>@requests</code> 命令接收请求。</p>
+<p><a id="cmd-show_bossmobs"></a></p>
+<h3><code>show_bossmobs</code></h3>
+<pre><code class="language-text">*show_bossmobs (PC_PERM_SHOW_BOSS)
+</code></pre>
+<p>在 <code>@showmobs</code> 命令中显示 boss 魔物。</p>
+<p><a id="cmd-channel_admin"></a></p>
+<h3><code>channel_admin</code></h3>
+<pre><code class="language-text">*channel_admin (PC_PERM_CHANNEL_ADMIN)
+</code></pre>
+<p>允许玩家修改 <code>#channel</code> 设置，无论所有权如何，并
+无需密码即可加入受密码保护的频道。</p>
+<p><a id="cmd-use_check"></a></p>
+<h3><code>use_check</code></h3>
+<pre><code class="language-text">*use_check (PC_PERM_USE_CHECK)
+</code></pre>
+<p>允许玩家使用客户端命令 /check（显示角色状态）。</p>
+<p><a id="cmd-use_changemaptype"></a></p>
+<h3><code>use_changemaptype</code></h3>
+<pre><code class="language-text">*use_changemaptype (PC_PERM_USE_CHANGEMAPTYPE)
+</code></pre>
+<p>允许玩家使用客户端命令 /changemaptype。</p>
+<p><a id="cmd-command_enable"></a></p>
+<h3><code>command_enable</code></h3>
+<pre><code class="language-text">*command_enable (PC_PERM_ENABLE_COMMAND)
+</code></pre>
+<p>允许在与 <code>NPC</code> 通话时使用 atcommand。</p>
+<p><a id="cmd-bypass_stat_onclone"></a></p>
+<h3><code>bypass_stat_onclone</code></h3>
+<pre><code class="language-text">*bypass_stat_onclone (PC_PERM_BYPASS_STAT_ONCLONE)
+</code></pre>
+<p>使用 <code>@clonestat</code> 时绕过最大参数限制</p>
+<p><a id="cmd-bypass_max_stat"></a></p>
+<h3><code>bypass_max_stat</code></h3>
+<pre><code class="language-text">*bypass_max_stat (PC_PERM_BYPASS_MAX_STAT)
+</code></pre>
+<p>允许绕过最大统计参数（位于 <code>conf/player.conf</code>）
+最大值 32,767。</p>
+<p><a id="cmd-macro_detect"></a></p>
+<h3><code>macro_detect</code></h3>
+<pre><code class="language-text">*macro_detect (PC_PERM_MACRO_DETECT)
+</code></pre>
+<p>允许玩家使用客户端命令 /<code>macro_detector</code>。</p>
+<p><a id="cmd-macro_register"></a></p>
+<h3><code>macro_register</code></h3>
+<pre><code class="language-text">*macro_register (PC_PERM_MACRO_REGISTER)
+</code></pre>
+<p>允许玩家使用客户端命令 /<code>macro_register</code> （用于添加新验证码）和 /<code>macro_preview</code> （用于通过 <code>ID</code> 预览验证码）。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="mapflags.html"><small>上一篇</small>地图标志参考</a><a href="item_bonus.html"><small>下一篇</small>道具脚本加成参考</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">33 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#cmd-permission_name">permission_name</a></li><li class="ra-toc-level-3"><a href="#cmd-can_trade">can_trade</a></li><li class="ra-toc-level-3"><a href="#cmd-can_party">can_party</a></li><li class="ra-toc-level-3"><a href="#cmd-attendance">attendance</a></li><li class="ra-toc-level-3"><a href="#cmd-all_skill">all_skill</a></li><li class="ra-toc-level-3"><a href="#cmd-all_equipment">all_equipment</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_unconditional">skill_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-join_chat">join_chat</a></li><li class="ra-toc-level-3"><a href="#cmd-kick_chat">kick_chat</a></li><li class="ra-toc-level-3"><a href="#cmd-view_hpmeter">view_hpmeter</a></li><li class="ra-toc-level-3"><a href="#cmd-view_equipment">view_equipment</a></li><li class="ra-toc-level-3"><a href="#cmd-hack_info">hack_info</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_pvm">disable_pvm</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_pvp">disable_pvp</a></li><li class="ra-toc-level-3"><a href="#cmd-can_trade_bounded">can_trade_bounded</a></li><li class="ra-toc-level-3"><a href="#cmd-item_unconditional">item_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-trade_unconditional">trade_unconditional</a></li><li class="ra-toc-level-3"><a href="#cmd-all_commands">all_commands</a></li><li class="ra-toc-level-3"><a href="#cmd-disable_commands_when_dead">disable_commands_when_dead</a></li><li class="ra-toc-level-3"><a href="#cmd-hide_session">hide_session</a></li><li class="ra-toc-level-3"><a href="#cmd-who_display_aid">who_display_aid</a></li><li class="ra-toc-level-3"><a href="#cmd-any_warp">any_warp</a></li><li class="ra-toc-level-3"><a href="#cmd-mapmove">mapmove / receive_requests</a></li><li class="ra-toc-level-3"><a href="#cmd-show_bossmobs">show_bossmobs</a></li><li class="ra-toc-level-3"><a href="#cmd-channel_admin">channel_admin</a></li><li class="ra-toc-level-3"><a href="#cmd-use_check">use_check</a></li><li class="ra-toc-level-3"><a href="#cmd-use_changemaptype">use_changemaptype</a></li><li class="ra-toc-level-3"><a href="#cmd-command_enable">command_enable</a></li><li class="ra-toc-level-3"><a href="#cmd-bypass_stat_onclone">bypass_stat_onclone</a></li><li class="ra-toc-level-3"><a href="#cmd-bypass_max_stat">bypass_max_stat</a></li><li class="ra-toc-level-3"><a href="#cmd-macro_detect">macro_detect</a></li><li class="ra-toc-level-3"><a href="#cmd-macro_register">macro_register</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

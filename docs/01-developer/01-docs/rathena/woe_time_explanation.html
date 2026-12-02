@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WoE 攻城战时间配置说明，随缘仙境 rAthena 中文开发文档。">
+<title>WoE 攻城战时间配置说明 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html" aria-current="page">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="woe-攻城战时间配置说明">WoE 攻城战时间配置说明</h1>
+<p>原文：<a href="woe_time_explanation.txt">woe_time_explanation.txt</a><br />
+原作者：erKURITA<br />
+原文更新日期：20161206</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<p>默认 WoE 控制脚本的时间判定说明。</p>
+<p>WoE 时间主要由两部分决定：定时标签 <code>OnClock&lt;time&gt;:</code>，以及读取时间的 <code>gettime(&lt;type&gt;)</code>。</p>
+<p><code>OnClock&lt;time&gt;:</code> 在服务器时间达到指定时刻时触发。时间使用 <code>HHMM</code> 格式，H 为小时、M 为分钟，例如 <code>OnClock2350:</code> 表示服务器时间 <code>23:50</code>。</p>
+<p><code>gettime(&lt;type&gt;)</code> 返回相应的时间分量：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DT_SECOND</code></td>
+<td>当前分钟内的秒数</td>
+</tr>
+<tr>
+<td><code>DT_MINUTE</code></td>
+<td>当前小时内的分钟数</td>
+</tr>
+<tr>
+<td><code>DT_HOUR</code></td>
+<td>当前小时</td>
+</tr>
+<tr>
+<td><code>DT_DAYOFWEEK</code></td>
+<td>星期，可使用 MONDAY～SUNDAY 常量</td>
+</tr>
+<tr>
+<td><code>DT_DAYOFMONTH</code></td>
+<td>当月第几日</td>
+</tr>
+<tr>
+<td><code>DT_MONTH</code></td>
+<td>月份，可使用 JANUARY～DECEMBER 常量</td>
+</tr>
+<tr>
+<td><code>DT_YEAR</code></td>
+<td>年份</td>
+</tr>
+<tr>
+<td><code>DT_DAYOFYEAR</code></td>
+<td>当年第几日</td>
+</tr>
+</tbody>
+</table>
+<p>因此可以组合检查分钟、小时、星期、月份等条件。</p>
+<p>先定义定时标签：</p>
+<pre><code class="language-text">OnClock2100: // 周二、周四开始
+OnClock2300: // 周二、周四结束
+OnClock1600: // 周六开始
+OnClock1800: // 周六结束
+</code></pre>
+<p>这四个标签共用下方代码：触发任意标签后，都会继续执行相同的时间条件检查。</p>
+<pre><code class="language-text">	if((gettime(DT_DAYOFWEEK)==TUESDAY) &amp;&amp; (gettime(DT_HOUR)&gt;=21 &amp;&amp; gettime(DT_HOUR)&lt;23)) goto L_Start;
+	if((gettime(DT_DAYOFWEEK)==THURSDAY) &amp;&amp; (gettime(DT_HOUR)&gt;=21 &amp;&amp; gettime(DT_HOUR)&lt;23)) goto L_Start;
+	if((gettime(DT_DAYOFWEEK)==SATURDAY) &amp;&amp; (gettime(DT_HOUR)&gt;=16 &amp;&amp; gettime(DT_HOUR)&lt;18)) goto L_Start;
+</code></pre>
+<p>开始和结束标签会进入同一段代码，因此必须再次判断当前是否处于活动时间。例如：</p>
+<pre><code class="language-text">	if((gettime(DT_DAYOFWEEK)==TUESDAY) &amp;&amp; (gettime(DT_HOUR)&gt;=21 &amp;&amp; gettime(DT_HOUR)&lt;23))
+</code></pre>
+<p>第一个比较读取 <code>DT_DAYOFWEEK</code>，检查今天是否为 <code>TUESDAY</code>。这里返回真假的是比较表达式；<code>gettime</code> 本身返回星期值。</p>
+<p>第二个比较读取 <code>DT_HOUR</code>，检查当前小时是否大于或等于 <code>21</code>；满足时，比较结果为 <code>1</code>。</p>
+<p>第三个比较同样读取小时，检查它是否小于 <code>23</code>。三个条件共同表示：周二 <code>21:00</code> 起至 <code>23:00</code> 前。</p>
+<p>括号用于明确条件的组合关系。下面用 X、Y、Z 代替实际比较表达式：</p>
+<pre><code class="language-text">	if ((X &amp;&amp; (Y &amp;&amp; Z))) goto L_Start;
+</code></pre>
+<p><code>Y &amp;&amp; Z</code> 表示 Y 与 Z 都成立。把这部分记为 G 后，条件可以写成：</p>
+<pre><code class="language-text">	if (X &amp;&amp; G) goto L_Start;
+</code></pre>
+<p>X 和 G 都成立时，跳转到 <code>L_Start</code>。也就是说，星期条件和两个小时条件必须同时满足。</p>
+<p>结束时间的检查如下：</p>
+<pre><code class="language-text">	if((gettime(DT_DAYOFWEEK)==TUESDAY) &amp;&amp; (gettime(DT_HOUR)==23)) goto L_End;
+	if((gettime(DT_DAYOFWEEK)==THURSDAY) &amp;&amp; (gettime(DT_HOUR)==23)) goto L_End;
+	if((gettime(DT_DAYOFWEEK)==SATURDAY) &amp;&amp; (gettime(DT_HOUR)==18)) goto L_End;
+	end;
+</code></pre>
+<p>这里分别比较星期和结束小时，两个条件都成立时跳转到 <code>L_End</code>。它检查的是结束时刻。</p>
+<p><code>OnAgitInit:</code> 在从角色服务器载入城堡数据后执行，也会检查是否正处于 WoE 时间。因此应检查整个活动时间区间，而不只依赖开始标签。</p>
+<p>下面的示例把活动设为每周一 <code>16:00</code> 开始、<code>22:00</code> 结束：</p>
+<pre><code class="language-text">OnClock1600: // 16:00，即下午 4 点
+OnClock2200: // 22:00，即晚上 10 点
+</code></pre>
+<pre><code class="language-text">OnAgitInit: // 只能写一次：上方放 OnClock 标签，下方放条件检查。
+</code></pre>
+<pre><code class="language-text">	if ((gettime(DT_DAYOFWEEK)==MONDAY) &amp;&amp; (gettime(DT_HOUR)&gt;=16 &amp;&amp; gettime(DT_HOUR)&lt;22)) goto L_Start;
+	if ((gettime(DT_DAYOFWEEK)==MONDAY) &amp;&amp; (gettime(DT_HOUR)==22)) goto L_End;
+	end; // 别忘了这一点！
+</code></pre>
+<p>译注：原文两个示意 if 语句各缺一个右括号；此处补齐括号，星期、小时和布尔条件均保持原意。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="whisper_sys.html"><small>上一篇</small>NPC 密聊系统</a><a href="achievements.html"><small>下一篇</small>成就数据库结构</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">0 个章节</p><ul id="ra-toc-list"></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

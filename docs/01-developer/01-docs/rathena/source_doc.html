@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="源码结构与通信说明，随缘仙境 rAthena 中文开发文档。">
+<title>源码结构与通信说明 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html" aria-current="page">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">工具、源码与协议</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="源码结构与通信说明">源码结构与通信说明</h1>
+<p>原文：<a href="source_doc.txt">source_doc.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20140218</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#section">指令</a></li>
+<li><a href="#section-2">脚本命令</a></li>
+</ul>
+<p>源行为和结构的解释。</p>
+<p>此文件提供有关 <code>rAthena</code> 的源码的基本信息。
+该文件的格式如下：
+1。词汇表
+2。介绍与仿真
+3。接口和通讯
+4。数据库和独立性
+5。包和模块的用途
+6。命名法
+7。变量注释
+8。建筑
+9。 At命令和脚本命令</p>
+<table>
+<thead>
+<tr>
+<th>1。词汇表</th>
+</tr>
+</thead>
+</table>
+<p>以下术语将在本文件中频繁使用，因此
+彻底了解它们的含义以避免混淆非常重要。</p>
+<p>术语说明</p>
+<hr />
+<p>提供无限期运行的 <code>program/daemon</code> 提供服务
+托管一台运行一个或多个服务的机器
+命令请求服务器或客户端上的操作
+（at命令，<code>script_command</code>，<code>packet_request</code>）
+接口 <code>class/module</code> 提供命令列表</p>
+<table>
+<thead>
+<tr>
+<th>2。介绍与仿真</th>
+</tr>
+</thead>
+</table>
+<p><code>rAthena</code> 是 Ragnarok Online 的模拟，它在名为 <code>AEGIS</code> 的软件上运行。
+<code>AEGIS</code> 被分为 4 服务：</p>
+<p>服务描述</p>
+<hr />
+<p>账号处理玩家账号信息和登录。
+char 处理角色数据（持久信息）。
+inter 处理跨地图服务的广播。 [合并到 <code>rAthena</code> 的 char-serv 中]
+map 处理所有玩家运行时操作。</p>
+<p>这些服务是彼此的聚合：
+登录服务 =&gt; 1 - * 字符服务，1 - * 地图服务</p>
+<p>在本例中，* 是 30。这意味着 1 login-serv 能够管理最多
+30 char-serv，它本身最多可以管理 30 map-serv。请注意，由于这些
+聚合时，login-serv 和 map-serv 从不直接相互通信。</p>
+<table>
+<thead>
+<tr>
+<th>3。接口和通讯</th>
+</tr>
+</thead>
+</table>
+<p>我们有 3 类型的通信：</p>
+<p>1。 serv &lt;=&gt; serv (<code>AH</code>,<code>HA</code>,<code>HZ</code>,<code>ZH</code>)
+这种类型的服务器到服务器通信被称为“服务间”通信。</p>
+<p>2。服务 &lt;=&gt; 客户端 (<code>AC</code>,<code>CA</code>,<code>HC</code>,<code>CH</code>,<code>ZC</code>,<code>CZ</code>)
+这是我们的服务向玩家客户端发送或接收的内容。</p>
+<p>3。服务 &lt;=&gt; <code>console/terminal</code>
+这是唯一一种不使用数据包 （当前）的通信方式。
+它仅在本地主机中从控制台到 servs 中完成（一种在 servs 运行时输入参数的方法）。</p>
+<p>数据包符号和结构在 <code>doc/packet_struct_notation.txt</code> 中得到了明确的定义。</p>
+<p>请注意，脚本和 atcommands 是另一种接口，因为它们允许
+用户将数据输入到服务中。</p>
+<table>
+<thead>
+<tr>
+<th>4。数据库和独立性</th>
+</tr>
+</thead>
+</table>
+<p>每个服务器理论上可以设置在不同的主机上并拥有自己的数据库
+关联（尽管由于多年没有文档，目前此功能已被破坏）。
+换句话说，你不应期望在地图服务主机上找到字符服务数据
+并直接访问它，而是要求 char-serv 来获取它。</p>
+<p>下面的列表详细说明了数据库表与服务的关联。
+有关真实的表名称，请参阅 <code>conf/inter_athena.conf</code>。</p>
+<table>
+<thead>
+<tr>
+<th>登录服务</th>
+</tr>
+</thead>
+</table>
+<p>表内容</p>
+<hr />
+<p><code>login_db</code> 所有账号相关信息
+<code>reg_db</code> 永久账号变量 （例如 <code>#CASHPOINTS</code>）</p>
+<table>
+<thead>
+<tr>
+<th>字符服务</th>
+</tr>
+</thead>
+</table>
+<p>表内容</p>
+<hr />
+<p><code>char_db</code> 所有与字符相关的信息
+为每个角色设置 <code>hotkey_db</code> 热键
+<code>scdata_db</code> 角色断开连接时的状态
+每个角色购物车中的 <code>cart_db</code> 列表道具
+每个角色的背包中的 <code>inventory_db</code> 列表道具
+<code>charlog_db</code> 字符服务日志
+每个角色存储中的 <code>storage_db</code> 道具列表 (Kafra)
+<code>reg_db</code> 持久角色变量 （例如 <code>ADVJOB</code>）
+<code>skill_db</code> 角色学到的技能数据库
+<code>interlog_db</code> 服务间日志
+<code>memo_db</code> 角色 <code>Memo_point</code> 数据库
+<code>guild_db</code> 公会记录（姓名、主人、lv、经验、徽章等）
+<code>guild_alliance_db</code> 公会关系数据库（盟友、敌人）
+<code>guild_castle_db</code> 公会拥有的城堡数据库
+<code>guild_expulsion_db</code> 公会驱逐日志
+<code>guild_member_db</code> 公会当前成员头衔和职位
+<code>guild_skill_db</code> 公会学到的技能数据库
+<code>guild_position_db</code> 公会职位配置（名称、税收、权利）
+<code>guild_storage_db</code> 公会道具存储
+<code>party_db</code> 队伍记录（姓名、领导者、<code>shared_exp</code>、<code>shared_item</code>）
+<code>pet_db</code> 已保存宠物对象数据库
+<code>friend_db</code> 角色好友数据库
+<code>mail_db</code> 邮件数据库
+<code>auction_db</code> 拍卖数据库
+<code>quest_db</code> 角色任务实现数据库
+<code>homunculus_db</code> 已保存生命体对象数据库
+<code>skill_homunculus_db</code> 生命体学到的技能数据库
+<code>mercenary_db</code> 保存了佣兵对象数据库（<code>HP</code>、<code>SP</code>、等级等）
+<code>mercenary_owner_db</code> 角色到佣兵对象保存和使用统计信息的专有链接
+<code>elemental_db</code> 已保存元素精灵对象数据库（<code>HP</code>、<code>SP</code>、<code>FLEE</code> 等）
+<code>ragsrvinfo_db</code> 地图服务速率记录（类似于 <code>conf/battle/drop.conf</code>，可能是剩余的？）
+<code>skillcooldown_db</code> 角色断线时技能冷却时间
+断开连接时 <code>bonus_script_db</code> 角色 <code>bonus_script</code></p>
+<table>
+<thead>
+<tr>
+<th>地图服务</th>
+</tr>
+</thead>
+</table>
+<p>表内容</p>
+<hr />
+<p><code>mapreg_db</code> 永久地图服务全局变量（例如 <code>$agit_result_timer</code>）
+<code>buyingstore_db</code> 实时买家数据库（<code>map_pos</code>、援助、店名等）
+<code>buyingstore_items_db</code> 道具目前由现场买家购买
+<code>vending_db</code> 实时供应商数据库（<code>map_pos</code>、援助、商店名称等）
+<code>vending_items_db</code> 道具目前由现场供应商出售</p>
+<p>下表是位于“db/*<code>.txt</code>”中的 <code>TXT</code> 数据库的可选替代方案。</p>
+<p><code>item_db</code> 道具数据库（RE 模式前）
+<code>item_db_re</code> 道具数据库（RE 模式）
+<code>item_db2</code> 道具数据库导入（RE 模式前）
+<code>item_db2_re</code> 道具数据库导入（RE 模式）
+<code>item_cash_db</code> 现金商店数据库
+<code>item_cash_db2</code> 现金商店数据库（导入）
+<code>mob_db</code> 魔物数据库（RE 模式前）
+<code>mob_db_re</code> 魔物数据库（RE 模式）
+<code>mob_db2</code> 魔物数据库导入（RE 模式前）
+<code>mob_db2_re</code> 魔物数据库导入（RE 模式）
+<code>mob_skill_db</code> 魔物技能数据库（RE 模式前）
+<code>mob_skill_db_re</code> 魔物技能数据库（更新）
+<code>mob_skill_db2</code> 魔物技能数据库导入（RE 模式前）
+<code>mob_skill_db2_re</code> 魔物技能数据库导入（更新）</p>
+<table>
+<thead>
+<tr>
+<th>5。包和模块的用途</th>
+</tr>
+</thead>
+</table>
+<p>以下列表描述了每个模块及其用途。</p>
+<table>
+<thead>
+<tr>
+<th>3rdparty</th>
+</tr>
+</thead>
+</table>
+<p><code>3rdparty/</code> 文件夹包含项目使用但不由我们维护的库。</p>
+<table>
+<thead>
+<tr>
+<th>Common</th>
+</tr>
+</thead>
+</table>
+<p><code>src/common</code> 文件夹包含 1 服务使用的所有模块。</p>
+<p>模块说明</p>
+<hr />
+<p>cbasetypes 适配器到 <code>OS</code> 和 arch 规范（函数名称、位表示）
+cli 控制台线路接口处理（在开始和运行时从终端获取参数）
+libconfig api 的 conf 外观
+core <code>MAIN</code> 程序入口（每个serv的初始化从这里开始）
+db 数据库模块（创建、解析和销毁数据库）
+des 数据加密标准算法修改为 <code>rAthena</code>
+ers Entry Reusage System 帮助内存分配
+grfio 处理 *<code>.grf</code> 文件（搜索其中的文件并解码它们）
+malloc 处理运行时内存分配（以便内存管理器可以检查泄漏）
+mapindex负责mapcache.dat的处理和读取
+md5calc 提供 md5 加密
+<code>mmo.hpp</code> 跨服务的通用结构和定义
+<code>msg_conf</code> 从配置中处理 src 中的消息
+nullpo 检查并转储调试模式的信息
+随机生成随机数
+showmsg 在控制台中以某种颜色显示消息
+套接字的套接字处理（监听、关闭、打开等）
+<code>sql.cpp</code> <code>MySQL</code> 数据库代理
+<code>strlib.cpp</code> 字符串处理
+<code>timer.cpp</code> 定时器相关函数
+<code>utils.cpp</code> 杂项函数
+<code>winapi.hpp</code> Windows 重新定义并包含</p>
+<table>
+<thead>
+<tr>
+<th>登录服务</th>
+</tr>
+</thead>
+</table>
+<p>模块说明</p>
+<hr />
+<p>账号账号数据的持久性
+ipban 提供 <code>IP</code> 驱逐
+Login-serv的login主模块
+loginclif client &lt;=&gt; login-serv 连接接口（发送和接收数据包 <code>to/from</code> 客户端）
+loginchrif char-serv &lt;=&gt; login-serv 连接接口（向 char-serv 发送和接收数据包）
+logincsnlif console &lt;=&gt; login-serv 连接接口（发送和接收数据包 <code>to/from</code> 控制台（内部缓冲区））
+loginlog将所有操作记录到login-serv的日志中</p>
+<table>
+<thead>
+<tr>
+<th>字符服务</th>
+</tr>
+</thead>
+</table>
+<p>char-serv 负责持久化（<code>save/load</code> 数据永久保存）并且
+还充当处理所有关联地图服务的控制器。此外，它
+负责确保队伍名称之间不存在重复的
+地图服务（如果队伍传输地图服务，可能会产生冲突）。</p>
+<p>模块说明</p>
+<hr />
+<p>char 当前保存所有 char-serv (<code>EA</code>) 进程
+-- <code>char_clif</code> 客户端 &lt;=&gt; 字符服务连接接口（发送和接收数据包 <code>to/from</code> 客户端）
+-- <code>char_csnlif</code> console &lt;=&gt; 字符服务连接接口（发送和接收数据包 <code>to/from</code> 控制台（内部缓冲区））
+-- <code>char_mapif</code> map-serv &lt;=&gt; char-serv 连接接口（向 map-serv 发送和接收数据包）
+-- <code>char_logif</code> login-serv &lt;=&gt; char-serv 连接接口（发送和接收数据包到 login-serv）
+主条目间到服务间；委托数据包处理子模块
+-- <code>int_auction</code> 处理拍卖请求和保存
+-- <code>int_elemental</code> 处理元素精灵数据 (<code>BL_ELE</code> =&gt; 魔法师魔物)
+-- <code>int_guild</code> 处理公会数据（创建、销毁、添加成员等）
+-- <code>int_homun</code> 处理生命体数据 (<code>BL_HOM</code> =&gt; Alchemist 魔物)
+-- <code>int_mail</code> 处理邮件数据
+-- <code>int_mercenary</code> 处理佣兵数据（<code>BL_MER</code> =&gt; 所有类魔物）
+-- <code>int_party</code> 处理队伍数据（创建、销毁、添加成员等）
+-- <code>int_pet</code> 处理宠物数据（<code>BL_PET</code> =&gt; 所有类魔物）
+-- <code>int_quest</code> 处理任务数据
+-- <code>int_storage</code> 处理存储数据（保存存储、加载存储等）</p>
+<table>
+<thead>
+<tr>
+<th>地图服务</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atcommand</code></td>
+<td>处理 GM 命令，例如 <code>@who</code>。</td>
+</tr>
+<tr>
+<td><code>battle</code></td>
+<td>处理敌对目标的伤害计算和战斗配置。</td>
+</tr>
+<tr>
+<td><code>battleground</code></td>
+<td>战场的创建、销毁、消息和加入操作。</td>
+</tr>
+<tr>
+<td><code>buyingstore</code></td>
+<td>玩家收购商店的创建、搜索与出售操作。</td>
+</tr>
+<tr>
+<td><code>cashshop</code></td>
+<td>按 cashshop_db 设置商城及购买流程。</td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>聊天频道的创建、删除、加入或自动加入、离开、广播和选项修改。</td>
+</tr>
+<tr>
+<td><code>chat</code></td>
+<td>聊天室的创建、删除、触发 chatroom_event 和更换所有者。</td>
+</tr>
+<tr>
+<td><code>chrif</code></td>
+<td>角色服务器与地图服务器之间的数据包收发接口。</td>
+</tr>
+<tr>
+<td><code>clif</code></td>
+<td>客户端与地图服务器之间的数据包收发接口。</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>时间处理。</td>
+</tr>
+<tr>
+<td><code>duel</code></td>
+<td>决斗系统。</td>
+</tr>
+<tr>
+<td><code>elemental</code></td>
+<td>妖术师元素精灵的创建、删除等处理。</td>
+</tr>
+<tr>
+<td><code>guild</code></td>
+<td>公会系统。</td>
+</tr>
+<tr>
+<td><code>homunculus</code></td>
+<td>炼金术师生命体的创建、删除、属性读取与死亡处理。</td>
+</tr>
+<tr>
+<td><code>instance</code></td>
+<td>副本系统。</td>
+</tr>
+<tr>
+<td><code>intif</code></td>
+<td>地图服务器与跨服模块的接口，主要连接 char/inter.cpp 及其子模块。</td>
+</tr>
+<tr>
+<td><code>itemdb</code></td>
+<td>道具数据库。</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>服务器日志。</td>
+</tr>
+<tr>
+<td><code>mail</code></td>
+<td>邮件系统。</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>地图服务器主模块及地图对象表示；维护 blocklist 中的对象，并提供 map_foreachpc 等遍历器。</td>
+</tr>
+<tr>
+<td><code>mapreg</code></td>
+<td>读写 mapreg_db 中的地图服务器全局变量。</td>
+</tr>
+<tr>
+<td><code>mercenary</code></td>
+<td>佣兵创建、搜索、属性读取与死亡处理。</td>
+</tr>
+<tr>
+<td><code>mob</code></td>
+<td>魔物数据、结构和行为流程。</td>
+</tr>
+<tr>
+<td><code>npc</code></td>
+<td>NPC 数据、创建、删除与调用。</td>
+</tr>
+<tr>
+<td><code>npc_chat</code></td>
+<td>PCRE 正则表达式与 NPC 交互。</td>
+</tr>
+<tr>
+<td><code>party</code></td>
+<td>队伍创建、加入、删除与选项修改。</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>路径搜索和 check_distance 等距离检查。</td>
+</tr>
+<tr>
+<td><code>pc</code></td>
+<td>玩家拾取、丢弃、删除道具，加成与死亡等处理。</td>
+</tr>
+<tr>
+<td><code>pc_groups</code></td>
+<td>玩家组、权限和 atcommand 使用权限管理。</td>
+</tr>
+<tr>
+<td><code>pet</code></td>
+<td>宠物系统，与佣兵、生命体及玩家的部分处理相似。</td>
+</tr>
+<tr>
+<td><code>quest</code></td>
+<td>任务日志的添加、完成与删除。</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td>NPC 脚本语言、脚本命令和地图标志。</td>
+</tr>
+<tr>
+<td><code>searchstore</code></td>
+<td>露天商店搜索。</td>
+</tr>
+<tr>
+<td><code>skill</code></td>
+<td>咏唱时间、技能行为、skill_chk_cast、需求检查和 db/skill_*.txt 处理。</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>单位状态的添加、移除和临时加成计算。status 结构表示多数单位共有的属性；类型专有属性由 pc.cpp、mob.cpp 等模块处理。</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>卡普拉仓库、手推车、公会仓库与背包间的道具转移；维护 guild_storage 等容器互斥，并准备保存请求。</td>
+</tr>
+<tr>
+<td><code>trade</code></td>
+<td>交易请求、接受、道具及 Zeny 添加、条件检查与完成流程。</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>玩家、魔物和 NPC 的移动、跟随与技能动作。</td>
+</tr>
+<tr>
+<td><code>vending</code></td>
+<td>商人摆摊和购买流程。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>6。命名法</th>
+</tr>
+</thead>
+</table>
+<p>以下是 <code>rAthena</code> 使用的标准命名约定。</p>
+<p>类型前缀示例</p>
+<hr />
+<p>功能模块_ <code>pc_addspiritball</code> -&gt; 位于 <code>pc.cpp</code> 文件中
+结构 s_ <code>s_quest_db</code>
+枚举 e_ <code>e_race</code>
+状态 <code>SC_</code> <code>SC_INTOABYSS</code>
+技能等级中_ <code>AL_TELEPORT</code> -&gt; <code>AL</code> = 侍僧
+加成 <code>SP_</code> <code>SP_ATK_RATE</code></p>
+<p><code>NOTES</code>：</p>
+<ul>
+<li>如果状态名称与技能名称冲突，则会添加另一个 <code>_</code>（例如 <code>SC__WEAKNESS</code>）。</li>
+<li>所有常量应全部大写。</li>
+<li><code>battle_config</code> 与 <code>#define</code> 宏：
+<code>battle_config</code> 可以在运行时更改（例如 <code>@setbattleflag</code>），但这需要
+与宏相比，需要更多的处理，并且可能会使服务器不稳定。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>7。变量注释</th>
+</tr>
+</thead>
+</table>
+<p>源码中常用以下变量。</p>
+<p>变量全名描述</p>
+<hr />
+<p>sd 会话数据表示客户端到 serv 的会话（登录、字符或映射）
+tsd target sd 与 sd 相同，但针对目标
+<code>pl_sd</code> 通常在迭代循环中，索引的当前 sd
+<code>it_sd</code> <code>pl_sd</code> 的变体（对于 <code>iter_sd</code>）
+fd 文件描述符指向 <code>I/O</code> 的链接，如套接字或文件
+md 魔物 data 代表魔物信息；也用于表示佣兵信息
+hd 生命体数据代表生命体信息
+nd <code>NPC</code> 数据代表 <code>NPC</code> 信息
+ed 元素精灵数据代表元素精灵信息
+pd 宠物 data 代表宠物信息
+sc status 更改包含应用于角色的所有可能状态的结构
+tsc target sc 与 sc 相同，但针对目标
+sce状态变化条目代表特定造成状态的数据
+bl 阻止列出一个对象的公共数据（一项技能、宠物、玩家等）；也代表一个 2 路链节
+tbl target bl 与 bl 相同，但针对目标
+st 脚本栈 <code>NPC</code> 的栈
+帮助账号 id 玩家账号 <code>ID</code>
+gid 游戏id 一个Unit的通用唯一<code>ID</code>，是玩家的辅助
+（因为每个账号可以同时连接一个角色）
+cid 角色 id a 玩家角色 <code>ID</code>
+删除角色 id cid 的变体
+su技能单位保留在地面上的单位的技能</p>
+<table>
+<thead>
+<tr>
+<th>8。建筑</th>
+</tr>
+</thead>
+</table>
+<p>添加新的 src 文件或库（<code>new.cpp</code> 及其标头 <code>new.hpp</code>）时，你还将
+需要更新以下文件以将其完全集成到项目中，以便
+用户可以编译它。</p>
+<p>有 3 方法来编译项目：</p>
+<blockquote>
+<p>配置+makefile（需要<code>POSIX</code>环境+C编译器）
+此流程主要由 Linux 用户使用，但可以在任何 <code>POSIX</code> 环境（例如 Windows + Cygwin）中完成。
+-Configure.in：由 autoconf 生成配置脚本的模板文件。</p>
+</blockquote>
+<ul>
+<li>Makefile.in：模板makefile，根据配置生成真正的makefile。每个子文件夹都需要自己的 makefile。</li>
+<li><code>Makefile</code>：包含 gcc 编译文件夹规则的文件。
+顺序如下：</li>
+</ul>
+<ol>
+<li>configure.in =&gt; 通过 autoconf 配置 (<code>autoconf configure.in &gt; configure</code>)</li>
+<li>通过 Makefile.in 配置 =&gt; Makefile</li>
+<li>Makefile =&gt; 通过“make all”或替代方法生成二进制文件</li>
+</ol>
+<blockquote>
+<p>cmake（需要C编译器+cmake）</p>
+</blockquote>
+<ul>
+<li><code>CmakeList</code>：与 Makefile 类似，但以更跨 <code>OS</code> 的方式。
+顺序如下：</li>
+</ul>
+<ol>
+<li>定义要使用的工具链，其作用类似于配置（'cmake -G &quot;Unix Makefiles&quot;' 或 'cmake -G &quot;Visual Studio 10&quot;'）</li>
+<li>输入生成 Makefile 的构建文件夹并启动“make install”以从中生成二进制文件</li>
+</ol>
+<blockquote>
+<p>sln（需要 Visual Studio）</p>
+</blockquote>
+<ul>
+<li>*<code>.sln</code>：Visual Studio (Windows) 的解决方案项目。</li>
+</ul>
+<p>有关更详细的编译说明，请参阅 https://github.com/rathena/rathena/wiki/compiling。</p>
+<table>
+<thead>
+<tr>
+<th>9。 At命令和脚本命令</th>
+</tr>
+</thead>
+</table>
+<p>要实现 atcommand 或 script 命令，你必须定义一个函数并
+将其引用添加到适当的数组。请参阅 <code>src/custom/</code> 中的文件
+例如。</p>
+<p><a id="section"></a></p>
+<h2>指令</h2>
+<p><code>ACMD_FUNC</code>（名称）
+{
+<code>&lt;code&gt;</code>
+}</p>
+<p><code>ACMD_DEF</code>(名称) - <code>OR</code> - <code>ACMD_DEFR</code>(名称、限制)</p>
+<ul>
+<li><code>OR</code> -
+<code>ACMD_DEF2</code>(&quot;别名&quot;，名称) - <code>OR</code> - <code>ACMD_DEF2R</code>(&quot;别名&quot;，名称，限制)</li>
+</ul>
+<p>限制说明</p>
+<hr />
+<p>1 限制在控制台中的使用
+2 限制 <code>script_command</code> 中的使用</p>
+<p><a id="section-2"></a></p>
+<h2>脚本命令</h2>
+<p><code>BUILDIN_FUNC</code>（名称）
+{
+<code>&lt;code&gt;</code>
+}</p>
+<p><code>BUILDIN_DEF</code>(名称,“参数”)</p>
+<ul>
+<li><code>OR</code> -
+<code>BUILDIN_DEF2</code>(名称,&quot;别名&quot;,&quot;参数&quot;)</li>
+</ul>
+<p>参数说明</p>
+<hr />
+<p>我是整数
+字符串
+v 变量
+l 标签
+r 引用（变量的）
+？        可选参数（一）</p>
+<ul>
+<li>可选参数（未知数量）
+null（无参数）</li>
+</ul>
+<p>有用的功能：
+<code>script_hasdata</code>(st,i);       // 如果栈包含目标索引处的数据，则返回
+<code>script_getdata</code>(st,i);       // 返回目标索引处的 <code>script_data</code> （数据是 glob 类型）
+<code>script_getnum</code>(st,val);      // 返回目标索引处的 INT
+<code>script_getstr</code>(st,val);      // 返回目标索引处的字符串
+<code>script_getref</code>(st,val);      // 返回目标索引处变量的引用（对于数组有用，例如 <code>checkweight2</code>）
+<code>script_getfuncname</code>(st);     // 返回当前函数名称（对于函数变体很有用，例如 <code>sc_start</code>）
+<code>script_pushint</code>(st,val);     // 将 INT 推入栈
+<code>script_pushstr</code>(st,val);     // 将字符串推入栈
+<code>script_isstring</code>(st,i);      // 如果目标索引处的数据是字符串，则返回
+<code>script_isint</code>(st,i);         // 如果目标索引处的数据是 INT，则返回</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="md5_hashcheck.html"><small>上一篇</small>客户端 MD5 校验</a><a href="packet_struct_notation.html"><small>下一篇</small>数据包结构记法</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">3 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#section">指令</a></li><li class="ra-toc-level-2"><a href="#section-2">脚本命令</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

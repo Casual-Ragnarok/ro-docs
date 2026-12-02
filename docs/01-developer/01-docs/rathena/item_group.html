@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="道具组数据库结构，随缘仙境 rAthena 中文开发文档。">
+<title>道具组数据库结构 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html" aria-current="page">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">数据库结构</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="道具组数据库结构">道具组数据库结构</h1>
+<p>原文：<a href="item_group.txt">item_group.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20210624</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#groupid"><code>GroupID</code></a></li>
+<li><a href="#index"><code>Index</code></a></li>
+<li><a href="#item"><code>Item</code></a></li>
+<li><a href="#rate"><code>Rate</code></a></li>
+<li><a href="#examples"><code>Examples</code></a></li>
+<li><a href="#amount"><code>Amount</code></a></li>
+<li><a href="#subgroup"><code>SubGroup</code></a></li>
+<li><a href="#algorithm"><code>Algorithm</code></a></li>
+<li><a href="#default"><code>Default</code></a></li>
+<li><a href="#example"><code>Example</code></a></li>
+<li><a href="#getrandgroupitem"><code>getrandgroupitem(&lt;group_id&gt;{,&lt;quantity&gt;{,&lt;sub_group&gt;}})</code></a></li>
+<li><a href="#groupranditem"><code>groupranditem(&lt;group id&gt;{,&lt;sub_group&gt;})</code></a></li>
+<li><a href="#usages"><code>Usages</code></a></li>
+<li><a href="#announced"><code>Announced</code></a></li>
+<li><a href="#duration"><code>Duration</code></a></li>
+<li><a href="#uniqueid"><code>UniqueId</code></a></li>
+<li><a href="#bound"><code>Bound</code></a></li>
+<li><a href="#named"><code>Named</code></a></li>
+<li><a href="#stacked"><code>Stacked</code></a></li>
+<li><a href="#randomoptiongroup"><code>RandomOptionGroup</code></a></li>
+<li><a href="#refineminimum"><code>RefineMinimum</code></a></li>
+<li><a href="#refinemaximum"><code>RefineMaximum</code></a></li>
+<li><a href="#grademinimum"><code>GradeMinimum</code></a></li>
+<li><a href="#grademaximum"><code>GradeMaximum</code></a></li>
+</ul>
+<p><code>item_group</code>.yml 文件和结构的说明。</p>
+<p>可以通过 <code>groupranditem</code> 检索道具组内的道具，
+<code>getrandgroupitem</code> 和 <code>getgroupitem</code> 脚本命令。
+下表解释了每个字段中访问的字段。</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th><code>groupranditem</code></th>
+<th><code>getrandgroupitem</code></th>
+<th><code>getgroupitem</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GroupID</td>
+<td>YES</td>
+<td>YES</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Item</td>
+<td>YES</td>
+<td>YES</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Rate</td>
+<td>YES</td>
+<td>YES</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>不</td>
+<td>OPTIONAL</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>SubGroup</td>
+<td>OPTIONAL</td>
+<td>OPTIONAL</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Announced</td>
+<td>不</td>
+<td>不</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>不</td>
+<td>不</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>UniqueId</td>
+<td>不</td>
+<td>不</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Bound</td>
+<td>不</td>
+<td>不</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>Named</td>
+<td>不</td>
+<td>不</td>
+<td>YES</td>
+</tr>
+</tbody>
+</table>
+<p><a id="groupid"></a></p>
+<h2><code>GroupID</code></h2>
+<p>请参阅 <code>src/map/itemdb.hpp</code> 中的“道具 Group <code>ID</code>”部分和 <code>src/map/script_constants.hpp</code> 中的“道具 groups”部分。</p>
+<p>支持 <code>IG_</code>* 常量。读取文件时，会将 <code>IG_</code> 附加到名称中。</p>
+<p><a id="index"></a></p>
+<h2><code>Index</code></h2>
+<p>可用于将相同的道具添加到列表中不同数据的唯一编号。</p>
+<p><a id="item"></a></p>
+<h2><code>Item</code></h2>
+<p>可用的道具将从该道具组中获得。</p>
+<p>需要道具的 <code>AegisName</code>。</p>
+<p><a id="rate"></a></p>
+<h2><code>Rate</code></h2>
+<p>获得道具的概率。不是百分比值！</p>
+<p><a id="examples"></a></p>
+<h2><code>Examples</code></h2>
+<pre><code class="language-text">  - Group: MyItemGroup
+    SubGroups:
+      - SubGroup: 1
+        List:
+          - Index: 0
+            Item: Knife
+            Rate: 5
+          - Index: 1
+            Item: Dagger
+            Rate: 1
+</code></pre>
+<ul>
+<li>刀有概率 <code>5/6</code> (83.3%) 可供获取</li>
+<li>Dagger 有概率 <code>1/6</code> (16.7%) 可供获取</li>
+</ul>
+<p><a id="amount"></a></p>
+<h2><code>Amount</code></h2>
+<p>将获得的道具数量。</p>
+<p><a id="subgroup"></a></p>
+<h2><code>SubGroup</code></h2>
+<p>创建道具列表的唯一编号。</p>
+<p><a id="algorithm"></a></p>
+<h2><code>Algorithm</code></h2>
+<p>与 <code>SubGroup</code> 关联的算法类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Random</code></td>
+<td>使用概率的比率从子组中随机选取道具来选取道具。</td>
+</tr>
+</tbody>
+</table>
+<p>概率每次都保持不变。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>All</code></td>
+<td>应选择该子组中的所有道具。</td>
+</tr>
+</tbody>
+</table>
+<p>如果你使用的命令应该仅返回一个具有此类子组的道具，则将返回一个随机道具，每个
+道具具有相同的概率可供选择。
+使用此算法时，速率必须保持未指定状态 (0)。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SharedPool</code></td>
+<td>比率是子组中该道具 <code>ID</code> 的道具的数量。从组中的所有道具中随机选取一个道具，然后将其删除</td>
+</tr>
+</tbody>
+</table>
+<p>来自子组。这意味着每次从子组返回道具时，它将再次返回较低的概率，并且如果
+该道具 <code>ID</code> 中不再有道具保留在子组中，它根本无法再返回。这也意味着如果服务器请求
+来自该子组的道具与该子组中总共有道具一样频繁，它将准确地获得“费率”下指定的金额。
+仅当组完全为空或服务器重新启动时，组才会重新填充。</p>
+<p><a id="default"></a></p>
+<h2><code>Default</code></h2>
+<p><code>SharedPool</code></p>
+<p><a id="example"></a></p>
+<h2><code>Example</code></h2>
+<p>道具组：</p>
+<ul>
+<li><code>Group</code>：<code>MyItemGroup</code>
+<code>SubGroups</code>：</li>
+<li><code>SubGroup</code>：0
+<code>Algorithm</code>：全部
+<code>List</code>：</li>
+<li>索引：0
+道具：刀#“必须”道具(s)</li>
+<li>索引：1
+道具：匕首#“必须”道具(s)</li>
+<li><code>SubGroup</code>：1
+<code>Algorithm</code>：随机
+<code>List</code>：</li>
+<li>索引：0
+道具：细高跟 # 随机在 <code>SubGroup</code> 1
+<code>Rate</code>：5</li>
+<li>索引：1
+道具：Stiletto_ # 随机在 <code>SubGroup</code> 1
+<code>Rate</code>：2</li>
+<li><code>SubGroup</code>：2
+<code>Algorithm</code>：随机
+<code>List</code>：</li>
+<li>索引：0
+道具：Stiletto # 随机在 <code>SubGroup</code> 2
+<code>Rate</code>：5</li>
+<li>索引：1
+道具: Dagger_ # 随机在 <code>SubGroup</code> 2
+<code>Rate</code>：4</li>
+</ul>
+<pre><code class="language-text">	Usages:
+	getgroupitem(&lt;group_id&gt;)
+</code></pre>
+<p>-&gt; <code>getgroupitem(IG_MyItemGroup);</code></p>
+<ul>
+<li>玩家总是获得 1x 刀和 1x 匕首</li>
+<li>玩家有概率通过概率 <code>5/7</code> 从 <code>SubGroup</code> 1 获得 1x Stiletto</li>
+<li>玩家有概率通过概率 <code>2/7</code> 从 <code>SubGroup</code> 1 获得 1x Stiletto_</li>
+<li>玩家有概率通过概率 <code>5/9</code> 从 <code>SubGroup</code> 2 获得 1x Stiletto</li>
+<li>玩家有概率通过概率 <code>4/9</code> 从 <code>SubGroup</code> 2 获得 1x Dagger_</li>
+</ul>
+<p><a id="getrandgroupitem"></a></p>
+<h2><code>getrandgroupitem(&lt;group_id&gt;{,&lt;quantity&gt;{,&lt;sub_group&gt;}})</code></h2>
+<p>-&gt; <code>getrandgroupitem(IG_MyItemGroup);</code></p>
+<ul>
+<li>随机 <code>SubGroup</code>：1，金额：[基于列表]</li>
+<li>等于：<code>getrandgroupitem(IG_MyItemGroup,0)</code> 和 <code>getrandgroupitem(IG_MyItemGroup,0,1)</code></li>
+<li>玩家有概率可以通过概率 <code>5/7</code> 从 <code>SubGroup</code> 1 获得 1x Stiletto</li>
+<li>玩家有概率通过概率 <code>2/7</code> 从 <code>SubGroup</code> 1 获得 1x Stiletto_</li>
+<li>'must' 和 '<code>SubGroup</code> 2' 被忽略</li>
+</ul>
+<p>-&gt; <code>getrandgroupitem(IG_MyItemGroup,1);</code></p>
+<ul>
+<li>随机<code>SubGroup</code>：1，金额：2，忽略列表中的“金额”</li>
+<li>等于：<code>getrandgroupitem(IG_MyItemGroup,1,1)</code></li>
+<li>玩家有概率可以通过概率 <code>5/7</code> 从 <code>SubGroup</code> 1 获得 2x Stiletto</li>
+<li>玩家有概率通过概率 <code>2/7</code> 从 <code>SubGroup</code> 1 获得 2x Stiletto_</li>
+<li>'must' 和 '<code>SubGroup</code> 2' 被忽略</li>
+</ul>
+<p>-&gt; <code>getrandgroupitem(IG_MyItemGroup,3, 0);</code></p>
+<ul>
+<li>随机<code>SubGroup</code>：“必须”，金额：2，忽略列表中的“金额”</li>
+<li>玩家有概率通过概率 <code>1/2</code> 从“必须”<code>SubGroup</code> 获得 3x 刀</li>
+<li>玩家有概率通过概率 <code>1/2</code> 从“必须”<code>SubGroup</code> 获得 3x 匕首</li>
+<li>'<code>SubGroup</code> 1' 和 '<code>SubGroup</code> 2' 被忽略</li>
+</ul>
+<p><a id="groupranditem"></a></p>
+<h2><code>groupranditem(&lt;group id&gt;{,&lt;sub_group&gt;})</code></h2>
+<p>本命令仅从随机 <code>SubGroup</code> 中返回道具 <code>ID</code>。与 <code>getitem</code> 结合
+检索道具。
+-&gt; <code>groupranditem(IG_MyItemGroup);</code></p>
+<ul>
+<li>随机 <code>SubGroup</code>: 1</li>
+<li>通过概率 <code>5/7</code> 从 <code>SubGroup</code> 1 返回 Stiletto 的道具 <code>ID</code></li>
+<li>通过概率 <code>2/7</code> 从 <code>SubGroup</code> 1 返回 Stiletto_ 的道具 <code>ID</code>
+-“必须”和“<code>SubGroup</code> 2”被忽略
+-&gt; <code>groupranditem(IG_MyItemGroup,0);</code></li>
+<li>随机 <code>SubGroup</code>: 0</li>
+<li>通过概率 <code>5/7</code> 从“必须”<code>SubGroup</code> 返回刀的道具 <code>ID</code></li>
+<li>通过概率 <code>2/7</code> 从 'must' <code>SubGroup</code> 返回 Dagger 的道具 <code>ID</code></li>
+<li>'<code>SubGroup</code> 1' 和 '<code>SubGroup</code> 2' 被忽略</li>
+</ul>
+<p>示例#2：</p>
+<p>道具组：</p>
+<ul>
+<li><code>Group</code>：<code>MyItemGroup2</code>
+<code>SubGroups</code>：</li>
+<li><code>SubGroup</code>：1
+<code>Algorithm</code>：<code>SharedPool</code>
+<code>List</code>：</li>
+<li>索引：0
+道具：牛奶
+<code>Rate</code>：10
+<code>Amount</code>：3</li>
+<li>索引：1
+道具: <code>Well_Baked_Cookie</code>
+<code>Rate</code>：5
+<code>Amount</code>：2</li>
+<li>索引：2
+道具：<code>Gift_Box</code>
+<code>Rate</code>：1</li>
+</ul>
+<p>（注意：指定 <code>SharedPool</code> 算法是可选的，因为如果未指定，则默认为 <code>SharedPool</code>。）</p>
+<p>你可以将其解释为 <code>MyItemGroup2</code> 中有 10 包 3x 牛奶、5 包 2x <code>Well_Baked_Cookie</code> 和 1 <code>Gift_Box</code>；总共 16 包。</p>
+<p><a id="usages"></a></p>
+<h2><code>Usages</code></h2>
+<p><code>getgroupitem(IG_MyItemGroup2);</code>
+<code>getrandgroupitem(IG_MyItemGroup2);</code></p>
+<p>第一次调用上述两个命令之一：</p>
+<ul>
+<li>玩家有概率通过概率 <code>10/16</code> 获得 3x 牛奶</li>
+<li>玩家有概率通过概率 <code>5/16</code> 获得 2x <code>Well_Baked_Cookie</code></li>
+<li>玩家有概率通过概率 <code>1/16</code> 获得 1x <code>Gift_Box</code></li>
+</ul>
+<p>假设从该组收到一包 <code>Well_Baked_Cookie</code>。这意味着只有 4 包 <code>Well_Baked_Cookie</code> 保留在该组中。</p>
+<p>第二次调用上述两个命令之一：</p>
+<ul>
+<li>玩家有概率通过概率 <code>10/15</code> 获得 3x 牛奶</li>
+<li>玩家有概率通过概率 <code>4/15</code> 获得 2x <code>Well_Baked_Cookie</code></li>
+<li>玩家有概率通过概率 <code>1/15</code> 获得 1x <code>Gift_Box</code></li>
+</ul>
+<pre><code class="language-text">Now a Gift_Box is received from the group. That means no more Gift_Box are remaining in the group.
+</code></pre>
+<p>第三次调用上述两个命令之一：</p>
+<ul>
+<li>玩家有概率通过概率 <code>10/14</code> 获得 3x 牛奶</li>
+<li>玩家有概率通过概率 <code>4/14</code> 获得 2x <code>Well_Baked_Cookie</code></li>
+</ul>
+<p>在这两个命令被调用 16 次之后，服务器将始终准确地给出：</p>
+<ul>
+<li>30 牛奶（10 3 包牛奶）</li>
+<li>10 <code>Well_Baked_Cookie</code> （5 2 包 <code>Well_Baked_Cookie</code>）</li>
+<li>1 <code>Gift_Box</code></li>
+</ul>
+<p>现在该组已重新填充，下次调用本命令时，其行为将与第一次类似。</p>
+<p><a id="announced"></a></p>
+<h2><code>Announced</code></h2>
+<p>如果玩家获得了这个道具，它将被广播到服务器。</p>
+<p><code>[Player] has won [Item] from 'Box'</code></p>
+<p><a id="duration"></a></p>
+<h2><code>Duration</code></h2>
+<p>使道具成为租赁道具，它将在给定金额内到期</p>
+<p>分钟。不适用于可堆叠的道具。</p>
+<p><a id="uniqueid"></a></p>
+<h2><code>UniqueId</code></h2>
+<p>使给定的道具(s) 具有唯一的 <code>ID</code>。 道具将仅堆叠每个组</p>
+<p>当它获得时。不能与相同的道具堆叠，即使它是可堆叠的道具。
+例如，有一个盒子（只需将其称为 <code>Apple_Box</code>），其中包含 3 个苹果，其中
+<code>UniqueId</code> = 1。当苹果出现时，每个 3 甚至另外 3 个苹果都会栈
+都出现在同一个盒子里。因此将背包填写为：
+3x 苹果 | 3x 苹果 |等等... | nx 苹果（正常）</p>
+<p><a id="bound"></a></p>
+<h2><code>Bound</code></h2>
+<p>绑定获取到的道具。</p>
+<p>请参阅 <code>doc/script_commands.txt</code> 中的 <code>getitembound</code> 了解有效的绑定类型。</p>
+<p><a id="named"></a></p>
+<h2><code>Named</code></h2>
+<p>在道具上刻上获取者的姓名。</p>
+<p><a id="stacked"></a></p>
+<h2><code>Stacked</code></h2>
+<p>可堆叠的道具是否被赋予堆叠。</p>
+<p><a id="randomoptiongroup"></a></p>
+<h2><code>RandomOptionGroup</code></h2>
+<p>将此组的随机词条应用于所有可装备的道具。</p>
+<p><a id="refineminimum"></a></p>
+<h2><code>RefineMinimum</code></h2>
+<p>至少将此精炼等级应用于所有可装备的道具。</p>
+<p>当 <code>RefineMaximum</code> 也有值时，装备的精炼等级将位于 <code>RefineMinimum</code> 和 <code>RefineMaximum</code> 之间。
+当 <code>RefineMaximum</code> 没有值时，装备的精炼等级将位于 <code>RefineMinimum</code> 和 <code>MAX_REFINE</code> 之间。</p>
+<p><a id="refinemaximum"></a></p>
+<h2><code>RefineMaximum</code></h2>
+<p>最多将此精炼等级应用于所有可装备的道具。</p>
+<p>当 <code>RefineMinimum</code> 也有值时，装备的精炼等级将位于 <code>RefineMinimum</code> 和 <code>RefineMaximum</code> 之间。
+当 <code>RefineMinimum</code> 没有值时，装备的精炼等级将位于 1 和 <code>RefineMaximum</code> 之间。</p>
+<p>示例 1：
+（假设 <code>MAX_REFINE</code> = 20）
+<code>RefineMinimum</code>：17</p>
+<p>装备的可能精炼等级： 17、18、19、20</p>
+<p>示例 2：
+<code>RefineMaximum</code>: 5</p>
+<p>装备的可能精炼等级： 1、2、3、4、5</p>
+<p>示例 3：
+<code>RefineMinimum</code>: 7
+<code>RefineMaximum</code>：10</p>
+<p>装备的可能精炼等级： 7、8、9、10</p>
+<p><a id="grademinimum"></a></p>
+<h2><code>GradeMinimum</code></h2>
+<p>至少将这个等级等级应用于所有可装备的道具。</p>
+<p>当 <code>GradeMaximum</code> 也有值时，装备的等级等级将在 <code>GradeMinimum</code> 和 <code>GradeMaximum</code> 之间。
+当 <code>GradeMaximum</code> 没有值时，装备的等级等级将介于 <code>GradeMinimum</code> 和可能的最高等级 (A) 之间。</p>
+<p>接受的值，按等级的升序写入：None、D、C、B、A</p>
+<p><a id="grademaximum"></a></p>
+<h2><code>GradeMaximum</code></h2>
+<p>最多将此等级等级应用于所有可装备的道具。</p>
+<p>当 <code>GradeMinimum</code> 也有值时，装备的等级等级将在 <code>GradeMinimum</code> 和 <code>GradeMaximum</code> 之间。
+当 <code>GradeMinimum</code> 没有值时，装备的等级等级将在 None 和 <code>GradeMaximum</code> 之间。</p>
+<p>接受的值，按等级的升序写入：None、D、C、B、A</p>
+<p>示例 1：
+<code>GradeMaximum</code>：C</p>
+<p>装备的可能等级等级：无、D 或 C</p>
+<p>示例 2：
+<code>GradeMinimum</code>：D
+<code>GradeMaximum</code>：C</p>
+<p>装备的可能等级等级：D 或 C</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="item_db.html"><small>上一篇</small>道具数据库结构</a><a href="mob_db.html"><small>下一篇</small>魔物数据库结构</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">25 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#groupid">GroupID</a></li><li class="ra-toc-level-2"><a href="#index">Index</a></li><li class="ra-toc-level-2"><a href="#item">Item</a></li><li class="ra-toc-level-2"><a href="#rate">Rate</a></li><li class="ra-toc-level-2"><a href="#examples">Examples</a></li><li class="ra-toc-level-2"><a href="#amount">Amount</a></li><li class="ra-toc-level-2"><a href="#subgroup">SubGroup</a></li><li class="ra-toc-level-2"><a href="#algorithm">Algorithm</a></li><li class="ra-toc-level-2"><a href="#default">Default</a></li><li class="ra-toc-level-2"><a href="#example">Example</a></li><li class="ra-toc-level-2"><a href="#getrandgroupitem">getrandgroupitem(&lt;group_id&gt;{,&lt;quantity&gt;{,&lt;sub_group&gt;}})</a></li><li class="ra-toc-level-2"><a href="#groupranditem">groupranditem(&lt;group id&gt;{,&lt;sub_group&gt;})</a></li><li class="ra-toc-level-2"><a href="#usages">Usages</a></li><li class="ra-toc-level-2"><a href="#announced">Announced</a></li><li class="ra-toc-level-2"><a href="#duration">Duration</a></li><li class="ra-toc-level-2"><a href="#uniqueid">UniqueId</a></li><li class="ra-toc-level-2"><a href="#bound">Bound</a></li><li class="ra-toc-level-2"><a href="#named">Named</a></li><li class="ra-toc-level-2"><a href="#stacked">Stacked</a></li><li class="ra-toc-level-2"><a href="#randomoptiongroup">RandomOptionGroup</a></li><li class="ra-toc-level-2"><a href="#refineminimum">RefineMinimum</a></li><li class="ra-toc-level-2"><a href="#refinemaximum">RefineMaximum</a></li><li class="ra-toc-level-2"><a href="#grademinimum">GradeMinimum</a></li><li class="ra-toc-level-2"><a href="#grademaximum">GradeMaximum</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

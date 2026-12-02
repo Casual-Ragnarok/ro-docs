@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="客户端 MD5 校验，随缘仙境 rAthena 中文开发文档。">
+<title>客户端 MD5 校验 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html" aria-current="page">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">工具、源码与协议</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="客户端-md5-校验">客户端 MD5 校验</h1>
+<p>原文：<a href="md5_hashcheck.txt">md5_hashcheck.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20140208</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<p>登录服务器的客户端 MD5 校验说明。</p>
+<p>登录服务器可以核对客户端文件的 MD5，检查玩家使用的客户端是否与服务器允许的版本相符。</p>
+<p>客户端默认只在特定服务器类型下发送正确的 MD5，因此需要相应客户端补丁。请在所用 diff 工具的手册中查找 <code>Force Send Client Hash Packet</code> 或同类补丁。原文提供的 WeeDiffGen 插件参考链接：</p>
+<p><a href="http://rathena.org/board/topic/70841-r16771-client-md5-hash-check/">客户端 MD5 校验讨论</a></p>
+<p>服务端配置位于 <code>conf\login_athena.conf</code>：</p>
+<pre><code class="language-text">// 客户端 `MD5` 哈希检查
+// 如果打开，登录服务器将检查客户端的哈希是否匹配
+// 以下值，并且不会连接被篡改的客户端。
+// 注意：请参阅 `doc/md5_hashcheck.txt` 了解更多详细信息。
+client_hash_check: off
+</code></pre>
+<pre><code class="language-text">// 客户端 `MD5` 哈希值
+// 具有指定哈希值的客户端可用于通过玩家进行登录
+// `group_id` 等于或大于给定值。
+// 如果将 '禁用' 指定为散列，则玩家且 `group_id` 大于或
+// 等于给定值将能够登录，无论散列如何（甚至
+// 如果他们的客户端根本不发送哈希值。）
+// `Format`：`group_id`，哈希
+// 注意：请参阅 `doc/md5_hashcheck.txt` 了解更多详细信息。
+client_hash: 0, 113e195e6c051bb1cfb12a644bb084c5
+client_hash: 10, cb1ea78023d337c38e8ba5124e2338ae
+client_hash: 99, disabled
+</code></pre>
+<p>启用时，把 <code>client_hash_check</code> 设为 <code>on</code>，并为每个允许的客户端增加一条 <code>client_hash</code>。<code>group_id</code> 取自 <code>conf/groups.conf</code>。玩家组编号达到或超过条目中的门槛时，可以使用对应哈希的客户端；哈希写为 <code>disabled</code> 时，达到门槛的玩家不受此校验限制，即使客户端不发送哈希也可登录。</p>
+<p>这可用于区分普通玩家与 GM 客户端，例如 GM 客户端可能采用不同的多开或聊天限制补丁。示例中的 MD5 必须替换为实际客户端文件的 MD5。原文列出的工具包括 Linux 的 <code>md5sum</code>、Windows 的 <code>WinMD5</code>、Mac OS X 的 <code>md5</code>。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="map_server_generator.html"><small>上一篇</small>地图服务器数据生成工具</a><a href="source_doc.html"><small>下一篇</small>源码结构与通信说明</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">0 个章节</p><ul id="ra-toc-list"></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

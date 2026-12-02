@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="技能数据库结构，随缘仙境 rAthena 中文开发文档。">
+<title>技能数据库结构 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html" aria-current="page">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">数据库结构</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="技能数据库结构">技能数据库结构</h1>
+<p>原文：<a href="skill_db.txt">skill_db.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20220126</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#id"><code>Id</code></a></li>
+<li><a href="#name"><code>Name</code></a></li>
+<li><a href="#description"><code>Description</code></a></li>
+<li><a href="#maxlevel"><code>MaxLevel</code></a></li>
+<li><a href="#type"><code>Type</code></a></li>
+<li><a href="#targettype"><code>TargetType</code></a></li>
+<li><a href="#damageflags"><code>DamageFlags</code></a></li>
+<li><a href="#flags"><code>Flags</code></a></li>
+<li><a href="#range"><code>Range</code></a></li>
+<li><a href="#hit"><code>Hit</code></a></li>
+<li><a href="#hitcount"><code>HitCount</code></a></li>
+<li><a href="#element"><code>Element</code></a></li>
+<li><a href="#splasharea"><code>SplashArea</code></a></li>
+<li><a href="#activeinstance"><code>ActiveInstance</code></a></li>
+<li><a href="#knockback"><code>Knockback</code></a></li>
+<li><a href="#copyflags"><code>CopyFlags</code></a></li>
+<li><a href="#nonearnpc"><code>NoNearNPC</code></a></li>
+<li><a href="#castcancel"><code>CastCancel</code></a></li>
+<li><a href="#castdefensereduction"><code>CastDefenseReduction</code></a></li>
+<li><a href="#casttime"><code>CastTime</code></a></li>
+<li><a href="#aftercastactdelay"><code>AfterCastActDelay</code></a></li>
+<li><a href="#aftercastwalkdelay"><code>AfterCastWalkDelay</code></a></li>
+<li><a href="#duration1"><code>Duration1</code></a></li>
+<li><a href="#duration2"><code>Duration2</code></a></li>
+<li><a href="#cooldown"><code>Cooldown</code></a></li>
+<li><a href="#fixedcasttime"><code>FixedCastTime</code></a></li>
+<li><a href="#casttimeflags"><code>CastTimeFlags</code></a></li>
+<li><a href="#castdelayflags"><code>CastDelayFlags</code></a></li>
+<li><a href="#requires"><code>Requires</code></a></li>
+<li><a href="#hpcost"><code>HpCost</code></a></li>
+<li><a href="#spcost"><code>SpCost</code></a></li>
+<li><a href="#apcost"><code>ApCost</code></a></li>
+<li><a href="#hpratecost"><code>HpRateCost</code></a></li>
+<li><a href="#spratecost"><code>SpRateCost</code></a></li>
+<li><a href="#apratecost"><code>ApRateCost</code></a></li>
+<li><a href="#maxhptrigger"><code>MaxHpTrigger</code></a></li>
+<li><a href="#zenycost"><code>ZenyCost</code></a></li>
+<li><a href="#weapon"><code>Weapon</code></a></li>
+<li><a href="#ammo"><code>Ammo</code></a></li>
+<li><a href="#ammoamount"><code>AmmoAmount</code></a></li>
+<li><a href="#state"><code>State</code></a></li>
+<li><a href="#status"><code>Status</code></a></li>
+<li><a href="#spherecost"><code>SphereCost</code></a></li>
+<li><a href="#itemcost"><code>ItemCost</code></a></li>
+<li><a href="#section">所有等级都需要蓝色宝石。</a></li>
+<li><a href="#giveap"><code>GiveAp</code></a></li>
+<li><a href="#equipment"><code>Equipment</code></a></li>
+<li><a href="#unit"><code>Unit</code></a></li>
+<li><a href="#id-2"><code>Id</code></a></li>
+<li><a href="#alternateid"><code>AlternateId</code></a></li>
+<li><a href="#layout"><code>Layout</code></a></li>
+<li><a href="#range-2"><code>Range</code></a></li>
+<li><a href="#interval"><code>Interval</code></a></li>
+<li><a href="#target"><code>Target</code></a></li>
+<li><a href="#flag"><code>Flag</code></a></li>
+<li><a href="#status-2"><code>Status</code></a></li>
+</ul>
+<p><code>skill_db</code>.yml 文件和结构的说明。</p>
+<p><a id="id"></a></p>
+<h2><code>Id</code></h2>
+<p>独特技能<code>ID</code>。</p>
+<p><a id="name"></a></p>
+<h2><code>Name</code></h2>
+<p>技能圣盾名称。</p>
+<p><a id="description"></a></p>
+<h2><code>Description</code></h2>
+<p>技能描述。</p>
+<p><a id="maxlevel"></a></p>
+<h2><code>MaxLevel</code></h2>
+<p>最大技能等级。</p>
+<p><a id="type"></a></p>
+<h2><code>Type</code></h2>
+<p>技能类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>没有具体类型。 （默认）</td>
+</tr>
+<tr>
+<td><code>Weapon</code></td>
+<td>武器类型伤害。</td>
+</tr>
+<tr>
+<td><code>Magic</code></td>
+<td>魔法类型伤害。</td>
+</tr>
+<tr>
+<td><code>Misc</code></td>
+<td>其他类型伤害。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="targettype"></a></p>
+<h2><code>TargetType</code></h2>
+<p>技能目标类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Passive</code></td>
+<td>被动技能。 （默认）</td>
+</tr>
+<tr>
+<td><code>Attack</code></td>
+<td>伤害敌人。</td>
+</tr>
+<tr>
+<td><code>Ground</code></td>
+<td>地面放置技能。</td>
+</tr>
+<tr>
+<td><code>Self</code></td>
+<td>自我施放技能。</td>
+</tr>
+<tr>
+<td><code>Support</code></td>
+<td>友好的施放技能。</td>
+</tr>
+<tr>
+<td><code>Trap</code></td>
+<td>陷阱施放技能。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="damageflags"></a></p>
+<h2><code>DamageFlags</code></h2>
+<p>技能伤害属性。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NoDamage</code></td>
+<td>没有伤害技能。 （默认）</td>
+</tr>
+<tr>
+<td><code>Splash</code></td>
+<td>具有范围作用区域。</td>
+</tr>
+<tr>
+<td><code>SplashSplit</code></td>
+<td>伤害由范围内各目标分摊。</td>
+</tr>
+<tr>
+<td><code>IgnoreAtkCard</code></td>
+<td>忽略施法者卡片提供的百分比伤害修正；其他类型攻击（Misc）始终忽略。</td>
+</tr>
+<tr>
+<td><code>IgnoreElement</code></td>
+<td>技能忽略属性克制修正。</td>
+</tr>
+<tr>
+<td><code>IgnoreDefense</code></td>
+<td>忽略目标防御；其他类型攻击（Misc）始终忽略。</td>
+</tr>
+<tr>
+<td><code>IgnoreFlee</code></td>
+<td>忽略目标回避（FLEE）；魔法类型攻击始终忽略。</td>
+</tr>
+<tr>
+<td><code>IgnoreDefCard</code></td>
+<td>忽略目标的卡片减伤修正。</td>
+</tr>
+<tr>
+<td><code>IgnoreLongCard</code></td>
+<td>忽略施法者卡片提供的远距离伤害修正。</td>
+</tr>
+<tr>
+<td><code>Critical</code></td>
+<td>技能可以造成暴击。</td>
+</tr>
+<tr>
+<td><code>SimpleDefense</code></td>
+<td>仅限 RE 模式：物理伤害直接减去 <code>DEF + DEF2</code>，忽略 <code>RES</code>。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="flags"></a></p>
+<h2><code>Flags</code></h2>
+<p>技能信息标志。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsQuest</code></td>
+<td>任务技能。</td>
+</tr>
+<tr>
+<td><code>IsNpc</code></td>
+<td><code>NPC</code> 技能。</td>
+</tr>
+<tr>
+<td><code>IsWedding</code></td>
+<td>婚礼技能。</td>
+</tr>
+<tr>
+<td><code>IsSpirit</code></td>
+<td>灵技。</td>
+</tr>
+<tr>
+<td><code>IsGuild</code></td>
+<td>公会技能。</td>
+</tr>
+<tr>
+<td><code>IsSong</code></td>
+<td><code>Song/Dance</code> 技能。</td>
+</tr>
+<tr>
+<td><code>IsEnsemble</code></td>
+<td>合奏技能。</td>
+</tr>
+<tr>
+<td><code>IsTrap</code></td>
+<td>陷阱技能。</td>
+</tr>
+<tr>
+<td><code>TargetSelf</code></td>
+<td>以自身为目标或对自身造成伤害。</td>
+</tr>
+<tr>
+<td><code>NoTargetSelf</code></td>
+<td>无法瞄准自我。如果 <code>TargetType</code> 是 Self，则更改为 Attack。</td>
+</tr>
+<tr>
+<td><code>PartyOnly</code></td>
+<td>可用于队伍 （以及攻击性的敌人）。</td>
+</tr>
+<tr>
+<td><code>GuildOnly</code></td>
+<td>可用于公会 （以及攻击性的敌人）。</td>
+</tr>
+<tr>
+<td><code>NoTargetEnemy</code></td>
+<td>对敌人禁用（对于非攻击性）。</td>
+</tr>
+<tr>
+<td><code>IsShadowSpell</code></td>
+<td>使技能可用于 <code>SC_AUTOSHADOWSPELL</code>。</td>
+</tr>
+<tr>
+<td><code>IsChorus</code></td>
+<td>合唱技能。</td>
+</tr>
+<tr>
+<td><code>IgnoreBgReduction</code></td>
+<td>忽略战场减少。</td>
+</tr>
+<tr>
+<td><code>IgnoreGvgReduction</code></td>
+<td>忽略 <code>GvG</code> 减少。</td>
+</tr>
+<tr>
+<td><code>DisableNearNpc</code></td>
+<td>禁用 <code>NPC</code> 附近的 <code>self/ground</code> 技能。与 <code>NoNearNpc</code> 节点串联。</td>
+</tr>
+<tr>
+<td><code>TargetTrap</code></td>
+<td>伤害陷阱。如果 <code>TargetType</code> 是陷阱。</td>
+</tr>
+<tr>
+<td><code>IgnoreLandProtector</code></td>
+<td>忽略 <code>SA_LANDPROTECTOR</code>。</td>
+</tr>
+<tr>
+<td><code>AllowWhenHidden</code></td>
+<td>隐藏时可以使用。</td>
+</tr>
+<tr>
+<td><code>AllowWhenPerforming</code></td>
+<td>跳舞状态下可以使用。</td>
+</tr>
+<tr>
+<td><code>TargetEmperium</code></td>
+<td><code>Damages/targets</code> 帝国。</td>
+</tr>
+<tr>
+<td><code>IgnoreKagehumi</code></td>
+<td>忽略 <code>KG_KAGEHUMI</code>。</td>
+</tr>
+<tr>
+<td><code>AlterRangeVulture</code></td>
+<td>技能范围受 <code>AC_VULTURE</code> 影响。</td>
+</tr>
+<tr>
+<td><code>AlterRangeSnakeEye</code></td>
+<td>技能范围受 <code>GS_SNAKEEYE</code> 影响。</td>
+</tr>
+<tr>
+<td><code>AlterRangeShadowJump</code></td>
+<td>技能范围受 <code>NJ_SHADOWJUMP</code> 影响。</td>
+</tr>
+<tr>
+<td><code>AlterRangeRadius</code></td>
+<td>技能范围受 <code>WL_RADIUS</code> 影响。</td>
+</tr>
+<tr>
+<td><code>AlterRangeResearchTrap</code></td>
+<td>技能范围受 <code>RA_RESEARCHTRAP</code> 影响。</td>
+</tr>
+<tr>
+<td><code>IgnoreHovering</code></td>
+<td>忽略 <code>SC_HOVERING</code>。</td>
+</tr>
+<tr>
+<td><code>AllowOnWarg</code></td>
+<td>可以在骑座狼时使用。</td>
+</tr>
+<tr>
+<td><code>AllowOnMado</code></td>
+<td>在 Madogear 上时可以使用。</td>
+</tr>
+<tr>
+<td><code>TargetManHole</code></td>
+<td>使用 <code>SC__MANHOLE</code> 瞄准敌人。</td>
+</tr>
+<tr>
+<td><code>TargetHidden</code></td>
+<td>使用 <code>OPTION_HIDE</code> 瞄准敌人。</td>
+</tr>
+<tr>
+<td><code>IncreaseDanceWithWugDamage</code></td>
+<td>增加 <code>SC_DANCEWITHWUG</code> 伤害。</td>
+</tr>
+<tr>
+<td><code>IgnoreWugBite</code></td>
+<td>忽略 <code>RA_WUGBITE</code>。</td>
+</tr>
+<tr>
+<td><code>IgnoreAutoGuard</code></td>
+<td>不会被 <code>SC_AUTOGUARD</code> 阻挡（当 <code>TargetType</code> 仅是武器时）。</td>
+</tr>
+<tr>
+<td><code>IgnoreCicada</code></td>
+<td>不会被 <code>SC_UTSUSEMI</code> 或 <code>SC_BUNSINJYUTSU</code> 阻挡（当 <code>TargetType</code> 仅是武器时）。</td>
+</tr>
+<tr>
+<td><code>ShowScale</code></td>
+<td>投射时显示 <code>AoE</code> 区域</td>
+</tr>
+<tr>
+<td><code>IgnoreGtb</code></td>
+<td>不被金贼虫卡阻挡。</td>
+</tr>
+<tr>
+<td><code>Toggleable</code></td>
+<td>技能可以打开和关闭。关闭时，该技能不会消耗 <code>HP/SP.</code></td>
+</tr>
+<tr>
+<td><code>IgnoreNonCritAtkBonus</code></td>
+<td>技能忽略 <code>bNonCritAtkRate</code> 的加成</td>
+</tr>
+</tbody>
+</table>
+<p><a id="range"></a></p>
+<h2><code>Range</code></h2>
+<p>技能范围。使用组合技能时不检查范围。如果范围 &lt; 5 该技能被视为近战范围。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>Range</code>: 1</p>
+<p>序列图形式
+<code>Range</code>：</p>
+<ul>
+<li>等级: 1
+<code>Size</code>：1</li>
+<li>等级: 2
+<code>Size</code>：1</li>
+<li>等级: 3
+<code>Size</code>：2</li>
+<li>等级：4
+<code>Size</code>：2</li>
+<li>等级：5
+<code>Size</code>：3</li>
+</ul>
+<p><a id="hit"></a></p>
+<h2><code>Hit</code></h2>
+<p>技能命中效果类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Normal</code></td>
+<td><code>Passive/No</code> 伤害技能。 （默认）</td>
+</tr>
+<tr>
+<td><code>Single</code></td>
+<td>单次命中。</td>
+</tr>
+<tr>
+<td><code>Multi_Hit</code></td>
+<td>多次命中。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="hitcount"></a></p>
+<h2><code>HitCount</code></h2>
+<p>技能攻击段数。正数会按段数增加总伤害；负数只指定显示的攻击段数，不增加总伤害。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>HitCount</code>: 1</p>
+<p>序列图形式
+<code>HitCount</code>：</p>
+<ul>
+<li>等级: 1
+<code>Count</code>：2</li>
+<li>等级: 2
+<code>Count</code>：4</li>
+<li>等级：3
+<code>Count</code>：6</li>
+<li>等级：4
+<code>Count</code>：8</li>
+<li>等级：5
+<code>Count</code>：10</li>
+</ul>
+<p><a id="element"></a></p>
+<h2><code>Element</code></h2>
+<p>技能属性。</p>
+<p>中性（默认）
+水
+地球
+火
+风
+毒药
+圣
+黑暗
+幽灵
+亡灵</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Weapon</code></td>
+<td>使用武器属性。</td>
+</tr>
+<tr>
+<td><code>Endowed</code></td>
+<td>使用赋予的属性。</td>
+</tr>
+<tr>
+<td><code>Random</code></td>
+<td>使用随机属性。</td>
+</tr>
+</tbody>
+</table>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+属性：火灾</p>
+<p>序列图形式
+属性：</p>
+<ul>
+<li>等级：1
+属性：中性</li>
+<li>等级：2
+属性：中性</li>
+<li>等级：3
+属性：毒药</li>
+<li>等级：4
+属性：毒药</li>
+<li>等级：5
+属性：毒药</li>
+</ul>
+<p><a id="splasharea"></a></p>
+<h2><code>SplashArea</code></h2>
+<p>技能溅射效果范围。</p>
+<p>-1 - 屏幕范围。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>没有飞溅。</td>
+</tr>
+</tbody>
+</table>
+<p>所有其他值均遵循以下公式： value * 2 + 1</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>3x3</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>5x5</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>7x7</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>9x9</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>11×11</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td>13x13</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>15x15</td>
+</tr>
+<tr>
+<td><code>8</code></td>
+<td>17x17</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>19x19</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>21x21</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>23x32</td>
+</tr>
+<tr>
+<td><code>12</code></td>
+<td>25x25</td>
+</tr>
+<tr>
+<td><code>13</code></td>
+<td>27x27</td>
+</tr>
+<tr>
+<td><code>14</code></td>
+<td>29x29</td>
+</tr>
+<tr>
+<td><code>15</code></td>
+<td>31x31</td>
+</tr>
+</tbody>
+</table>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>SplashArea</code>: 1</p>
+<p>序列图形式
+<code>SplashArea</code>：</p>
+<ul>
+<li>等级: 1
+<code>Area</code>：1</li>
+<li>等级: 2
+<code>Area</code>：1</li>
+<li>等级：3
+<code>Area</code>：2</li>
+<li>等级：4
+<code>Area</code>：2</li>
+<li>等级：5
+<code>Area</code>：3</li>
+</ul>
+<p><a id="activeinstance"></a></p>
+<h2><code>ActiveInstance</code></h2>
+<p>地面上可以存在的最大主动技能实例数量。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>ActiveInstance</code>: 1</p>
+<p>序列图形式
+<code>ActiveInstance</code>：</p>
+<ul>
+<li>等级: 1
+<code>Max</code>：1</li>
+<li>等级: 2
+<code>Max</code>：1</li>
+<li>等级：3
+<code>Max</code>：2</li>
+<li>等级：4
+<code>Max</code>：2</li>
+<li>等级：5
+<code>Max</code>：3</li>
+</ul>
+<p><a id="knockback"></a></p>
+<h2><code>Knockback</code></h2>
+<p>技能击退的瓷砖数量。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>Knockback</code>: 1</p>
+<p>序列图形式
+<code>Range</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：1</li>
+<li>等级: 2
+<code>Amount</code>：1</li>
+<li>等级: 3
+<code>Amount</code>：2</li>
+<li>等级：4
+<code>Amount</code>：2</li>
+<li>等级：5
+<code>Amount</code>：3</li>
+</ul>
+<p><a id="copyflags"></a></p>
+<h2><code>CopyFlags</code></h2>
+<p>确定技能是否可复制。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Skill</code></td>
+<td>可以复制的技能类型。</td>
+</tr>
+</tbody>
+</table>
+<p><code>Plagiarism</code></p>
+<p><code>Reproduce</code></p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RemoveRequirement</code></td>
+<td>能够删除技能施放要求。</td>
+</tr>
+</tbody>
+</table>
+<p><code>HpCost</code></p>
+<p><code>SpCost</code></p>
+<p><code>HpRateCost</code></p>
+<p><code>SpRateCost</code></p>
+<p><code>MaxHpTrigger</code></p>
+<p><code>ZenyCost</code></p>
+<p><code>Weapon</code></p>
+<p><code>Ammo</code></p>
+<p><code>State</code></p>
+<p><code>Status</code></p>
+<p><code>SpiritSphereCost</code></p>
+<p><code>ItemCost</code></p>
+<p><code>Equipment</code></p>
+<p><a id="nonearnpc"></a></p>
+<h2><code>NoNearNPC</code></h2>
+<p>确定该技能是否可以在 <code>NPC</code> 附近使用。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdditionalRange</code></td>
+<td>来自 <code>NPC</code> 的单元格数量，其中技能可以是施放。</td>
+</tr>
+</tbody>
+</table>
+<p>如果为零，则将读取飞溅范围值。
+如果该值也为零，则将使用“单位范围”+“单位布局范围”。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Type</code></td>
+<td>会阻止该技能的 <code>NPC</code> 类型。</td>
+</tr>
+</tbody>
+</table>
+<p><code>WarpPortal</code></p>
+<p><code>Shop</code></p>
+<p><code>Npc</code></p>
+<p><code>Tomb</code></p>
+<p><a id="castcancel"></a></p>
+<h2><code>CastCancel</code></h2>
+<p>受击时是否中断咏唱。</p>
+<p><a id="castdefensereduction"></a></p>
+<h2><code>CastDefenseReduction</code></h2>
+<p>防御力技能期间的减少率施放。</p>
+<p><a id="casttime"></a></p>
+<h2><code>CastTime</code></h2>
+<p>是时候学习施放毫秒中的技能了。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>CastTime</code>: 1000</p>
+<p>序列图形式
+<code>CastTime</code>：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级：3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="aftercastactdelay"></a></p>
+<h2><code>AfterCastActDelay</code></h2>
+<p>角色无法使用毫秒中的技能。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>AfterCastActDelay</code>: 1000</p>
+<p>序列图形式
+<code>AfterCastActDelay</code>：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级：3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="aftercastwalkdelay"></a></p>
+<h2><code>AfterCastWalkDelay</code></h2>
+<p>角色可以再次移动到毫秒之前的时间。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>AfterCastWalkDelay</code>: 1000</p>
+<p>序列图形式
+<code>AfterCastWalkDelay</code>：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级：3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="duration1"></a></p>
+<h2><code>Duration1</code></h2>
+<p>毫秒中技能的持续时间。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>Duration1</code>: 1000</p>
+<p>序列图形式
+<code>Duration1</code>：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级: 3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="duration2"></a></p>
+<h2><code>Duration2</code></h2>
+<p>毫秒中技能的持续时间。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>Duration2</code>: 1000</p>
+<p>序列图形式
+<code>Duration2</code>：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级: 3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="cooldown"></a></p>
+<h2><code>Cooldown</code></h2>
+<p>角色可以在毫秒中再次使用相同技能之前的时间。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+冷却时间: 1000</p>
+<p>序列图形式
+冷却时间：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级：3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="fixedcasttime"></a></p>
+<h2><code>FixedCastTime</code></h2>
+<p>毫秒中技能的施放期间固定的时间。 -1 的值将使用 <code>CastTime</code> 的 20% 作为 <code>FixedCastTime</code>。请参阅 <code>battle_config</code>::<code>default_fixed_castrate</code> 来调整速率。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>FixedCastTime</code>: 1000</p>
+<p>序列图形式
+<code>FixedCastTime</code>：</p>
+<ul>
+<li>等级: 1
+<code>Time</code>：1000</li>
+<li>等级: 2
+<code>Time</code>：2000</li>
+<li>等级：3
+<code>Time</code>：3000</li>
+<li>等级：4
+<code>Time</code>：4000</li>
+<li>等级：5
+<code>Time</code>：5000</li>
+</ul>
+<p><a id="casttimeflags"></a></p>
+<h2><code>CastTimeFlags</code></h2>
+<p>技能咏唱时间的效果。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IgnoreDex</code></td>
+<td>咏唱时间不受 <code>DEX</code> 影响。</td>
+</tr>
+<tr>
+<td><code>IgnoreStatus</code></td>
+<td>咏唱时间不受状态（Suffragium 等）影响。</td>
+</tr>
+<tr>
+<td><code>IgnoreItemBonus</code></td>
+<td>咏唱时间不受道具加成的影响。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="castdelayflags"></a></p>
+<h2><code>CastDelayFlags</code></h2>
+<p>技能延迟的效果。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IgnoreDex</code></td>
+<td>延迟不受 <code>DEX</code> 影响。</td>
+</tr>
+<tr>
+<td><code>IgnoreStatus</code></td>
+<td>延迟不受状态（Suffragium 等）影响。</td>
+</tr>
+<tr>
+<td><code>IgnoreItemBonus</code></td>
+<td>延迟不受道具加成影响。</td>
+</tr>
+</tbody>
+</table>
+<p>仅当 <code>battle_config</code>::<code>delay_dependon_dex</code> 为启用时，<code>IgnoreDex</code> 才有意义。</p>
+<p><a id="requires"></a></p>
+<h2><code>Requires</code></h2>
+<p>施放技能的要求列表。</p>
+<p><a id="hpcost"></a></p>
+<h2><code>HpCost</code></h2>
+<p><code>HP</code> 需要施放。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>HpCost</code>: 10</p>
+<p>序列图形式
+<code>HpCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="spcost"></a></p>
+<h2><code>SpCost</code></h2>
+<p><code>SP</code> 需要施放。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>SpCost</code>: 10</p>
+<p>序列图形式
+<code>SpCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="apcost"></a></p>
+<h2><code>ApCost</code></h2>
+<p><code>AP</code> 需要施放。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>ApCost</code>: 10</p>
+<p>序列图形式
+<code>ApCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="hpratecost"></a></p>
+<h2><code>HpRateCost</code></h2>
+<p><code>HP</code> 所需的速率为施放。如果为正，则使用当前 <code>HP</code>，否则使用最大 <code>HP</code>。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>HpRateCost</code>: 10</p>
+<p>序列图形式
+<code>HpRateCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="spratecost"></a></p>
+<h2><code>SpRateCost</code></h2>
+<p><code>SP</code> 所需的速率为施放。如果为正，则使用当前 <code>SP</code>，否则使用最大 <code>SP</code>。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>SpRateCost</code>: 10</p>
+<p>序列图形式
+<code>SpRateCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="apratecost"></a></p>
+<h2><code>ApRateCost</code></h2>
+<p><code>AP</code> 所需的速率为施放。如果为正，则使用当前 <code>AP</code>，否则使用最大 <code>AP</code>。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>ApRateCost</code>: 10</p>
+<p>序列图形式
+<code>ApRateCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="maxhptrigger"></a></p>
+<h2><code>MaxHpTrigger</code></h2>
+<p>技能的最大数量为 <code>HP</code> 到施放。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>MaxHpTrigger</code>: 10</p>
+<p>序列图形式
+<code>MaxHpTrigger</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="zenycost"></a></p>
+<h2><code>ZenyCost</code></h2>
+<p>Zeny 需要施放。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>ZenyCost</code>: 10</p>
+<p>序列图形式
+<code>ZenyCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="weapon"></a></p>
+<h2><code>Weapon</code></h2>
+<p>施放所需的武器。</p>
+<p>全部（默认）
+拳头
+匕首
+1小时剑
+2小时剑
+1h矛
+2h矛
+1小时轴
+2小时轴
+狼牙棒
+2小时狼牙棒
+员工
+弓
+指关节
+音乐剧
+鞭子
+预订
+卡特尔
+左轮手枪
+步枪
+加特林
+霰弹枪
+手榴弹
+胡玛
+2小时工作人员</p>
+<p><a id="ammo"></a></p>
+<h2><code>Ammo</code></h2>
+<p>施放所需的弹药。</p>
+<p>无（默认）
+箭头
+匕首
+子弹
+壳牌
+手榴弹
+手里剑
+苦无
+炮弹
+投掷武器</p>
+<p><a id="ammoamount"></a></p>
+<h2><code>AmmoAmount</code></h2>
+<p>施放所需的弹药量。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>AmmoAmount</code>: 10</p>
+<p>序列图形式
+<code>AmmoAmount</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：1</li>
+<li>等级: 2
+<code>Amount</code>：2</li>
+<li>等级：3
+<code>Amount</code>：3</li>
+<li>等级：4
+<code>Amount</code>：4</li>
+<li>等级：5
+<code>Amount</code>：5</li>
+</ul>
+<p><a id="state"></a></p>
+<h2><code>State</code></h2>
+<p>施放需要特殊状态。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>无需特殊状态。</td>
+</tr>
+<tr>
+<td><code>Hidden</code></td>
+<td>需要 <code>OPTION_HIDE</code>、<code>OPTION_CLOAK</code> 或 <code>OPTION_CHASEWALK</code>。</td>
+</tr>
+<tr>
+<td><code>Riding</code></td>
+<td>需要 <code>OPTION_RIDING</code> 或 <code>OPTION_DRAGON</code>。</td>
+</tr>
+<tr>
+<td><code>Falcon</code></td>
+<td>需要 <code>OPTION_FALCON</code>。</td>
+</tr>
+<tr>
+<td><code>Cart</code></td>
+<td>需要 <code>OPTION_CART</code> 进行预RE 模式，或 <code>SC_PUSH_CART</code> 进行RE 模式。</td>
+</tr>
+<tr>
+<td><code>Shield</code></td>
+<td>需要装备盾牌。</td>
+</tr>
+<tr>
+<td><code>Recover_Weight_Rate</code></td>
+<td>要求预RE 模式的重量小于 50% 或RE 模式的重量小于 70%。</td>
+</tr>
+<tr>
+<td><code>Move_Enable</code></td>
+<td>要求能够移动。</td>
+</tr>
+<tr>
+<td><code>Water</code></td>
+<td>需要站在水中。</td>
+</tr>
+<tr>
+<td><code>RidingDragon</code></td>
+<td>需要 <code>OPTION_DRAGON</code>。</td>
+</tr>
+<tr>
+<td><code>Wug</code></td>
+<td>需要 <code>OPTION_WUG</code>。</td>
+</tr>
+<tr>
+<td><code>RidingWug</code></td>
+<td>需要 <code>OPTION_WUGRIDER</code>。</td>
+</tr>
+<tr>
+<td><code>Mado</code></td>
+<td>需要 <code>OPTION_MADOGEAR</code>。</td>
+</tr>
+<tr>
+<td><code>ElementalSpirit</code></td>
+<td>需要召唤元素精灵灵魂。</td>
+</tr>
+<tr>
+<td><code>ElementalSpirit2</code></td>
+<td>需要召唤元素精灵灵魂并在召唤后将其移除。</td>
+</tr>
+<tr>
+<td><code>Peco</code></td>
+<td>需要 <code>OPTION_RIDING</code>。</td>
+</tr>
+<tr>
+<td><code>Sunstance</code></td>
+<td>需要 <code>Sun/Universe</code> 姿态状态处于活动状态。</td>
+</tr>
+<tr>
+<td><code>Moonstance</code></td>
+<td>需要 <code>Moon/Universe</code> 姿态状态处于活动状态。</td>
+</tr>
+<tr>
+<td><code>Starstance</code></td>
+<td>需要 <code>Star/Universe</code> 姿态状态处于活动状态。</td>
+</tr>
+<tr>
+<td><code>Universestance</code></td>
+<td>需要宇宙姿态状态处于活动状态。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="status"></a></p>
+<h2><code>Status</code></h2>
+<p>需要将状态更改为施放。</p>
+<p>有关完整列表，请参阅 <code>src/map/status.hpp::sc_type.</code></p>
+<p><a id="spherecost"></a></p>
+<h2><code>SphereCost</code></h2>
+<p>施放需要精神球。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>SphereCost</code>: 10</p>
+<p>序列图形式
+<code>SphereCost</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：1</li>
+<li>等级: 2
+<code>Amount</code>：2</li>
+<li>等级：3
+<code>Amount</code>：3</li>
+<li>等级：4
+<code>Amount</code>：4</li>
+<li>等级：5
+<code>Amount</code>：5</li>
+</ul>
+<p><a id="itemcost"></a></p>
+<h2><code>ItemCost</code></h2>
+<p>道具需要施放。如果提供了等级，则 <code>ItemCost</code> 变为技能等级相关。</p>
+<p>等级 1 - 5 没有道具成本，但等级 6 - 10 需要蓝色宝石。
+<code>ItemCost</code>：</p>
+<ul>
+<li>道具: <code>Blue_Gemstone</code>
+<code>Amount</code>：1
+等级：6</li>
+<li>道具：<code>Blue_Gemstone</code>
+<code>Amount</code>：1
+等级：7</li>
+<li>道具：<code>Blue_Gemstone</code>
+<code>Amount</code>：1
+等级：8</li>
+<li>道具：<code>Blue_Gemstone</code>
+<code>Amount</code>：1
+等级：9</li>
+<li>道具：<code>Blue_Gemstone</code>
+<code>Amount</code>：1
+等级：10</li>
+</ul>
+<p><a id="section"></a></p>
+<h2>所有等级都需要蓝色宝石。</h2>
+<pre><code class="language-text">  ItemCost:
+    - Item: Blue_Gemstone
+      Amount: 1
+</code></pre>
+<p><a id="giveap"></a></p>
+<h2><code>GiveAp</code></h2>
+<p>成功铸造后给出<code>AP</code>。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>GiveAp</code>: 10</p>
+<p>序列图形式
+<code>GiveAp</code>：</p>
+<ul>
+<li>等级: 1
+<code>Amount</code>：10</li>
+<li>等级: 2
+<code>Amount</code>：20</li>
+<li>等级：3
+<code>Amount</code>：30</li>
+<li>等级：4
+<code>Amount</code>：40</li>
+<li>等级：5
+<code>Amount</code>：50</li>
+</ul>
+<p><a id="equipment"></a></p>
+<h2><code>Equipment</code></h2>
+<p>配备施放所需的道具。</p>
+<p><a id="unit"></a></p>
+<h2><code>Unit</code></h2>
+<p>技能单位值。</p>
+<p><a id="id-2"></a></p>
+<h2><code>Id</code></h2>
+<p>技能单位<code>ID</code>。</p>
+<p>有关完整列表，请参阅 <code>src/map/skill.hpp::e_skill_unit_id.</code></p>
+<p><a id="alternateid"></a></p>
+<h2><code>AlternateId</code></h2>
+<p>备用技能单元 <code>ID</code>。</p>
+<p>有关完整列表，请参阅 <code>src/map/skill.hpp::e_skill_unit_id.</code></p>
+<p><a id="layout"></a></p>
+<h2><code>Layout</code></h2>
+<p>技能单元布局。</p>
+<p>-1 - 屏幕范围。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>没有飞溅。</td>
+</tr>
+</tbody>
+</table>
+<p>所有其他值均遵循以下公式： value * 2 + 1</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>3x3</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>5x5</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>7x7</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>9x9</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>11×11</td>
+</tr>
+</tbody>
+</table>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>Layout</code>: 10</p>
+<p>序列图形式
+<code>Layout</code>：</p>
+<ul>
+<li>等级: 1
+<code>Size</code>：1</li>
+<li>等级: 2
+<code>Size</code>：2</li>
+<li>等级: 3
+<code>Size</code>：3</li>
+<li>等级：4
+<code>Size</code>：4</li>
+<li>等级：5
+<code>Size</code>：5</li>
+</ul>
+<p><a id="range-2"></a></p>
+<h2><code>Range</code></h2>
+<p>技能单位范围。</p>
+<p>可以以标量形式或序列图形式定义：
+标量形式
+<code>Range</code>: 10</p>
+<p>序列图形式
+<code>Range</code>：</p>
+<ul>
+<li>等级: 1
+<code>Size</code>：1</li>
+<li>等级: 2
+<code>Size</code>：2</li>
+<li>等级: 3
+<code>Size</code>：3</li>
+<li>等级：4
+<code>Size</code>：4</li>
+<li>等级：5
+<code>Size</code>：5</li>
+</ul>
+<p><a id="interval"></a></p>
+<h2><code>Interval</code></h2>
+<p>毫秒中的技能单位间隔。</p>
+<p><a id="target"></a></p>
+<h2><code>Target</code></h2>
+<p>技能单位目标类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Friend</code></td>
+<td>目标队伍、公会、公会盟友和中立玩家。</td>
+</tr>
+<tr>
+<td><code>Party</code></td>
+<td>目标队伍。</td>
+</tr>
+<tr>
+<td><code>Ally</code></td>
+<td>目标队伍和公会和公会盟友。</td>
+</tr>
+<tr>
+<td><code>Guild</code></td>
+<td>目标公会和公会盟友。</td>
+</tr>
+<tr>
+<td><code>All</code></td>
+<td>瞄准所有。 （默认）</td>
+</tr>
+<tr>
+<td><code>Enemy</code></td>
+<td>瞄准敌人。</td>
+</tr>
+<tr>
+<td><code>Self</code></td>
+<td>以自我为目标。</td>
+</tr>
+<tr>
+<td><code>SameGuild</code></td>
+<td>目标公会但不是公会盟友。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="flag"></a></p>
+<h2><code>Flag</code></h2>
+<p>技能单位标志。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>没有旗帜。</td>
+</tr>
+<tr>
+<td><code>NoEnemy</code></td>
+<td>如果 <code>battle_config</code>::<code>defunit_not_enemy</code> 是启用，则目标将更改为 Friend。</td>
+</tr>
+<tr>
+<td><code>NoReiteration</code></td>
+<td>法术无法叠加。</td>
+</tr>
+<tr>
+<td><code>NoFootSet</code></td>
+<td>拼写不能是施放 <code>near/on</code> 目标。</td>
+</tr>
+<tr>
+<td><code>NoOverlap</code></td>
+<td>法术效果不重叠。</td>
+</tr>
+<tr>
+<td><code>PathCheck</code></td>
+<td>只会放置可射击路径中的单元格。如果未设置，效果将穿过墙壁应用于远程单位。</td>
+</tr>
+<tr>
+<td><code>NoPc</code></td>
+<td>法术不能影响玩家。</td>
+</tr>
+<tr>
+<td><code>NoMob</code></td>
+<td>法术不能影响魔物。</td>
+</tr>
+<tr>
+<td><code>Skill</code></td>
+<td>法术可以影响技能。</td>
+</tr>
+<tr>
+<td><code>Dance</code></td>
+<td>舞蹈单位。</td>
+</tr>
+<tr>
+<td><code>Ensemble</code></td>
+<td>二重唱单位。</td>
+</tr>
+<tr>
+<td><code>Song</code></td>
+<td>歌曲单位。</td>
+</tr>
+<tr>
+<td><code>DualMode</code></td>
+<td>法术在一段时间内和当你踏入 <code>in/out.</code> 时都会产生效果</td>
+</tr>
+<tr>
+<td><code>NoKnockback</code></td>
+<td>无法被击退（仅能被损坏的单位）。</td>
+</tr>
+<tr>
+<td><code>RangedSingleUnit</code></td>
+<td>布局 hack，使用布局范围属性但仅显示中心。</td>
+</tr>
+<tr>
+<td><code>CrazyWeedImmune</code></td>
+<td>不受 <code>GN_CRAZYWEED</code> 影响。</td>
+</tr>
+<tr>
+<td><code>RemovedByFireRain</code></td>
+<td>已被 <code>RL_FIRE_RAIN</code> 删除。</td>
+</tr>
+<tr>
+<td><code>KnockbackGroup</code></td>
+<td>击退整个技能组（默认情况下，技能单位被每个单位击退）。</td>
+</tr>
+<tr>
+<td><code>HiddenTrap</code></td>
+<td>隐藏的陷阱。请参阅 <code>battle_config</code>::<code>traps_setting</code> 以启用此标志。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="status-2"></a></p>
+<h2><code>Status</code></h2>
+<p>与技能关联的状态更改。该状态与 <code>status.yml</code> 数据库关联使用。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="quest_db.html"><small>上一篇</small>任务数据库结构</a><a href="status.html"><small>下一篇</small>状态数据库结构</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">57 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#id">Id</a></li><li class="ra-toc-level-2"><a href="#name">Name</a></li><li class="ra-toc-level-2"><a href="#description">Description</a></li><li class="ra-toc-level-2"><a href="#maxlevel">MaxLevel</a></li><li class="ra-toc-level-2"><a href="#type">Type</a></li><li class="ra-toc-level-2"><a href="#targettype">TargetType</a></li><li class="ra-toc-level-2"><a href="#damageflags">DamageFlags</a></li><li class="ra-toc-level-2"><a href="#flags">Flags</a></li><li class="ra-toc-level-2"><a href="#range">Range</a></li><li class="ra-toc-level-2"><a href="#hit">Hit</a></li><li class="ra-toc-level-2"><a href="#hitcount">HitCount</a></li><li class="ra-toc-level-2"><a href="#element">Element</a></li><li class="ra-toc-level-2"><a href="#splasharea">SplashArea</a></li><li class="ra-toc-level-2"><a href="#activeinstance">ActiveInstance</a></li><li class="ra-toc-level-2"><a href="#knockback">Knockback</a></li><li class="ra-toc-level-2"><a href="#copyflags">CopyFlags</a></li><li class="ra-toc-level-2"><a href="#nonearnpc">NoNearNPC</a></li><li class="ra-toc-level-2"><a href="#castcancel">CastCancel</a></li><li class="ra-toc-level-2"><a href="#castdefensereduction">CastDefenseReduction</a></li><li class="ra-toc-level-2"><a href="#casttime">CastTime</a></li><li class="ra-toc-level-2"><a href="#aftercastactdelay">AfterCastActDelay</a></li><li class="ra-toc-level-2"><a href="#aftercastwalkdelay">AfterCastWalkDelay</a></li><li class="ra-toc-level-2"><a href="#duration1">Duration1</a></li><li class="ra-toc-level-2"><a href="#duration2">Duration2</a></li><li class="ra-toc-level-2"><a href="#cooldown">Cooldown</a></li><li class="ra-toc-level-2"><a href="#fixedcasttime">FixedCastTime</a></li><li class="ra-toc-level-2"><a href="#casttimeflags">CastTimeFlags</a></li><li class="ra-toc-level-2"><a href="#castdelayflags">CastDelayFlags</a></li><li class="ra-toc-level-2"><a href="#requires">Requires</a></li><li class="ra-toc-level-2"><a href="#hpcost">HpCost</a></li><li class="ra-toc-level-2"><a href="#spcost">SpCost</a></li><li class="ra-toc-level-2"><a href="#apcost">ApCost</a></li><li class="ra-toc-level-2"><a href="#hpratecost">HpRateCost</a></li><li class="ra-toc-level-2"><a href="#spratecost">SpRateCost</a></li><li class="ra-toc-level-2"><a href="#apratecost">ApRateCost</a></li><li class="ra-toc-level-2"><a href="#maxhptrigger">MaxHpTrigger</a></li><li class="ra-toc-level-2"><a href="#zenycost">ZenyCost</a></li><li class="ra-toc-level-2"><a href="#weapon">Weapon</a></li><li class="ra-toc-level-2"><a href="#ammo">Ammo</a></li><li class="ra-toc-level-2"><a href="#ammoamount">AmmoAmount</a></li><li class="ra-toc-level-2"><a href="#state">State</a></li><li class="ra-toc-level-2"><a href="#status">Status</a></li><li class="ra-toc-level-2"><a href="#spherecost">SphereCost</a></li><li class="ra-toc-level-2"><a href="#itemcost">ItemCost</a></li><li class="ra-toc-level-2"><a href="#section">所有等级都需要蓝色宝石。</a></li><li class="ra-toc-level-2"><a href="#giveap">GiveAp</a></li><li class="ra-toc-level-2"><a href="#equipment">Equipment</a></li><li class="ra-toc-level-2"><a href="#unit">Unit</a></li><li class="ra-toc-level-2"><a href="#id-2">Id</a></li><li class="ra-toc-level-2"><a href="#alternateid">AlternateId</a></li><li class="ra-toc-level-2"><a href="#layout">Layout</a></li><li class="ra-toc-level-2"><a href="#range-2">Range</a></li><li class="ra-toc-level-2"><a href="#interval">Interval</a></li><li class="ra-toc-level-2"><a href="#target">Target</a></li><li class="ra-toc-level-2"><a href="#flag">Flag</a></li><li class="ra-toc-level-2"><a href="#status-2">Status</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

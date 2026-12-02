@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="道具数据库结构，随缘仙境 rAthena 中文开发文档。">
+<title>道具数据库结构 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html" aria-current="page">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">数据库结构</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="道具数据库结构">道具数据库结构</h1>
+<p>原文：<a href="item_db.txt">item_db.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20220402</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#id"><code>Id</code></a></li>
+<li><a href="#aegisname"><code>AegisName</code></a></li>
+<li><a href="#name"><code>Name</code></a></li>
+<li><a href="#type"><code>Type</code></a></li>
+<li><a href="#subtype"><code>SubType</code></a></li>
+<li><a href="#buy"><code>Buy</code></a></li>
+<li><a href="#sell"><code>Sell</code></a></li>
+<li><a href="#weight"><code>Weight</code></a></li>
+<li><a href="#attack"><code>Attack</code></a></li>
+<li><a href="#magicattack"><code>MagicAttack</code></a></li>
+<li><a href="#defense"><code>Defense</code></a></li>
+<li><a href="#range"><code>Range</code></a></li>
+<li><a href="#slots"><code>Slots</code></a></li>
+<li><a href="#jobs"><code>Jobs</code></a></li>
+<li><a href="#classes"><code>Classes</code></a></li>
+<li><a href="#gender"><code>Gender</code></a></li>
+<li><a href="#locations"><code>Locations</code></a></li>
+<li><a href="#weaponlevel"><code>WeaponLevel</code></a></li>
+<li><a href="#equiplevelmin"><code>EquipLevelMin</code></a></li>
+<li><a href="#equiplevelmax"><code>EquipLevelMax</code></a></li>
+<li><a href="#refineable"><code>Refineable</code></a></li>
+<li><a href="#gradable"><code>Gradable</code></a></li>
+<li><a href="#view"><code>View</code></a></li>
+<li><a href="#aliasname"><code>AliasName</code></a></li>
+<li><a href="#flags"><code>Flags</code></a></li>
+<li><a href="#delay"><code>Delay</code></a></li>
+<li><a href="#stack"><code>Stack</code></a></li>
+<li><a href="#nouse"><code>NoUse</code></a></li>
+<li><a href="#trade"><code>Trade</code></a></li>
+<li><a href="#script"><code>Script</code></a></li>
+<li><a href="#equipscript"><code>EquipScript</code></a></li>
+<li><a href="#unequipscript"><code>UnEquipScript</code></a></li>
+</ul>
+<p><code>item_db</code>.yml 文件和结构的说明。</p>
+<p><a id="id"></a></p>
+<h2><code>Id</code></h2>
+<p>道具 <code>ID</code>。</p>
+<p><a id="aegisname"></a></p>
+<h2><code>AegisName</code></h2>
+<p>在脚本和查找中引用道具的服务器名称不应使用空格。</p>
+<p><a id="name"></a></p>
+<h2><code>Name</code></h2>
+<p>用于显示为 at 命令和脚本命令的输出的英文名称。</p>
+<p><a id="type"></a></p>
+<h2><code>Type</code></h2>
+<p>道具的类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Healing</code></td>
+<td>治疗道具。</td>
+</tr>
+<tr>
+<td><code>Usable</code></td>
+<td>可用道具。</td>
+</tr>
+<tr>
+<td><code>Etc</code></td>
+<td>等等道具。</td>
+</tr>
+<tr>
+<td><code>Armor</code></td>
+<td><code>Armor/Garment/Boots/Headgear/Accessory</code> 道具。</td>
+</tr>
+<tr>
+<td><code>Weapon</code></td>
+<td>武器道具。</td>
+</tr>
+<tr>
+<td><code>Card</code></td>
+<td>卡道具。</td>
+</tr>
+<tr>
+<td><code>PetEgg</code></td>
+<td>宠物蛋道具。</td>
+</tr>
+<tr>
+<td><code>PetArmor</code></td>
+<td>宠物装备道具。</td>
+</tr>
+<tr>
+<td><code>Ammo</code></td>
+<td>弹药 (<code>Arrows/Bullets/etc</code>) 道具。</td>
+</tr>
+<tr>
+<td><code>DelayConsume</code></td>
+<td>可用于延迟消耗（适用于 <code>itemskill</code>）。</td>
+</tr>
+</tbody>
+</table>
+<p>使用 <code>itemskill</code> 脚本命令的道具在选择目标后被消耗。任何其他命令都不会消耗道具。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ShadowGear</code></td>
+<td>影子装备道具。</td>
+</tr>
+<tr>
+<td><code>Cash</code></td>
+<td>另一种延迟消耗需要用户在使用道具之前进行确认。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="subtype"></a></p>
+<h2><code>SubType</code></h2>
+<p>指示道具的武器等级。</p>
+<p>对于武器，类型有：
+拳头
+匕首
+1小时剑
+2小时剑
+1h矛
+2h矛
+1小时轴
+2小时轴
+狼牙棒
+员工
+弓
+指关节
+音乐剧
+鞭子
+预订
+卡特尔
+左轮手枪
+步枪
+加特林
+霰弹枪
+手榴弹
+胡玛
+2小时工作人员</p>
+<p>对于弹药，类型有：
+箭头
+匕首
+子弹
+壳牌
+手榴弹
+手里剑
+苦无
+<code>CannonBall</code>
+<code>ThrowWeapon</code></p>
+<p>对于卡来说，类型有：
+正常（默认）
+附魔</p>
+<p><a id="buy"></a></p>
+<h2><code>Buy</code></h2>
+<p>默认购买价格。如果未指定，则变为售价的两倍。</p>
+<p><a id="sell"></a></p>
+<h2><code>Sell</code></h2>
+<p>默认售价。如果未指定，则为购买价格的一半。</p>
+<p><a id="weight"></a></p>
+<h2><code>Weight</code></h2>
+<p>道具的重量。每个 10 的权重为 1。</p>
+<p><a id="attack"></a></p>
+<h2><code>Attack</code></h2>
+<p>武器的攻击。</p>
+<p><a id="magicattack"></a></p>
+<h2><code>MagicAttack</code></h2>
+<p>武器的魔法攻击。 （仅限RE 模式）</p>
+<p>与装备中的 MATK 加成不同，<code>MagicAttack</code> 在更新时的武器差异计算中被纳入账号中。</p>
+<p><a id="defense"></a></p>
+<h2><code>Defense</code></h2>
+<p>装甲的防御力。</p>
+<p><a id="range"></a></p>
+<h2><code>Range</code></h2>
+<p>武器的攻击范围。</p>
+<p><a id="slots"></a></p>
+<h2><code>Slots</code></h2>
+<p>道具拥有的插槽数量。</p>
+<p><a id="jobs"></a></p>
+<h2><code>Jobs</code></h2>
+<p>可装备职业。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>All</code></td>
+<td>适用于下面列出的所有职业。</td>
+</tr>
+</tbody>
+</table>
+<p><code>Acolyte</code></p>
+<p><code>Alchemist</code></p>
+<p><code>Archer</code></p>
+<p><code>Assassin</code></p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BardDancer</code></td>
+<td>适用于吟游诗人和舞者。</td>
+</tr>
+</tbody>
+</table>
+<p><code>Blacksmith</code></p>
+<p><code>Crusader</code></p>
+<p><code>Gunslinger</code></p>
+<p><code>Hunter</code></p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KagerouOboro</code></td>
+<td>适用于 Kagerou 和 Oboro。</td>
+</tr>
+</tbody>
+</table>
+<p><code>Knight</code></p>
+<p><code>Mage</code></p>
+<p><code>Merchant</code></p>
+<p><code>Monk</code></p>
+<p><code>Ninja</code></p>
+<p><code>Novice</code></p>
+<p><code>Priest</code></p>
+<p><code>Rebellion</code></p>
+<p><code>Rogue</code></p>
+<p><code>Sage</code></p>
+<p><code>SoulLinker</code></p>
+<p><code>StarGladiator</code></p>
+<p><code>Summoner</code></p>
+<p><code>SuperNovice</code></p>
+<p><code>Swordman</code></p>
+<p><code>Taekwon</code></p>
+<p><code>Thief</code></p>
+<p><code>Wizard</code></p>
+<p><a id="classes"></a></p>
+<h2><code>Classes</code></h2>
+<p>可装备上部类型。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>All</code></td>
+<td>适用于所有类别。</td>
+</tr>
+<tr>
+<td><code>Normal</code></td>
+<td>普通类（无 <code>Baby/Transcendent/Third</code> 类）。</td>
+</tr>
+<tr>
+<td><code>Upper</code></td>
+<td>超越等级（无超越第三等级）。</td>
+</tr>
+<tr>
+<td><code>Baby</code></td>
+<td>婴儿课程（没有第三个婴儿课程）。</td>
+</tr>
+<tr>
+<td><code>Third</code></td>
+<td>第三类（没有超越第三类或第三婴儿类）。</td>
+</tr>
+<tr>
+<td><code>Third_Upper</code></td>
+<td>超越第三级。</td>
+</tr>
+<tr>
+<td><code>Third_Baby</code></td>
+<td>第三婴儿班。</td>
+</tr>
+<tr>
+<td><code>Fourth</code></td>
+<td>第四节课。</td>
+</tr>
+<tr>
+<td><code>All_Upper</code></td>
+<td>所有超越类</td>
+</tr>
+<tr>
+<td><code>All_Baby</code></td>
+<td>所有婴儿班</td>
+</tr>
+<tr>
+<td><code>All_Third</code></td>
+<td>适用于所有三等舱。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="gender"></a></p>
+<h2><code>Gender</code></h2>
+<p>性别限制。</p>
+<p><code>Female</code></p>
+<p><code>Male</code></p>
+<p><code>Both</code></p>
+<p><a id="locations"></a></p>
+<h2><code>Locations</code></h2>
+<p>装备的位置。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Head_Top</code></td>
+<td>上头套</td>
+</tr>
+<tr>
+<td><code>Head_Mid</code></td>
+<td>中头饰</td>
+</tr>
+<tr>
+<td><code>Head_Low</code></td>
+<td>下头套</td>
+</tr>
+<tr>
+<td><code>Armor</code></td>
+<td>装甲</td>
+</tr>
+<tr>
+<td><code>Right_Hand</code></td>
+<td>武器</td>
+</tr>
+<tr>
+<td><code>Left_Hand</code></td>
+<td>盾牌</td>
+</tr>
+<tr>
+<td><code>Garment</code></td>
+<td><code>Garment/Robe</code></td>
+</tr>
+<tr>
+<td><code>Shoes</code></td>
+<td>鞋子</td>
+</tr>
+<tr>
+<td><code>Right_Accessory</code></td>
+<td>配件权</td>
+</tr>
+<tr>
+<td><code>Left_Accessory</code></td>
+<td>配件左</td>
+</tr>
+<tr>
+<td><code>Costume_Head_Top</code></td>
+<td>服装顶部头饰</td>
+</tr>
+<tr>
+<td><code>Costume_Head_Mid</code></td>
+<td>服装中头饰</td>
+</tr>
+<tr>
+<td><code>Costume_Head_Low</code></td>
+<td>服装低头饰</td>
+</tr>
+<tr>
+<td><code>Costume_Garment</code></td>
+<td>服装 <code>Garment/Robe</code></td>
+</tr>
+<tr>
+<td><code>Ammo</code></td>
+<td>弹药</td>
+</tr>
+<tr>
+<td><code>Shadow_Armor</code></td>
+<td>暗影铠甲</td>
+</tr>
+<tr>
+<td><code>Shadow_Weapon</code></td>
+<td>暗影武器</td>
+</tr>
+<tr>
+<td><code>Shadow_Shield</code></td>
+<td>暗影之盾</td>
+</tr>
+<tr>
+<td><code>Shadow_Shoes</code></td>
+<td>影子鞋</td>
+</tr>
+<tr>
+<td><code>Shadow_Right_Accessory</code></td>
+<td>影子配饰右（耳环）</td>
+</tr>
+<tr>
+<td><code>Shadow_Left_Accessory</code></td>
+<td>影子配件左（吊坠）</td>
+</tr>
+<tr>
+<td><code>Both_Hand</code></td>
+<td><code>Right_Hand</code> + <code>Left_Hand</code></td>
+</tr>
+<tr>
+<td><code>Both_Accessory</code></td>
+<td><code>Right_Accessory</code> + <code>Left_Accessory</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="weaponlevel"></a></p>
+<h2><code>WeaponLevel</code></h2>
+<p>武器等级。用于细化。</p>
+<p><a id="equiplevelmin"></a></p>
+<h2><code>EquipLevelMin</code></h2>
+<p>需要基本等级才能装备。</p>
+<p><a id="equiplevelmax"></a></p>
+<h2><code>EquipLevelMax</code></h2>
+<p>仅当基本等级低于此值时才能装备。</p>
+<p><a id="refineable"></a></p>
+<h2><code>Refineable</code></h2>
+<p>定义道具是否可以细化。</p>
+<p><a id="gradable"></a></p>
+<h2><code>Gradable</code></h2>
+<p>定义是否可以对道具进行评分。</p>
+<p><a id="view"></a></p>
+<h2><code>View</code></h2>
+<p>对于普通的道具，为道具定义一个替换视图外观。</p>
+<p><a id="aliasname"></a></p>
+<h2><code>AliasName</code></h2>
+<p>使用将发送到客户端的另一个道具的 <code>AegisName</code> 而不是此道具。</p>
+<p>这使得道具在视觉上显示为另一个，而无需更改客户端数据。</p>
+<p><a id="flags"></a></p>
+<h2><code>Flags</code></h2>
+<p>道具的不同类型的标志。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BuyingStore</code></td>
+<td>如果道具可供购买商店使用。</td>
+</tr>
+<tr>
+<td><code>DeadBranch</code></td>
+<td>如果道具是死分支类型。</td>
+</tr>
+<tr>
+<td><code>Container</code></td>
+<td>如果道具是容器的一部分。</td>
+</tr>
+<tr>
+<td><code>UniqueId</code></td>
+<td>如果道具是唯一的栈。</td>
+</tr>
+<tr>
+<td><code>BindOnEquip</code></td>
+<td>如果在装备时将道具绑定到角色。</td>
+</tr>
+<tr>
+<td><code>DropAnnounce</code></td>
+<td>如果道具在掉落时向自己发出特别通知。</td>
+</tr>
+<tr>
+<td><code>NoConsume</code></td>
+<td>如果道具在使用时被消耗。</td>
+</tr>
+<tr>
+<td><code>DropEffect</code></td>
+<td>如果道具在被魔物掉落时在地面上有特殊效果。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="delay"></a></p>
+<h2><code>Delay</code></h2>
+<p>道具使用延迟。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Duration</code></td>
+<td>延迟持续时间（以秒为单位）。</td>
+</tr>
+<tr>
+<td><code>Status</code></td>
+<td>状态更改用于跟踪延迟。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="stack"></a></p>
+<h2><code>Stack</code></h2>
+<p>道具栈金额。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Amount</code></td>
+<td>可以堆叠的最大数量。</td>
+</tr>
+<tr>
+<td><code>Inventory</code></td>
+<td>如果栈应用于玩家的背包。</td>
+</tr>
+<tr>
+<td><code>Cart</code></td>
+<td>如果栈应用于玩家的购物车。</td>
+</tr>
+<tr>
+<td><code>Storage</code></td>
+<td>如果栈应用于玩家的存储。</td>
+</tr>
+<tr>
+<td><code>GuildStorage</code></td>
+<td>如果栈应用于玩家的公会存储。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="nouse"></a></p>
+<h2><code>NoUse</code></h2>
+<p>道具不可用时的情况。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Override</code></td>
+<td>将等级分组以覆盖这些条件。</td>
+</tr>
+<tr>
+<td><code>Sitting</code></td>
+<td>如果道具不能在坐着时使用。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="trade"></a></p>
+<h2><code>Trade</code></h2>
+<p>贸易限制。</p>
+<table>
+<thead>
+<tr>
+<th>参数 / 用法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Override</code></td>
+<td>将等级分组以覆盖这些条件。</td>
+</tr>
+<tr>
+<td><code>NoDrop</code></td>
+<td>如果道具不能被删除。</td>
+</tr>
+<tr>
+<td><code>NoTrade</code></td>
+<td>如果道具无法交易。</td>
+</tr>
+<tr>
+<td><code>TradePartner</code></td>
+<td>如果道具无法交易给玩家的合作伙伴。</td>
+</tr>
+<tr>
+<td><code>NoSell</code></td>
+<td>如果道具无法出售。</td>
+</tr>
+<tr>
+<td><code>NoCart</code></td>
+<td>如果道具无法放入购物车。</td>
+</tr>
+<tr>
+<td><code>NoStorage</code></td>
+<td>如果道具无法放入存储中。</td>
+</tr>
+<tr>
+<td><code>NoGuildStorage</code></td>
+<td>如果道具不能放入公会存储中。</td>
+</tr>
+<tr>
+<td><code>NoMail</code></td>
+<td>如果道具不能放入邮件中。</td>
+</tr>
+<tr>
+<td><code>NoAuction</code></td>
+<td>如果道具不能参加拍卖。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="script"></a></p>
+<h2><code>Script</code></h2>
+<p>当道具为 <code>used/equipped.</code> 时执行的脚本</p>
+<p><a id="equipscript"></a></p>
+<h2><code>EquipScript</code></h2>
+<p>配备道具时执行的脚本。</p>
+<p>警告，并非所有道具加成都能按预期在此处工作。</p>
+<p><a id="unequipscript"></a></p>
+<h2><code>UnEquipScript</code></h2>
+<p>当道具未装备或租赁道具到期时执行的脚本。</p>
+<p>警告，并非所有道具加成都能按预期在此处工作。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="captcha_db.html"><small>上一篇</small>验证码数据库结构</a><a href="item_group.html"><small>下一篇</small>道具组数据库结构</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">33 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-2"><a href="#id">Id</a></li><li class="ra-toc-level-2"><a href="#aegisname">AegisName</a></li><li class="ra-toc-level-2"><a href="#name">Name</a></li><li class="ra-toc-level-2"><a href="#type">Type</a></li><li class="ra-toc-level-2"><a href="#subtype">SubType</a></li><li class="ra-toc-level-2"><a href="#buy">Buy</a></li><li class="ra-toc-level-2"><a href="#sell">Sell</a></li><li class="ra-toc-level-2"><a href="#weight">Weight</a></li><li class="ra-toc-level-2"><a href="#attack">Attack</a></li><li class="ra-toc-level-2"><a href="#magicattack">MagicAttack</a></li><li class="ra-toc-level-2"><a href="#defense">Defense</a></li><li class="ra-toc-level-2"><a href="#range">Range</a></li><li class="ra-toc-level-2"><a href="#slots">Slots</a></li><li class="ra-toc-level-2"><a href="#jobs">Jobs</a></li><li class="ra-toc-level-2"><a href="#classes">Classes</a></li><li class="ra-toc-level-2"><a href="#gender">Gender</a></li><li class="ra-toc-level-2"><a href="#locations">Locations</a></li><li class="ra-toc-level-2"><a href="#weaponlevel">WeaponLevel</a></li><li class="ra-toc-level-2"><a href="#equiplevelmin">EquipLevelMin</a></li><li class="ra-toc-level-2"><a href="#equiplevelmax">EquipLevelMax</a></li><li class="ra-toc-level-2"><a href="#refineable">Refineable</a></li><li class="ra-toc-level-2"><a href="#gradable">Gradable</a></li><li class="ra-toc-level-2"><a href="#view">View</a></li><li class="ra-toc-level-2"><a href="#aliasname">AliasName</a></li><li class="ra-toc-level-2"><a href="#flags">Flags</a></li><li class="ra-toc-level-2"><a href="#delay">Delay</a></li><li class="ra-toc-level-2"><a href="#stack">Stack</a></li><li class="ra-toc-level-2"><a href="#nouse">NoUse</a></li><li class="ra-toc-level-2"><a href="#trade">Trade</a></li><li class="ra-toc-level-2"><a href="#script">Script</a></li><li class="ra-toc-level-2"><a href="#equipscript">EquipScript</a></li><li class="ra-toc-level-2"><a href="#unequipscript">UnEquipScript</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>

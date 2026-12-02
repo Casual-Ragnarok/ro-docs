@@ -52,6 +52,9 @@ async function initCatalog() {
   let active = '全部';
   const category = row => page==='downloads' ? (row.cells[2].checked?'必装资源':'可选资源') : row.category.replace(/（.*?）/g,'');
   const categories = ['全部', ...new Set(rows.map(category))];
+  const requested = new URL(location.href).searchParams.get('category');
+  const selected = requested === 'rathena' ? 'rAthena 文档' : requested;
+  if (categories.includes(selected)) active = selected;
   const buttons = document.querySelector('.filters');
   const search = document.querySelector('.search');
   buttons.innerHTML = categories.map(name=>`<button class="filter ${name===active?'active':''}" type="button" aria-pressed="${name===active}" data-category="${esc(name)}">${esc(name)}<small>${name==='全部'?rows.length:rows.filter(row=>category(row)===name).length}</small></button>`).join('');
@@ -59,6 +62,10 @@ async function initCatalog() {
     const button = event.target.closest('button');
     if (!button) return;
     active = button.dataset.category;
+    const address = new URL(location.href);
+    if (active === '全部') address.searchParams.delete('category');
+    else address.searchParams.set('category', active === 'rAthena 文档' ? 'rathena' : active);
+    history.replaceState(null, '', address);
     for (const item of buttons.children) {
       item.classList.toggle('active', item===button);
       item.setAttribute('aria-pressed', String(item===button));

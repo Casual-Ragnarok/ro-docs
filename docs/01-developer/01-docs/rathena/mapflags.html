@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="地图标志参考，随缘仙境 rAthena 中文开发文档。">
+<title>地图标志参考 · 随缘仙境</title>
+<link rel="icon" href="../../../casualro/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../casualro/site.css">
+<link rel="stylesheet" href="../../../casualro/sakura.css">
+<link rel="stylesheet" href="../../../casualro/fonts.css">
+<link rel="stylesheet" href="../../../casualro/community.css">
+<link rel="stylesheet" href="../../../casualro/rathena.css?v=20261202">
+<script defer src="../../../casualro/rathena.js?v=20261202"></script>
+<script defer src="../../../casualro/community.js?v=5"></script>
+</head>
+<body class="ra-page" data-search-index="search-index.json">
+<header><a class="skip" href="#content">跳到文档正文</a><div class="nav-wrap">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">✿</span><span>随缘仙境<small>CASUAL RAGNAROK</small></span></a>
+<nav aria-label="主导航"><a href="https://www.casualro.top/">首页</a><a href="https://npc.casualro.top/">NPC 索引</a><a href="https://store.casualro.top/">脚本商城</a><a href="../../../index.html" aria-current="page">文档资料</a><a href="https://grf.casualro.top/">补丁下载</a></nav>
+</div></header>
+<main class="ra-layout">
+<aside class="ra-library" aria-label="rAthena 文档导航"><details class="ra-library-panel" open>
+<summary>rAthena 文档 <span aria-hidden="true">⌄</span></summary><div class="ra-library-content">
+<label class="ra-search-label" for="ra-library-search">搜索全部文档</label>
+<input id="ra-library-search" type="search" placeholder="标题、命令或正文" autocomplete="off" aria-controls="ra-doc-list ra-search-results">
+<p id="ra-search-status" class="ra-search-status" role="status" aria-live="polite"></p>
+<div id="ra-search-results" hidden></div><div id="ra-doc-list"><section class="ra-doc-group"><h3>文档总览</h3><ul><li><a class="ra-doc-link" href="index.html">rAthena 中文开发文档</a></li></ul></section><section class="ra-doc-group"><h3>脚本与游戏配置</h3><ul><li><a class="ra-doc-link" href="sample/index.html">NPC 教学示例：用途、依赖与加载方式</a></li><li><a class="ra-doc-link" href="script_commands.html">脚本命令参考手册</a></li><li><a class="ra-doc-link" href="atcommands.html">GM 与玩家命令参考</a></li><li><a class="ra-doc-link" href="mapflags.html" aria-current="page">地图标志参考</a></li><li><a class="ra-doc-link" href="permissions.html">玩家组权限参考</a></li><li><a class="ra-doc-link" href="item_bonus.html">道具脚本加成参考</a></li><li><a class="ra-doc-link" href="status_change.html">状态效果与 val1～val4 参数参考</a></li><li><a class="ra-doc-link" href="effect_list.html">客户端特效编号表</a></li><li><a class="ra-doc-link" href="ea_job_system.html">eAthena 内部职业系统</a></li><li><a class="ra-doc-link" href="quest_variables.html">持久任务变量与位标志</a></li><li><a class="ra-doc-link" href="whisper_sys.html">NPC 密聊系统</a></li><li><a class="ra-doc-link" href="woe_time_explanation.html">WoE 攻城战时间配置说明</a></li></ul></section><section class="ra-doc-group"><h3>数据库结构</h3><ul><li><a class="ra-doc-link" href="achievements.html">成就数据库结构</a></li><li><a class="ra-doc-link" href="captcha_db.html">验证码数据库结构</a></li><li><a class="ra-doc-link" href="item_db.html">道具数据库结构</a></li><li><a class="ra-doc-link" href="item_group.html">道具组数据库结构</a></li><li><a class="ra-doc-link" href="mob_db.html">魔物数据库结构</a></li><li><a class="ra-doc-link" href="mob_avail.html">魔物外观替换数据库</a></li><li><a class="ra-doc-link" href="mob_db_mode_list.html">魔物行为模式参考</a></li><li><a class="ra-doc-link" href="mob_item_ratio.html">魔物道具掉落倍率数据库</a></li><li><a class="ra-doc-link" href="mob_skill_db_powerskill.html">魔物强化技能等级</a></li><li><a class="ra-doc-link" href="quest_db.html">任务数据库结构</a></li><li><a class="ra-doc-link" href="skill_db.html">技能数据库结构</a></li><li><a class="ra-doc-link" href="status.html">状态数据库结构</a></li></ul></section><section class="ra-doc-group"><h3>模型与转换模板</h3><ul><li><a class="ra-doc-link" href="model/index.html">数据库关系模型与源码类图</a></li><li><a class="ra-doc-link" href="yaml/index.html">YAML 字段说明与 SQL 转换模板</a></li></ul></section><section class="ra-doc-group"><h3>工具、源码与协议</h3><ul><li><a class="ra-doc-link" href="map_cache.html">地图缓存工具与格式</a></li><li><a class="ra-doc-link" href="map_server_generator.html">地图服务器数据生成工具</a></li><li><a class="ra-doc-link" href="md5_hashcheck.html">客户端 MD5 校验</a></li><li><a class="ra-doc-link" href="source_doc.html">源码结构与通信说明</a></li><li><a class="ra-doc-link" href="packet_struct_notation.html">数据包结构记法</a></li><li><a class="ra-doc-link" href="packet_interserv.html">服务器间通信协议参考</a></li><li><a class="ra-doc-link" href="packet_client.html">客户端通信协议说明</a></li></ul></section></div>
+</div></details></aside>
+<div class="ra-reading-column"><nav class="ra-breadcrumb" aria-label="当前位置"><a href="../../../index.html">文档资料</a><span aria-hidden="true">/</span><a href="../../../index.html?category=rathena">rAthena 文档</a><span aria-hidden="true">/</span><a href="index.html">脚本与游戏配置</a></nav>
+<article class="ra-article" id="content" tabindex="-1"><h1 id="地图标志参考">地图标志参考</h1>
+<p>原文：<a href="mapflags.txt">mapflags.txt</a><br />
+原作者：rAthena Dev Team<br />
+原文更新日期：20130830</p>
+<p><a href="index.html">返回中文文档索引</a></p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#cmd-noreturn"><code>noreturn</code></a></li>
+<li><a href="#cmd-noteleport"><code>noteleport</code></a></li>
+<li><a href="#cmd-nowarp"><code>nowarp</code></a></li>
+<li><a href="#cmd-nowarpto"><code>nowarpto</code></a></li>
+<li><a href="#cmd-nogo"><code>nogo</code></a></li>
+<li><a href="#cmd-nosave"><code>nosave	</code></a></li>
+<li><a href="#cmd-nomemo"><code>nomemo</code></a></li>
+<li><a href="#cmd-noitemconsumption"><code>noitemconsumption</code></a></li>
+<li><a href="#cmd-notrade"><code>notrade</code></a></li>
+<li><a href="#cmd-nodrop"><code>nodrop</code></a></li>
+<li><a href="#cmd-noloot"><code>noloot</code> / <code>nomobloot</code> / <code>nomvploot</code></a></li>
+<li><a href="#cmd-noexp"><code>noexp</code> / <code>nobaseexp</code> / <code>nojobexp</code></a></li>
+<li><a href="#cmd-nopenalty"><code>nopenalty</code> / <code>noexppenalty</code> / <code>nozenypenalty</code></a></li>
+<li><a href="#cmd-nochat"><code>nochat</code></a></li>
+<li><a href="#cmd-novending"><code>novending</code></a></li>
+<li><a href="#cmd-nobuyingstore"><code>nobuyingstore</code></a></li>
+<li><a href="#cmd-nousecart"><code>nousecart</code></a></li>
+<li><a href="#cmd-noskill"><code>noskill</code></a></li>
+<li><a href="#cmd-restricted"><code>restricted	</code></a></li>
+<li><a href="#cmd-monster_noteleport"><code>monster_noteleport</code></a></li>
+<li><a href="#cmd-nobranch"><code>nobranch</code></a></li>
+<li><a href="#cmd-noicewall"><code>noicewall</code></a></li>
+<li><a href="#cmd-nosunmoonstarmiracle"><code>nosunmoonstarmiracle</code></a></li>
+<li><a href="#cmd-forcemineffect"><code>forcemineffect</code></a></li>
+<li><a href="#cmd-nolockon"><code>nolockon</code></a></li>
+<li><a href="#cmd-nocommand"><code>nocommand	</code></a></li>
+<li><a href="#cmd-nomapchannelautojoin"><code>nomapchannelautojoin</code></a></li>
+<li><a href="#cmd-notomb"><code>notomb</code></a></li>
+<li><a href="#cmd-nocostume"><code>nocostume</code></a></li>
+<li><a href="#cmd-norenewaldroppenalty"><code>norenewaldroppenalty</code></a></li>
+<li><a href="#cmd-norenewalexppenalty"><code>norenewalexppenalty</code></a></li>
+<li><a href="#cmd-nopetcapture"><code>nopetcapture</code></a></li>
+<li><a href="#cmd-nobank"><code>nobank</code></a></li>
+<li><a href="#cmd-norodex"><code>norodex</code></a></li>
+<li><a href="#cmd-pvp"><code>pvp</code> / <code>pvp_noparty</code> / <code>pvp_noguild</code> / <code>pvp_nocalcrank</code></a></li>
+<li><a href="#cmd-pvp_nightmaredrop"><code>pvp_nightmaredrop	</code></a></li>
+<li><a href="#cmd-gvg"><code>gvg</code> / <code>gvg_noparty</code> / <code>gvg_castle</code> / <code>gvg_dungeon</code> / <code>gvg_te</code> / <code>gvg_te_castle</code></a></li>
+<li><a href="#cmd-battleground"><code>battleground	</code></a></li>
+<li><a href="#cmd-partylock"><code>partylock</code> / <code>guildlock</code></a></li>
+<li><a href="#cmd-skill_damage"><code>skill_damage	</code></a></li>
+<li><a href="#cmd-skill_duration-skill_name"><code>skill_duration	skill_name</code></a></li>
+<li><a href="#cmd-invincible_time"><code>invincible_time	</code></a></li>
+<li><a href="#cmd-clouds"><code>clouds</code> / <code>clouds2</code> / <code>fireworks</code> / <code>fog</code> / <code>leaves</code> / <code>sakura</code> / <code>snow</code></a></li>
+<li><a href="#cmd-nightenabled"><code>nightenabled</code></a></li>
+<li><a href="#cmd-town"><code>town</code></a></li>
+<li><a href="#cmd-reset"><code>reset</code></a></li>
+<li><a href="#cmd-bexp"><code>bexp	</code> / <code>jexp	</code></a></li>
+<li><a href="#cmd-loadevent"><code>loadevent</code></a></li>
+<li><a href="#cmd-allowks"><code>allowks</code></a></li>
+<li><a href="#cmd-autotrade"><code>autotrade</code></a></li>
+<li><a href="#cmd-hidemobhpbar"><code>hidemobhpbar</code></a></li>
+<li><a href="#cmd-specialpopup"><code>specialpopup	</code></a></li>
+</ul>
+<p>地图标志及其功能列表。</p>
+<p>该文件描述了mapflags的功能，它决定了a的行为
+各种情况下的地图。有关设置地图标志的说明，请参阅
+<code>/doc/script_commands.txt</code> 中的文档。</p>
+<p>要搜索地图标志，请在其名称前写入“*”。
+该文件的格式如下：
+1。限制
+2。战斗相关
+3。地图效果
+4。杂项</p>
+<table>
+<thead>
+<tr>
+<th>1。限制</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-noreturn"></a></p>
+<h3><code>noreturn</code></h3>
+<pre><code class="language-text">*noreturn
+</code></pre>
+<p>禁用在地图上使用地图传送道具：</p>
+<ul>
+<li>蝴蝶翅膀 (<code>ID</code> 602)</li>
+<li><code>Yellow/Green/Red/Blue</code> 蝴蝶翅膀（ID 14582-14585）</li>
+<li>攻城传送卷轴 (<code>ID</code> 14591)</li>
+<li>地下城传送卷轴 <code>1/2/3</code> (ID 14527, 14581, 12352)</li>
+</ul>
+<p><code>warpparty</code> 和 <code>warpguild</code> 脚本命令也被阻止用于
+玩家的当前地图。</p>
+<p><a id="cmd-noteleport"></a></p>
+<h3><code>noteleport</code></h3>
+<pre><code class="language-text">*noteleport
+</code></pre>
+<p>禁用地图内的所有传送方式：</p>
+<ul>
+<li>道具飞翼 (<code>ID</code> 601) 和巨型飞翼 (<code>ID</code> 12212) 是禁用。</li>
+<li>技能 <code>AL_TELEPORT</code>、<code>TK_HIGHJUMP</code> 和 <code>SC_DIMENSIONDOOR</code> 是禁用。</li>
+<li>技能 <code>RG_INTIMIDATE</code>、<code>NPC_EXPULSION</code> 和 <code>CG_TAROTCARD</code> 不会传送其预期目标。</li>
+<li>使用 <code>Random</code> 作为目标的脚本命令将失败。</li>
+<li>脚本命令 <code>warpwaitingpc</code> 将失败，并以 <code>SavePoint</code> 作为目标。</li>
+<li>对于玩家，脚本命令 <code>unitwarp</code> 将失败。</li>
+<li>命令 <code>@jump</code> 是禁用。</li>
+</ul>
+<p><a id="cmd-nowarp"></a></p>
+<h3><code>nowarp</code></h3>
+<pre><code class="language-text">*nowarp
+</code></pre>
+<p>禁用地图传送：</p>
+<ul>
+<li>脚本命令 <code>warpparty</code> 和 <code>warpguild</code> 不会在“nowarp”地图上传送玩家。</li>
+<li>命令 <code>@warp</code>、<code>@go</code>、<code>@load</code> 和 <code>@jump</code> 是禁用。</li>
+<li>At 命令 <code>@partyrecall</code>、<code>@guildrecall</code> 和 <code>@recallall</code> 不会在“nowarp”地图上传送玩家。</li>
+<li>技能 <code>GD_EMERGENCYCALL</code> 不会在“nowarp”地图上传送玩家。</li>
+<li>单位 <code>UNT_CALLFAMILY</code> 不会在“nowarp”地图上传送玩家。</li>
+</ul>
+<p><a id="cmd-nowarpto"></a></p>
+<h3><code>nowarpto</code></h3>
+<pre><code class="language-text">*nowarpto
+</code></pre>
+<p>禁用对地图的传送：</p>
+<ul>
+<li>命令 <code>@warp</code>、<code>@go</code>、<code>@load</code> 和 <code>@jump</code> 是禁用到“nowarpto”地图。</li>
+<li>命令 <code>@partyrecall</code>、<code>@guildrecall</code> 和 <code>@recallall</code> 是禁用。</li>
+<li>命令 /memo 是禁用。</li>
+<li>如果设置了 <code>emergency_call</code> 的标志 16，则技能 <code>GD_EMERGENCYCALL</code> 为禁用
+<code>/conf/battle/skill.conf</code>。这不适用于 <code>gvg_castle</code> 地图。</li>
+</ul>
+<p><a id="cmd-nogo"></a></p>
+<h3><code>nogo</code></h3>
+<pre><code class="language-text">*nogo
+</code></pre>
+<p>禁用在地图上使用命令 <code>@go</code>。</p>
+<p><a id="cmd-nosave"></a></p>
+<h3><code>nosave	</code></h3>
+<pre><code class="language-text">*nosave	&lt;map name&gt;
+</code></pre>
+<p>禁用地图上的自动保存。 玩家在地图上注销的人将被传送到 <code>&lt;map name&gt;</code> 时
+他们接下来登录。<code>SavePoint</code>（不带引号）对此字段也有效。</p>
+<p><a id="cmd-nomemo"></a></p>
+<h3><code>nomemo</code></h3>
+<pre><code class="language-text">*nomemo
+</code></pre>
+<p>禁用 /memo 命令在地图上保存传送点，并禁用联姻的使用
+技能 <code>WE_CALLPARTNER</code>、<code>WE_CALLPARENT</code> 和 <code>WE_CALLBABY</code>。</p>
+<p><a id="cmd-noitemconsumption"></a></p>
+<h3><code>noitemconsumption</code></h3>
+<pre><code class="language-text">*noitemconsumption
+</code></pre>
+<p>禁止在地图上使用道具。</p>
+<p><a id="cmd-notrade"></a></p>
+<h3><code>notrade</code></h3>
+<pre><code class="language-text">*notrade
+</code></pre>
+<p>禁用地图上的交易。</p>
+<p><a id="cmd-nodrop"></a></p>
+<h3><code>nodrop</code></h3>
+<pre><code class="language-text">*nodrop
+</code></pre>
+<p>禁止将道具拖放到地图上。</p>
+<p>请注意，如果玩家的背包已满并且 <code>item_flooritem_check</code> ，则道具仍可能被删除
+是禁用在 <code>/conf/battle/items.conf</code> 中。</p>
+<p><a id="cmd-noloot"></a></p>
+<h3><code>noloot</code> / <code>nomobloot</code> / <code>nomvploot</code></h3>
+<pre><code class="language-text">*noloot
+*nomobloot
+*nomvploot
+</code></pre>
+<p>禁止普通魔物和 MVP 在地图上放置道具。被掠夺的道具总是会掉落。
+“noloot”与“nomobloot”和“nomvploot”的组合相同。</p>
+<p><a id="cmd-noexp"></a></p>
+<h3><code>noexp</code> / <code>nobaseexp</code> / <code>nojobexp</code></h3>
+<pre><code class="language-text">*noexp
+*nobaseexp
+*nojobexp
+</code></pre>
+<p>禁止在地图上从魔物获取基地和职业经验，包括 <code>MVP</code> 加成。
+'noexp' 与 'nobaseexp' 和 'nojobexp' 的组合相同。</p>
+<p><a id="cmd-nopenalty"></a></p>
+<h3><code>nopenalty</code> / <code>noexppenalty</code> / <code>nozenypenalty</code></h3>
+<pre><code class="language-text">*nopenalty
+*noexppenalty
+*nozenypenalty
+</code></pre>
+<p>禁止在地图上死亡时失去经验和 Zeny 。
+“nopenalty”与“noexppenalty”和“nozenypenalty”的组合相同。</p>
+<p>注意事项：
+‘noexppenalty’也会影响宠物，并且技能<code>PR_REDEMPTIO</code>和<code>LG_INSPIRATION</code>不会扣除<code>EXP</code>。
+仅当 <code>zeny_penalty</code> 是 <code>/conf/battle/exp.conf</code> 中的启用时，“nozenypenalty”才适用。</p>
+<p><a id="cmd-nochat"></a></p>
+<h3><code>nochat</code></h3>
+<pre><code class="language-text">*nochat
+</code></pre>
+<p>禁用在地图上创建聊天室。</p>
+<p><a id="cmd-novending"></a></p>
+<h3><code>novending</code></h3>
+<pre><code class="language-text">*novending
+</code></pre>
+<pre><code class="language-text">Disables shop creation on a map from the MC_VENDING skill.
+</code></pre>
+<p><a id="cmd-nobuyingstore"></a></p>
+<h3><code>nobuyingstore</code></h3>
+<pre><code class="language-text">*nobuyingstore
+</code></pre>
+<pre><code class="language-text">Disables shop creation on a map from the ALL_BUYING_STORE skill.
+</code></pre>
+<p><a id="cmd-nousecart"></a></p>
+<h3><code>nousecart</code></h3>
+<pre><code class="language-text">*nousecart
+</code></pre>
+<p>禁用地图上的购物车使用。</p>
+<p><a id="cmd-noskill"></a></p>
+<h3><code>noskill</code></h3>
+<pre><code class="language-text">*noskill
+</code></pre>
+<p>禁用地图上的技能使用。</p>
+<p><a id="cmd-restricted"></a></p>
+<h3><code>restricted	</code></h3>
+<pre><code class="language-text">*restricted	&lt;zone&gt;
+</code></pre>
+<p>通过指定的区域编号禁用地图上的某些道具和技能。区域数据库是
+位于 <code>db/(pre-)re/item_noequip.txt</code> 和 <code>db/(pre-)re/skill_nocast_db.txt</code>，两者
+包含如何使用此映射标志的解释和示例。</p>
+<p>限制区域：
+1 - 毕宿五涡轮轨道
+2 - 监狱
+3 - 伊兹鲁德战斗竞技场
+4 - <code>WoE</code>:<code>SE</code> 地图
+5 - 密封神殿
+6 - 实例：无尽之塔、兽人的记忆、尼德霍格的实例
+7 - 城镇
+8 - <code>WOE</code>:<code>TE</code> 地下城</p>
+<p><a id="cmd-monster_noteleport"></a></p>
+<h3><code>monster_noteleport</code></h3>
+<pre><code class="language-text">*monster_noteleport
+</code></pre>
+<pre><code class="language-text">Prevents monsters from teleporting on a map, including through the skill RG_INTIMIDATE.
+</code></pre>
+<p><a id="cmd-nobranch"></a></p>
+<h3><code>nobranch</code></h3>
+<pre><code class="language-text">*nobranch
+</code></pre>
+<p>禁用在地图上使用魔物生成道具：</p>
+<ul>
+<li>死分支 (<code>ID</code> 604)</li>
+<li>血腥树枝 (<code>ID</code> 12103)</li>
+<li>孔盒 (<code>ID</code> 12109)</li>
+<li>红色小袋 (<code>ID</code> 12024)</li>
+</ul>
+<p>上面列出的道具可以在 db/(pre-)<code>re/item_flag.txt</code> 下修改</p>
+<p>请注意，当 <code>mob_warp</code> 是 <code>/conf/battle/monster.conf</code> 中的启用且设置了标志 4 时，这将
+还可以防止魔物传送到地图上（从属魔物除外）。</p>
+<p><a id="cmd-noicewall"></a></p>
+<h3><code>noicewall</code></h3>
+<pre><code class="language-text">*noicewall
+</code></pre>
+<pre><code class="language-text">Disables skill WZ_ICEWALL on a map.
+</code></pre>
+<p><a id="cmd-nosunmoonstarmiracle"></a></p>
+<h3><code>nosunmoonstarmiracle</code></h3>
+<pre><code class="language-text">*nosunmoonstarmiracle
+</code></pre>
+<p>禁止星际角斗士的“日月星辰奇迹”在地图上出现。</p>
+<p><a id="cmd-forcemineffect"></a></p>
+<h3><code>forcemineffect</code></h3>
+<pre><code class="language-text">*forcemineffect
+</code></pre>
+<p>强制更简单的技能效果，就像命令/mineffect一样。</p>
+<p><a id="cmd-nolockon"></a></p>
+<h3><code>nolockon</code></h3>
+<pre><code class="language-text">*nolockon
+</code></pre>
+<p>禁止在地图上不按住shift或使用/ns的情况下攻击另一个玩家。</p>
+<p><a id="cmd-nocommand"></a></p>
+<h3><code>nocommand	</code></h3>
+<pre><code class="language-text">*nocommand	&lt;group level&gt;
+</code></pre>
+<p>禁止所有人在地图上使用命令。如果指定了组等级，则仅禁用
+玩家，其下方有组等级。</p>
+<p><a id="cmd-nomapchannelautojoin"></a></p>
+<h3><code>nomapchannelautojoin</code></h3>
+<pre><code class="language-text">*nomapchannelautojoin
+</code></pre>
+<p>阻止玩家自动加入地图上的 <code>#map</code> 频道。</p>
+<p>这仅适用于贴图通道为启用且 <code>map_local_channel_autojoin</code> 为 true 的情况
+在 <code>/conf/channels.conf</code> 中。</p>
+<p><a id="cmd-notomb"></a></p>
+<h3><code>notomb</code></h3>
+<pre><code class="language-text">*notomb
+</code></pre>
+<p>禁止 <code>MVP</code> 坟墓出现在地图上。</p>
+<p><a id="cmd-nocostume"></a></p>
+<h3><code>nocostume</code></h3>
+<pre><code class="language-text">*nocostume
+</code></pre>
+<p>在地图上禁用服装外观。</p>
+<p>这只会禁用外观而不会禁用道具的效果。
+如果玩家在无服装地图上注销，则服装外观也不会显示在
+角色服务器。</p>
+<p><a id="cmd-norenewaldroppenalty"></a></p>
+<h3><code>norenewaldroppenalty</code></h3>
+<pre><code class="language-text">*norenewaldroppenalty
+</code></pre>
+<p>由于地图上的等级差异，禁用RE 模式掉落倍率惩罚。</p>
+<p><a id="cmd-norenewalexppenalty"></a></p>
+<h3><code>norenewalexppenalty</code></h3>
+<pre><code class="language-text">*norenewalexppenalty
+</code></pre>
+<p>禁用由于地图上的等级差异而导致的更新经验惩罚。</p>
+<p><a id="cmd-nopetcapture"></a></p>
+<h3><code>nopetcapture</code></h3>
+<pre><code class="language-text">*nopetcapture
+</code></pre>
+<p>禁用在地图上捕获宠物的功能。</p>
+<p><a id="cmd-nobank"></a></p>
+<h3><code>nobank</code></h3>
+<pre><code class="language-text">*nobank
+</code></pre>
+<p>在地图上禁用银行。</p>
+<p><a id="cmd-norodex"></a></p>
+<h3><code>norodex</code></h3>
+<pre><code class="language-text">*norodex
+</code></pre>
+<p>在地图上禁用 RODex。</p>
+<table>
+<thead>
+<tr>
+<th>2。战斗相关</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-pvp"></a></p>
+<h3><code>pvp</code> / <code>pvp_noparty</code> / <code>pvp_noguild</code> / <code>pvp_nocalcrank</code></h3>
+<pre><code class="language-text">*pvp
+*pvp_noparty
+*pvp_noguild
+*pvp_nocalcrank
+</code></pre>
+<p>在地图上启用玩家与玩家模式并应用相应的伤害调整。
+<code>pvp_noparty</code> 将忽略队伍联盟。
+<code>pvp_noguild</code> 将忽略公会联盟。
+<code>pvp_nocalcrank</code> 将禁用 <code>PvP</code> 排名的计算。</p>
+<p><a id="cmd-pvp_nightmaredrop"></a></p>
+<h3><code>pvp_nightmaredrop	</code></h3>
+<pre><code class="language-text">*pvp_nightmaredrop	&lt;id&gt;,&lt;type&gt;,&lt;rate&gt;
+</code></pre>
+<p>导致玩家在死亡时掉落道具。这不与其他 <code>PvP</code> 映射标志分组
+因为它不一定需要设置 <code>PvP</code> 模式。</p>
+<p><code>&lt;id&gt;</code> 决定会掉落什么。它可以是特定的道具 <code>ID</code> 或“随机”。
+<code>&lt;type&gt;</code> 指定从何处删除道具。它可以是“背包”、<code>equip</code> 或“全部”。
+<code>&lt;rate&gt;</code> 是道具将删除的概率 (10000 = 100%)。</p>
+<p><a id="cmd-gvg"></a></p>
+<h3><code>gvg</code> / <code>gvg_noparty</code> / <code>gvg_castle</code> / <code>gvg_dungeon</code> / <code>gvg_te</code> / <code>gvg_te_castle</code></h3>
+<pre><code class="language-text">*gvg
+*gvg_noparty
+*gvg_castle
+*gvg_dungeon
+*gvg_te
+*gvg_te_castle
+</code></pre>
+<p>在地图上启用公会与公会模式并应用相应的伤害调整。
+<code>gvg_noparty</code> 将忽略队伍联盟。
+<code>gvg_castle</code> 标记了一座公会城堡。 <code>GvG</code> 模式仅在帝国之战期间有效。
+<code>gvg_dungeon</code> 标记一个公会地下城。 玩家将在两次死亡后被传送。
+<code>gvg_te</code> 和 <code>gvg_te_castle</code> 标记 <code>WOE</code>:<code>TE</code> 区域并应用特殊限制。</p>
+<p><a id="cmd-battleground"></a></p>
+<h3><code>battleground	</code></h3>
+<pre><code class="language-text">*battleground	{&lt;type&gt;}
+</code></pre>
+<p>在地图上启用战场并应用相应的伤害调整。
+如果 <code>&lt;type&gt;</code> 是 2，将显示记分板。默认值为 1 （无）。</p>
+<p><a id="cmd-partylock"></a></p>
+<h3><code>partylock</code> / <code>guildlock</code></h3>
+<pre><code class="language-text">*partylock
+*guildlock
+</code></pre>
+<p>防止更改地图上的队伍和公会。这包括创建、离开、
+邀请、驱逐、破坏和更换领导者。</p>
+<p>注意事项：
+“partylock”仍然允许更改队伍选项。
+“guildlock”还将阻止对公会联盟的更改。</p>
+<p><a id="cmd-skill_damage"></a></p>
+<h3><code>skill_damage	</code></h3>
+<pre><code class="language-text">*skill_damage	{&lt;skill_name&gt;,&lt;caster&gt;,&lt;SKILLDMG_PC&gt;,{&lt;SKILLDMG_MOB&gt;,{&lt;SKILLDMG_BOSS&gt;,{&lt;SKILLDMG_OTHER&gt;}}}}
+</code></pre>
+<p>在地图上启用技能伤害调整。 <code>db/skill_damage_db.txt</code> 中的所有调整
+对于“地图”类型，将应用 16。</p>
+<p>此mapflag还可以用于按百分比调整一项技能的伤害：</p>
+<ul>
+<li><code>skill_name</code>：
+<code>db/(pre-)re/skill_db.yml</code> 中的技能名称（例如 <code>SM_BASH</code>）。
+要调整所有技能伤害，请写“全部”（不带引号）。</li>
+<li>施法者：调整生效的组。 (位掩码)
+<code>BL_PC</code> = 玩家
+<code>BL_MOB</code> = 魔物
+<code>BL_PET</code> = 宠物
+<code>BL_HOM</code> = 生命体
+<code>BL_MER</code> = 佣兵
+<code>BL_ELEM</code> = 元素精灵</li>
+<li>伤害：百分比调整率（在 -100 和 100000 之间）。
+<code>SKILLDMG_PC</code> = 反对玩家
+<code>SKILLDMG_MOB</code> = 与正常魔物不同
+<code>SKILLDMG_BOSS</code> = 对抗boss 魔物
+<code>SKILLDMG_OTHER</code> = 与其他（生命体、佣兵、宠物、元素精灵）</li>
+</ul>
+<p><a id="cmd-skill_duration-skill_name"></a></p>
+<h3><code>skill_duration	skill_name</code></h3>
+<pre><code class="language-text">*skill_duration	skill_name,percentage
+</code></pre>
+<p>将技能（陷阱类型）时间限制设置为原始持续时间的 n%。</p>
+<pre><code class="language-text">// 示例：
+// 使 `HT_ANKLESNARE` 在城堡中的寿命比其他地图长 4 倍。
+prtg_cas01	mapflag	skill_duration	HT_ANKLESNARE,400
+</code></pre>
+<p><a id="cmd-invincible_time"></a></p>
+<h3><code>invincible_time	</code></h3>
+<pre><code class="language-text">*invincible_time	&lt;duration&gt;
+</code></pre>
+<p>设置玩家加载到地图上时的持续时间（在毫秒中）以及它们无敌的时间。
+如果玩家以任何方式行走或互动，持续时间将被取消。</p>
+<p>如果未指定值，则持续时间默认为 <code>/conf/battle/player.conf</code> 中的 <code>player_invincible_time</code>。</p>
+<table>
+<thead>
+<tr>
+<th>3。地图效果</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-clouds"></a></p>
+<h3><code>clouds</code> / <code>clouds2</code> / <code>fireworks</code> / <code>fog</code> / <code>leaves</code> / <code>sakura</code> / <code>snow</code></h3>
+<pre><code class="language-text">*clouds
+*clouds2
+*fireworks
+*fog
+*leaves
+*sakura
+*snow
+</code></pre>
+<p>在地图上显示天气效果。</p>
+<p><a id="cmd-nightenabled"></a></p>
+<h3><code>nightenabled</code></h3>
+<pre><code class="language-text">*nightenabled
+</code></pre>
+<p>在地图上显示夜间模式效果。这在大多数户外地图上都使用。</p>
+<table>
+<thead>
+<tr>
+<th>4。杂项</th>
+</tr>
+</thead>
+</table>
+<p><a id="cmd-town"></a></p>
+<h3><code>town</code></h3>
+<pre><code class="language-text">*town
+</code></pre>
+<p>将地图标记为城镇。这允许玩家访问他们的邮件并禁用杀戮窃取。</p>
+<p><a id="cmd-reset"></a></p>
+<h3><code>reset</code></h3>
+<pre><code class="language-text">*reset
+</code></pre>
+<p>允许使用道具神经化器 (<code>ID</code> 12213)。</p>
+<p><a id="cmd-bexp"></a></p>
+<h3><code>bexp	</code> / <code>jexp	</code></h3>
+<pre><code class="language-text">*bexp	&lt;rate&gt;
+*jexp	&lt;rate&gt;
+</code></pre>
+<p>更改地图上的基本费率和职业经验费率。支持负值以减少<code>EXP</code>
+费率也是如此。
+<code>&lt;rate&gt;</code> 以百分比形式给出（即 100 = 1x <code>EXP</code>）。这需要账号修饰符
+<code>base_exp_rate</code> 和 <code>job_exp_rate</code> 在 <code>/conf/battle/exp.conf</code> 中。</p>
+<p><a id="cmd-loadevent"></a></p>
+<h3><code>loadevent</code></h3>
+<pre><code class="language-text">*loadevent
+</code></pre>
+<p>玩家进入地图时触发 <code>OnPCLoadMapEvent</code> 标签，同一地图内传送也会触发。详见 <code>/doc/script_commands.txt</code>。</p>
+<p><a id="cmd-allowks"></a></p>
+<h3><code>allowks</code></h3>
+<pre><code class="language-text">*allowks
+</code></pre>
+<p>允许在地图上偷杀（使 <code>@noks</code> 命令无用）。</p>
+<p><a id="cmd-autotrade"></a></p>
+<h3><code>autotrade</code></h3>
+<pre><code class="language-text">*autotrade
+</code></pre>
+<p>允许在地图上使用 <code>@autotrade</code> 命令。</p>
+<p>仅当 <code>at_mapflag</code> 是 <code>/conf/battle/misc.conf</code> 中的启用时，这才适用。否则，
+默认情况下，所有地图上的 atcommand 均为启用。</p>
+<p><a id="cmd-hidemobhpbar"></a></p>
+<h3><code>hidemobhpbar</code></h3>
+<pre><code class="language-text">*hidemobhpbar
+</code></pre>
+<p>在地图上隐藏魔物的 <code>HP</code> 栏。
+忽略 <code>monster_hp_bars_info</code> 的配置值。</p>
+<p><a id="cmd-specialpopup"></a></p>
+<h3><code>specialpopup	</code></h3>
+<pre><code class="language-text">*specialpopup	&lt;popup ID&gt;
+</code></pre>
+<p>当玩家进入地图时显示一个特殊的弹出窗口。有关不同弹出窗口类型的详细信息，请参阅脚本命令 <code>specialpopup</code>。</p>
+</article>
+<nav class="ra-adjacent" aria-label="相邻文档"><a href="atcommands.html"><small>上一篇</small>GM 与玩家命令参考</a><a href="permissions.html"><small>下一篇</small>玩家组权限参考</a></nav>
+<a class="ra-back-top" href="#content">↑ 返回顶部</a></div>
+<aside class="ra-toc" aria-label="当前页面目录"><details class="ra-toc-panel" open><summary>本页目录 <span aria-hidden="true">⌄</span></summary><div class="ra-toc-content">
+<label class="sr-only" for="ra-toc-search">筛选本页章节</label><input id="ra-toc-search" type="search" placeholder="查找本页章节 / 命令" aria-controls="ra-toc-list">
+<p class="ra-toc-count" role="status" aria-live="polite">53 个章节</p><ul id="ra-toc-list"><li class="ra-toc-level-2"><a href="#目录">目录</a></li><li class="ra-toc-level-3"><a href="#cmd-noreturn">noreturn</a></li><li class="ra-toc-level-3"><a href="#cmd-noteleport">noteleport</a></li><li class="ra-toc-level-3"><a href="#cmd-nowarp">nowarp</a></li><li class="ra-toc-level-3"><a href="#cmd-nowarpto">nowarpto</a></li><li class="ra-toc-level-3"><a href="#cmd-nogo">nogo</a></li><li class="ra-toc-level-3"><a href="#cmd-nosave">nosave	</a></li><li class="ra-toc-level-3"><a href="#cmd-nomemo">nomemo</a></li><li class="ra-toc-level-3"><a href="#cmd-noitemconsumption">noitemconsumption</a></li><li class="ra-toc-level-3"><a href="#cmd-notrade">notrade</a></li><li class="ra-toc-level-3"><a href="#cmd-nodrop">nodrop</a></li><li class="ra-toc-level-3"><a href="#cmd-noloot">noloot / nomobloot / nomvploot</a></li><li class="ra-toc-level-3"><a href="#cmd-noexp">noexp / nobaseexp / nojobexp</a></li><li class="ra-toc-level-3"><a href="#cmd-nopenalty">nopenalty / noexppenalty / nozenypenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-nochat">nochat</a></li><li class="ra-toc-level-3"><a href="#cmd-novending">novending</a></li><li class="ra-toc-level-3"><a href="#cmd-nobuyingstore">nobuyingstore</a></li><li class="ra-toc-level-3"><a href="#cmd-nousecart">nousecart</a></li><li class="ra-toc-level-3"><a href="#cmd-noskill">noskill</a></li><li class="ra-toc-level-3"><a href="#cmd-restricted">restricted	</a></li><li class="ra-toc-level-3"><a href="#cmd-monster_noteleport">monster_noteleport</a></li><li class="ra-toc-level-3"><a href="#cmd-nobranch">nobranch</a></li><li class="ra-toc-level-3"><a href="#cmd-noicewall">noicewall</a></li><li class="ra-toc-level-3"><a href="#cmd-nosunmoonstarmiracle">nosunmoonstarmiracle</a></li><li class="ra-toc-level-3"><a href="#cmd-forcemineffect">forcemineffect</a></li><li class="ra-toc-level-3"><a href="#cmd-nolockon">nolockon</a></li><li class="ra-toc-level-3"><a href="#cmd-nocommand">nocommand	</a></li><li class="ra-toc-level-3"><a href="#cmd-nomapchannelautojoin">nomapchannelautojoin</a></li><li class="ra-toc-level-3"><a href="#cmd-notomb">notomb</a></li><li class="ra-toc-level-3"><a href="#cmd-nocostume">nocostume</a></li><li class="ra-toc-level-3"><a href="#cmd-norenewaldroppenalty">norenewaldroppenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-norenewalexppenalty">norenewalexppenalty</a></li><li class="ra-toc-level-3"><a href="#cmd-nopetcapture">nopetcapture</a></li><li class="ra-toc-level-3"><a href="#cmd-nobank">nobank</a></li><li class="ra-toc-level-3"><a href="#cmd-norodex">norodex</a></li><li class="ra-toc-level-3"><a href="#cmd-pvp">pvp / pvp_noparty / pvp_noguild / pvp_nocalcrank</a></li><li class="ra-toc-level-3"><a href="#cmd-pvp_nightmaredrop">pvp_nightmaredrop	</a></li><li class="ra-toc-level-3"><a href="#cmd-gvg">gvg / gvg_noparty / gvg_castle / gvg_dungeon / gvg_te / gvg_te_castle</a></li><li class="ra-toc-level-3"><a href="#cmd-battleground">battleground	</a></li><li class="ra-toc-level-3"><a href="#cmd-partylock">partylock / guildlock</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_damage">skill_damage	</a></li><li class="ra-toc-level-3"><a href="#cmd-skill_duration-skill_name">skill_duration	skill_name</a></li><li class="ra-toc-level-3"><a href="#cmd-invincible_time">invincible_time	</a></li><li class="ra-toc-level-3"><a href="#cmd-clouds">clouds / clouds2 / fireworks / fog / leaves / sakura / snow</a></li><li class="ra-toc-level-3"><a href="#cmd-nightenabled">nightenabled</a></li><li class="ra-toc-level-3"><a href="#cmd-town">town</a></li><li class="ra-toc-level-3"><a href="#cmd-reset">reset</a></li><li class="ra-toc-level-3"><a href="#cmd-bexp">bexp	 / jexp	</a></li><li class="ra-toc-level-3"><a href="#cmd-loadevent">loadevent</a></li><li class="ra-toc-level-3"><a href="#cmd-allowks">allowks</a></li><li class="ra-toc-level-3"><a href="#cmd-autotrade">autotrade</a></li><li class="ra-toc-level-3"><a href="#cmd-hidemobhpbar">hidemobhpbar</a></li><li class="ra-toc-level-3"><a href="#cmd-specialpopup">specialpopup	</a></li></ul>
+</div></details></aside>
+</main><footer id="footer"></footer>
+</body></html>
